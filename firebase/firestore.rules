@@ -24,7 +24,7 @@ service cloud.firestore {
       allow update: if isAdmin()
         || (isOwner(email)
             && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['data', 'step', 'visited', 'progress', 'villaName', 'ownerName',
+                 .hasOnly(['data', 'step', 'stepKey', 'visited', 'progress', 'villaName', 'ownerName',
                            'submitted', 'submittedAt', 'updatedAt']));
 
       // Figures from Guesty: written only by the sync function.
