@@ -22,7 +22,7 @@ This replaces the old Guesty portal. It adds, for admins, owners, villa managers
 | **TVs, guestbook and print files** | Onboarding → *Bedrooms* / *Amenities* / *Listing & brand*; *Online accounts* | Each bedroom with a TV asks brand and model, TV type (smart, streaming box, regular) and whether it's on Wi-Fi; *Amenities → Entertainment* lists every other TV (room, brand, type, Wi-Fi). *Listing & brand → Guestbook and print materials*: physical guestbook, printed items, and — once there is something printed — the link to the print files and who designs/prints them. *Online accounts*: Facebook, Instagram, Meta Business Suite and Meta Ads are shared with garda.renar@gmail.com, Google accounts with hi.flatiro@gmail.com, each with click-by-click steps. |
 | **One email, two logins** | Sign-in; admin client page; Managers page | If an email is both an owner and a villa manager (or cleaner), sign-in asks which to open (Owner portal / Villa manager app) and a **Switch** button sits at the top; a switched-off manager or cleaner login no longer blocks the owner. The client page says when the owner's email is also a manager or cleaner login, with **Remove manager login** to send them straight to the owner portal. *Add client* refuses an email that is already an admin, manager or cleaner login; the Managers page marks *Also an owner* and warns before *Send login* replaces the owner's password. |
 | **AI bots (Grok, Claude, ChatGPT)** | Admin → *AI bots* | Bot keys for AI assistants, through the portal's MCP server `portalMcp`. Each key: name, villas (all or chosen), what it can see (figures, owners, calendar, prices, guest contacts, amounts, guest messages, tasks) and whether it can make changes. The key is shown once; *Renew key* replaces it, *Switch off* / *Delete* stop it. Everything a bot changes is listed under *What bots changed*. See *AI assistants* below. |
-| **Reports & billing** | Admins (top menu + each client's *Reports & billing* tab); owners see the results in *Documents* | Monthly owner reports (made automatically on the 2nd, as drafts or published), IndaVillas fee plans (Growth / Excellence / custom, yearly by default, add-ons, multi-villa discount), invoices with your bank details, numbered automatically. |
+| **Reports & invoices** | Admins (top menu, or a client's *Documents* tab); owners see them in *Documents* | You make reports and invoices outside the portal and upload them for one client at a time (PDF, image, Excel, CSV or Word). Invoices can be marked paid. The portal never makes, publishes or sends reports or invoices on its own. |
 
 Language: the EN / ID switch at the top right turns the whole portal into Bahasa Indonesia (or back). The choice is kept in that browser. Cleaners start in Bahasa. Guest messages, names and the printed reports stay as they are.
 
@@ -45,7 +45,8 @@ firebase deploy --only functions,firestore:rules
 When it asks to delete functions that aren't in this folder, answer **Yes** only if the list is just `guestySyncDaily` and `guestySyncNow` (the old Guesty sync).
 If anything else is listed (for example `amenityPlanRun`, from another tool in the same Firebase project), answer **No**: the portal still deploys and the other function keeps running.
 If you only changed the portal code, `firebase deploy --only functions:portalApi,firestore:rules` updates just the portal's function.
-You get four functions in `asia-southeast1`: `portalApi`, `hostexSyncNow`, `hostexSyncDaily` (05:30 Bali) and `monthlyReports` (2nd of each month, 06:00 Bali).
+You get three functions in `asia-southeast1`: `portalApi`, `hostexSyncNow` and `hostexSyncDaily` (05:30 Bali).
+If the deploy asks to delete `monthlyReports` (the old automatic monthly reports), answer **Yes**.
 
 The Firestore rules gain two blocks: a cleaner can read their own `cleaners/<email>` record and a villa manager their own `managers/<email>` record (nothing else; everything a manager does goes through `portalApi`, which checks their villas and permissions on every call). Storage rules don't change. All new data is written only by the functions.
 
@@ -56,20 +57,19 @@ Upload `portal-ftp-upload-hostex/portal/index.html`, `hero-addressbali.avif` and
 ## 3. First run
 
 1. Sign in as admin → **Clients** → **Sync with Hostex**. Link any client still marked *Relink to Hostex* (open the client → Link villas).
-2. **Billing** → *Invoice and email settings*: company name, address, bank details, invoice prefix and next number.
-3. Each client → **Reports & billing**: choose the plan (Growth $3,999 / Excellence $7,990 a year; 25% off extra villas), next invoice date, add-ons.
-4. **Operations** → *Cleaning setup per villa*: default cleaner, time and fee. Only switch on *Automatic* if Hostex's own automation doesn't already create cleaning tasks (Villa Dew's does — leave it off there).
-5. **Cleaners** → for each Hostex staff member under *Hostex staff without a portal login*, click the name, enter their email, keep *Send the login email now* ticked → **Add cleaner**.
+2. **Reports & invoices** → upload each client's reports and invoices; they appear in the owner's *Documents* straight away.
+3. **Operations** → *Cleaning setup per villa*: default cleaner, time and fee. Only switch on *Automatic* if Hostex's own automation doesn't already create cleaning tasks (Villa Dew's does — leave it off there).
+4. **Cleaners** → for each Hostex staff member under *Hostex staff without a portal login*, click the name, enter their email, keep *Send the login email now* ticked → **Add cleaner**.
    They get a Firebase email to set a password, then sign in at indavillas.com/portal and land straight in their jobs.
-6. **Managers** → **Add manager**: name, email, tick their villas, untick anything they shouldn't do (e.g. *See booking amounts*), keep *Send the login email now* ticked.
+5. **Managers** → **Add manager**: name, email, tick their villas, untick anything they shouldn't do (e.g. *See booking amounts*), keep *Send the login email now* ticked.
    They sign in at indavillas.com/portal and land on *Today*. One email can only be one thing: an admin, an owner, a cleaner or a manager.
    For direct bookings they pick *Booked through* and *Paid by* from Hostex's custom channels and income methods, so add those in Hostex first (e.g. a "WhatsApp" or "Direct" custom channel).
 
 ## Optional: emails to owners
 
-Reports, invoices and repair requests can email the owner. Install the free Firebase extension *Trigger Email from Firestore*
+Uploaded reports and invoices, and repair requests, can email the owner. Install the free Firebase extension *Trigger Email from Firestore*
 (`firebase ext:install firebase/firestore-send-email`, collection `mail`, with your SMTP details), then tick
-*Email owners…* in Billing → settings. Without the extension nothing is sent; owners still see everything in the portal.
+*Email owners…* in Reports & invoices → Email settings. Without the extension nothing is sent; owners still see everything in the portal.
 
 
 ## AI assistants (Grok, Claude, ChatGPT)
