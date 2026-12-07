@@ -2574,7 +2574,10 @@ function renderDocsInto(email,adminMode){
   const list=need("docs",email);
   const upload=adminMode?uploadFormHTML(email):"";
   if(list===null)return upload+`<div class="empty-state">Loading documents…</div>`;
-  const inv=list.filter(x=>x.type==="Invoice"),rest=list.filter(x=>x.type!=="Invoice");
+  // newest month first (the month a file covers, else when it was uploaded), so the history reads in order
+  const when=x=>(x.period||"")+"|"+((tsDate(x.uploadedAt)||new Date(0)).toISOString());
+  const sorted=[...list].sort((a,z)=>when(z).localeCompare(when(a)));
+  const inv=sorted.filter(x=>x.type==="Invoice"),rest=sorted.filter(x=>x.type!=="Invoice");
   const unpaid=inv.filter(x=>x.status!=="Paid");
   const sec=(t,arr)=>arr.length?`<section class="ccard"><header><h3>${t}</h3><span class="hint" style="margin:0">${arr.length}</span></header><ul class="docs">${arr.map(x=>docRow(x,adminMode)).join("")}</ul></section>`:"";
   const summary=unpaid.length?noteHTML(`${unpaid.length} unpaid invoice${unpaid.length>1?"s":""} · ${money(unpaid.reduce((s,x)=>s+(+x.amount||0),0),unpaid[0].currency)} due.`,"gold"):"";
