@@ -12,7 +12,6 @@ const { hostexClient, LIVE, chLabel, rentalRevenue, cleaningFeeOf, liveTrimmed }
 const { R, loadCalendar, villaReport, portfolioRow } = require("./revenue");
 const reviewsLib = require("./reviews");
 const ops = require("./ops");
-const billing = require("./billing");
 
 /* ------------------------------------------------------------------ analytics (clients/{email}/analytics/summary) */
 function analytics(resAll, props, ids, now = today()) {
@@ -191,13 +190,12 @@ async function runSyncInner({ db, token, by, aiKey }) {
     } catch (e) { errors.push(`${p.title}: suggestions — ${e.message}`); }
   }
 
-  // 5. automatic cleaning tasks and plan invoices that are due
-  let tasks = { created: 0 }, inv = { invoices: [] };
+  // 5. automatic cleaning tasks (reports and invoices are never made here: IndaVillas uploads them in the portal)
+  let tasks = { created: 0 };
   try { tasks = await ops.autoTasks({ api, db, now }); } catch (e) { errors.push("Cleaning tasks: " + e.message); }
-  try { inv = await billing.dueInvoices({ db, now }); errors.push(...inv.errors.map(x => "Invoice " + x)); } catch (e) { errors.push("Invoices: " + e.message); }
 
   const summary = { at: Timestamp.now(), source: "hostex", listings: props.length, owners: targets.length, created: 0, relinked, analytics: done,
-    reviews: parsedReviews.length, suggestions, tasksCreated: tasks.created || 0, invoices: inv.invoices.length, errors: errors.slice(0, 30), by, ms: Date.now() - started };
+    reviews: parsedReviews.length, suggestions, tasksCreated: tasks.created || 0, errors: errors.slice(0, 30), by, ms: Date.now() - started };
   await db.doc("system/guestySync").set(summary);
   return { ...summary, at: new Date().toISOString() };
 }
