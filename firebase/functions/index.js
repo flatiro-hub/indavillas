@@ -1,9 +1,8 @@
 /* IndaVillas owner portal — Firebase Cloud Functions (Hostex).
  *
  *   hostexSyncNow     callable  "Sync with Hostex" button (admins)
- *   hostexSyncDaily   schedule  every morning 05:30 Bali: figures, pace, prices, reviews, suggestions, auto cleaning tasks, due invoices
- *   monthlyReports    schedule  2nd of each month 06:00 Bali: last month's owner reports (drafts, or published if set to automatic)
- *   portalApi         callable  everything else the portal page asks for (pricing, reviews, reports, invoices, turnovers, approvals, inbox, cleaners, managers)
+ *   hostexSyncDaily   schedule  every morning 05:30 Bali: figures, pace, prices, reviews, suggestions, auto cleaning tasks
+ *   portalApi         callable  everything else the portal page asks for (pricing, reviews, uploaded reports and invoices, turnovers, approvals, inbox, cleaners, managers)
  *   portalMcp         https     MCP server for AI assistants (Grok, Claude, ChatGPT…) with a bot key from the admin Bots page (lib/mcp.js, lib/bot.js)
  *
  * Secrets:  firebase functions:secrets:set HOSTEX_ACCESS_TOKEN
@@ -86,18 +85,6 @@ const ACTIONS = {
   "reviews.reply": { fn: async ({ api, b }) => { const t = String(b.text || "").trim(); if (!t || !b.code) throw new HttpsError("invalid-argument", "Write the reply first."); await api.hx("POST", "/reviews/" + encodeURIComponent(b.code), { body: { host_reply_content: t.slice(0, 2000) } }); return { ok: true }; } },
 
   "billing.overview": { fn: ({ db, now }) => billing.overview({ db, now }) },
-  "billing.get": { fn: async ({ db, b }) => { const s = await db.doc("billing/" + b.email).get(), bill = s.exists ? s.data() : null; return { billing: bill, suggested: bill ? billing.planLines(bill) : [], statements: await billing.listStatements({ db, email: b.email }), plans: billing.PLANS }; } },
-  "billing.save": { fn: async ({ db, b }) => {
-    const ref = db.doc("billing/" + b.email), old = (await ref.get()).data() || {}, x = billing.cleanBilling(b.billing || {});
-    // the form doesn't know which one-off add-ons were invoiced already; keep that from the stored plan
-    x.addons = x.addons.map(a => (a.cycle === "once" && (old.addons || []).some(o => o.cycle === "once" && o.billed && o.name === a.name && Number(o.amount) === Number(a.amount)) ? { ...a, billed: true } : a));
-    for (const k of ["lastInvoice", "lastPlanPeriod"]) if (old[k]) x[k] = old[k];
-    await ref.set(x); return { billing: x, suggested: billing.planLines(x) }; } },
-  "billing.generate": { fn: ({ api, db, now, b, me }) => billing.generate({ api, db, email: b.email, month: b.month, me, now }) },
-  "billing.commentary": { fn: ({ db, b }) => billing.saveCommentary({ db, email: b.email, month: b.month, commentary: b.commentary }) },
-  "billing.publish": { fn: ({ db, b, me }) => billing.publish({ db, email: b.email, month: b.month, me }) },
-  "billing.unpublish": { fn: ({ db, b }) => billing.unpublish({ db, email: b.email, month: b.month }) },
-  "billing.invoice": { fn: ({ db, b, me }) => billing.createInvoice({ db, email: b.email, body: b, me, fromPlan: !!b.fromPlan }) },
   "billing.notifyDoc": { fn: ({ db, b }) => billing.notifyUpload({ db, email: b.email, id: b.id }) },
 
   "ops.board": { fn: ({ api, db, now, b }) => ops.board({ api, db, now, days: Math.min(30, Math.max(3, Number(b.days) || 14)) }) },
@@ -206,7 +193,5 @@ exports.hostexSyncNow = onCall({ secrets: [HOSTEX_TOKEN, ANTHROPIC_KEY], timeout
 });
 exports.hostexSyncDaily = onSchedule({ schedule: "every day 05:30", timeZone: TZ, secrets: [HOSTEX_TOKEN, ANTHROPIC_KEY], timeoutSeconds: 540, memory: "1GiB" },
   async () => { await runSync({ db: getFirestore(), token: secret(HOSTEX_TOKEN), aiKey: secret(ANTHROPIC_KEY), by: "schedule" }); });
-exports.monthlyReports = onSchedule({ schedule: "0 6 2 * *", timeZone: TZ, secrets: [HOSTEX_TOKEN], timeoutSeconds: 540, memory: "512MiB" },
-  async () => { const db = getFirestore(); const r = await billing.monthlyRun({ api: hostexClient(secret(HOSTEX_TOKEN)), db, now: today() }); await db.doc("system/monthlyReports").set({ ...r, at: new Date() }); });
 
 if (process.env.HOSTEX_SYNC_TEST) module.exports._test = { runSync, analytics, pricing, hostexClient, handle, ACTIONS, billing, ops, inbox, reviews, revenue, cleaners, managers, accounts, calendarLinks, ownercal, bot, mcp }; // local tests only
