@@ -205,6 +205,46 @@ button.lnk{min-height:44px}
 .ar__body .ar-note{margin-top:28px;padding:18px 22px;border:1px solid var(--ln);border-radius:16px;font-size:.96rem;line-height:1.6}
 .ar-note b{display:block;margin-bottom:4px;font-size:.88rem}
 
+/* callouts: a pro tip, a warning or a note, set apart from the text */
+.ar__body .ar-call{margin-top:28px;padding:18px 22px 20px;border-radius:16px;border:1px solid var(--ln);border-left:4px solid var(--lagoon);background:var(--card);font-size:.98rem;line-height:1.6}
+.ar__body .ar-call--warn{border-left-color:#B5532F}
+.ar__body .ar-call--note{border-left-color:var(--brass)}
+.ar__body .ar-call p{margin-top:6px;color:var(--fg2)}
+.ar__body .ar-call .ar-call__h{display:flex;align-items:center;gap:10px;margin-top:0;font-size:.86rem;font-weight:600;color:var(--fg)}
+.ar-call__h span{display:grid;place-items:center;width:20px;height:20px;border-radius:999px;background:var(--lagoon);color:var(--paper);font-size:.78rem;line-height:1}
+.ar-call--warn .ar-call__h span{background:#B5532F}
+.ar-call--note .ar-call__h span{background:var(--brass);color:var(--ink)}
+
+/* diagrams and charts: drawn from the figures in the text */
+.ar__body .ar-fig-d{margin-top:32px}
+.ar-fig-d img{display:block;width:100%;height:auto;border-radius:16px;background:var(--card);border:1px solid var(--ln)}
+.ar-fig-d a{display:block}
+.ar-fig-d__z{display:none}
+@media (max-width:700px){.ar-fig-d__z{display:inline}}
+.ar-fig-d figcaption{margin-top:8px;font-size:.84rem;line-height:1.5;color:var(--fg3)}
+
+/* questions owners ask: an accordion, the answers are in the page either way */
+.ar__body .ar-faq{margin-top:clamp(44px,5vw,64px);padding-top:clamp(36px,4vw,48px);border-top:1px dashed color-mix(in srgb,var(--fg) 28%,transparent)}
+.ar__body .ar-faq>h2{font-size:clamp(1.55rem,1.2rem + 1vw,2.1rem);line-height:1.12;letter-spacing:-.035em}
+.ar-faq__i{margin-top:12px;border:1px solid var(--ln);border-radius:16px;background:var(--card)}
+.ar-faq__i:first-of-type{margin-top:24px}
+.ar-faq__i summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;cursor:pointer;list-style:none}
+.ar-faq__i summary::-webkit-details-marker{display:none}
+.ar-faq__i summary::after{content:"+";flex:none;font-size:1.3rem;color:var(--acc)}
+.ar-faq__i[open] summary::after{content:"\2212"}
+.ar__body .ar-faq__i h3{margin:0;font:600 1.02rem/1.4 var(--f-t);color:var(--fg)}
+.ar__body .ar-faq__a{padding:0 20px 18px}
+.ar__body .ar-faq__a p{margin-top:0}
+.ar-faq__i summary:focus-visible{outline:2px solid var(--hi);outline-offset:2px;border-radius:16px}
+
+/* contents: sub sections sit under their section, without numbers */
+.ar-toc ol ol,.ar-toc-m ol ol{margin:0 0 4px 30px;counter-reset:none}
+.ar-toc ol ol li,.ar-toc-m ol ol li{counter-increment:none}
+.ar-toc ol ol a,.ar-toc-m ol ol a{padding:4px 0;font-size:.84rem}
+.ar-toc ol ol a::before,.ar-toc-m ol ol a::before{content:none}
+.ar__body h3:hover .ar-hash{opacity:1}
+.ar__body .ar-toc-m ol ol{padding:0 0 4px 30px}
+
 /* a checklist someone can print and walk the villa with */
 .ar__body .ar-check{gap:0;border-top:1px solid var(--ln)}
 .ar__body .ar-check>li{padding:14px 0 14px 40px;border-bottom:1px solid var(--ln);color:var(--fg)}

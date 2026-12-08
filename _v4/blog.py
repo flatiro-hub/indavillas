@@ -33,6 +33,15 @@ Body placeholders
     {{method}}        the standard note on the AirDNA figures
     {{terms}}         the standard definitions (occupancy, nightly rate, revenue, median, top 25%)
     {{btn}} {{icon:NAME}}                         as in build.py
+    {{tip:TEXT}} {{warn:TEXT}} {{note:TEXT}}     callout boxes (pro tip, watch out, note)
+    {{img:NAME|ALT}}  inline AI photo /v4/img/blog/in-NAME-{800,1200}.jpg, captioned "Illustrative image."
+    {{fig:NAME|ALT|CAPTION}}  diagram or chart /v4/img/blog/NAME.svg, drawn from sourced figures
+
+Optional meta
+    "faq": [["Question?", "Answer."], ...]   FAQ accordion after the body (3+ per article, see CLAUDE.md)
+    "stats", "featured", "related", "sources", "data", "about", "updated"
+
+Contents list: every <h2 id> and <h3 id> in the body, nested, plus the FAQ and the sources.
 
 House style for the text (same as the site and the Instagram SOP): no em or en dashes,
 no hyphen compounds in visible copy, ranges written "15 to 25%", plain English, every
@@ -159,12 +168,70 @@ def expand(body):
         f'srcset="/v4/img/blog/in-{m.group(1)}-800.jpg 800w, /v4/img/blog/in-{m.group(1)}-1200.jpg 1200w" '
         f'sizes="(max-width:900px) 100vw, 680px" alt="{html.escape(m.group(2), quote=True)}" width="1200" height="670" '
         f'loading="lazy" decoding="async"><figcaption>Illustrative image.</figcaption></figure>'), body)
+    body = re.sub(r"\{\{(tip|warn|note):(.+?)\}\}", lambda m: callout(m.group(1), m.group(2)), body, flags=re.S)
+    body = re.sub(r"\{\{fig:([a-z0-9-]+)\|([^|}]+)\|([^}]+)\}\}", lambda m: figure(*m.groups()), body)
     body = body.replace("{{btn}}", build.btn_icon())
     body = re.sub(r"\{\{icon:([a-z0-9-]+)\}\}", lambda m: build.icon(m.group(1)), body)
     left = re.findall(r"\{\{[^}]*\}\}", body)
     if left:
         raise SystemExit(f"unresolved {left}")
     return body
+
+
+CALLS = {"tip": "Pro tip", "warn": "Watch out", "note": "Good to know"}
+
+
+def callout(kind, text):
+    mark = {"tip": "+", "warn": "!", "note": "i"}[kind]
+    return (f'<aside class="ar-call ar-call--{kind}" aria-label="{CALLS[kind]}">\n'
+            f'  <p class="ar-call__h"><span aria-hidden="true">{mark}</span>{CALLS[kind]}</p>\n'
+            f'  <p>{text.strip()}</p>\n</aside>')
+
+
+def figure(name, alt, caption):
+    """A diagram or chart (SVG). Size comes from its viewBox so the page does not shift as it loads."""
+    f = IMG / f"{name}.svg"
+    if not f.exists():
+        raise SystemExit(f"figure missing: {f}")
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', f.read_text())
+    w, h = (round(float(x)) for x in m.groups())
+    src = f"/v4/img/blog/{name}.svg?v={build.stamp(f'v4/img/blog/{name}.svg')}"
+    return (f'<figure class="ar-fig-d"><a href="{src}" target="_blank" rel="noopener" aria-label="Open the chart full size">'
+            f'<img src="{src}" alt="{html.escape(alt, quote=True)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
+            f'<figcaption>{caption} <span class="ar-fig-d__z">Tap to open full size.</span></figcaption></figure>')
+
+
+def faq_block(p):
+    """People Also Ask questions as an accordion. The answers are in the HTML, open or closed."""
+    if not p.get("faq"):
+        return ""
+    items = "\n".join(
+        f'        <details class="ar-faq__i"{" open" if i == 0 else ""}>\n'
+        f'          <summary><h3 id="faq-{i + 1}">{q}</h3></summary>\n'
+        f'          <div class="ar-faq__a"><p>{a}</p></div>\n        </details>'
+        for i, (q, a) in enumerate(p["faq"]))
+    return (f'    <section class="ar-faq" id="faq" aria-labelledby="faq-h">\n'
+            f'      <h2 id="faq-h">Questions owners ask</h2>\n{items}\n    </section>\n')
+
+
+def toc_list(heads):
+    """Nested contents list: H2s, with their H3s under them."""
+    out, open_sub = [], False
+    for level, anchor, title in heads:
+        title = re.sub(r"<[^>]+>", "", title)
+        if level == "3":
+            if not open_sub:
+                out[-1] = out[-1].removesuffix("</li>") + "\n          <ol>"
+                open_sub = True
+            out.append(f'            <li><a href="#{anchor}">{title}</a></li>')
+            continue
+        if open_sub:
+            out.append("          </ol></li>")
+            open_sub = False
+        out.append(f'        <li><a href="#{anchor}">{title}</a></li>')
+    if open_sub:
+        out.append("          </ol></li>")
+    return "\n".join(out)
 
 
 def ld(graph):
@@ -321,8 +388,8 @@ def sources_block(p):
 
 def anchors(body):
     """A visible # link on every section heading, so a section can be linked to directly."""
-    return re.sub(r'<h2 id="([^"]+)">(.*?)</h2>',
-                  lambda m: f'<h2 id="{m.group(1)}">{m.group(2)} <a class="ar-hash" href="#{m.group(1)}" aria-label="Link to this section">#</a></h2>',
+    return re.sub(r'<h([23]) id="([^"]+)">(.*?)</h\1>',
+                  lambda m: f'<h{m.group(1)} id="{m.group(2)}">{m.group(3)} <a class="ar-hash" href="#{m.group(2)}" aria-label="Link to this section">#</a></h{m.group(1)}>',
                   body)
 
 
@@ -341,7 +408,9 @@ def script_tag():
 
 def article_page(p, posts):
     body = expand(p["body"])
-    toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    heads = [(lv, a, t) for lv, a, t in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body)]
+    if p.get("faq"):
+        heads.append(("2", "faq", "Questions owners ask"))
     body = anchors(body)
     by_slug = {q["slug"]: q for q in posts}
     related = [by_slug[s] for s in p.get("related", []) if s in by_slug][:3]
@@ -366,7 +435,7 @@ def article_page(p, posts):
          **({"citation": srcs} if srcs else {})},
         crumbs_ld(p["url"], [("Home", "/"), ("Blog", "/blog/"), (p["title"], p["path"])]),
     ]
-    toc_html = "\n".join(f'        <li><a href="#{a}">{t}</a></li>' for a, t in toc + [("sources", "Sources and method")])
+    toc_html = toc_list(heads + [("2", "sources", "Sources and method")])
     keys = "\n".join(f"          <li>{k}</li>" for k in p["key"])
     rel_side = "\n".join(f'        <li><a href="{q["path"]}"><span>{q["pillar"]}</span>{q["title"]}</a></li>' for q in related)
     pn = ""
@@ -430,7 +499,7 @@ def article_page(p, posts):
       </aside>
 
 {body}
-    {sources_block(p)}
+{faq_block(p)}    {sources_block(p)}
 
       <aside class="ar-ask" aria-labelledby="ask-h">
         <h2 id="ask-h">Questions about this article?</h2>
@@ -659,7 +728,8 @@ def main():
     if "--og" in sys.argv:
         print(f"  share images rendered: {og_images(posts, force='--force' in sys.argv)}")
     for p in posts:
-        p["words"] = len(text_of(p["lede"] + " ".join(p["key"]) + expand(p["body"])).split())
+        faq = " ".join(q + " " + a for q, a in p.get("faq", []))
+        p["words"] = len(text_of(p["lede"] + " ".join(p["key"]) + expand(p["body"]) + " " + faq).split())
         p["minutes"] = max(2, round(p["words"] / 220))
     for p in posts:
         if not (IMG / p["og_image"]).exists():
