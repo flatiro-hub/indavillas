@@ -16,6 +16,13 @@ local HONEY='<input type="text" name="_honey" tabindex="-1" autocomplete="off" a
 # An ads landing page: no site header or footer, so nothing leads away from the offer. Before a
 # report only the snapshot form and "What you get free" show; everything else is data-after.
 cat <<HTML
+<div class="gbar" role="note">
+  <div class="wrap gbar__in">
+    <span class="gbar__badge" aria-hidden="true">90</span>
+    <p><b>90-day guarantee</b> - full refund if your numbers don't move.</p>
+    <a class="btn btn--gold btn--sm gbar__buy" href="#foundation" data-buy>Unlock Foundation - \$290</a>
+  </div>
+</div>
 <main id="main">
 
 <!-- ============ HERO: the free snapshot form ============ -->
@@ -29,7 +36,13 @@ cat <<HTML
     <div class="glass hero__panel">
       <span class="eyebrow">Free Airbnb revenue snapshot</span>
       <h1>Audit your listing <span class="em">in 1 minute.</span></h1>
-      <p class="hero__sub">Paste your Airbnb or Booking.com URL below to get an instant score on your listing's photos, description and market revenue gap. Add your WhatsApp and email to get your audit.</p>
+      <div class="gapcalc" id="gapcalc" aria-live="polite">
+        <p class="gapcalc__q">Villas like yours in
+          <label class="sr-only" for="gc-area">Area</label><select id="gc-area" name="area"></select>
+          with <label class="sr-only" for="gc-beds">Bedrooms</label><select id="gc-beds" name="beds">$(for b in 2 3 4 5 6 7 8 9 10; do printf '<option value="%s"%s>%s</option>' $b "$([ $b = 5 ] && echo ' selected')" $b; done)</select> bedrooms:</p>
+        <div class="gapcalc__out"><div class="gaptiles gaptiles--wait"><div class="gaptile"><span>Median earns</span><b>&nbsp;</b></div><div class="gaptile"><span>Top 10% earn</span><b>&nbsp;</b></div><div class="gaptile gaptile--gap"><span>The gap</span><b>&nbsp;</b></div></div></div>
+      </div>
+      <p class="hero__sub">Where does your villa sit in that gap? Paste your listing below for your free snapshot.</p>
     </div>
 
     <div class="lead snap" id="snapshot">
@@ -181,15 +194,16 @@ cat <<HTML
 
     <div class="fd-pkg">
       <article class="plan plan--reco fd-plan">
-        <span class="plan__tag">Buy anytime</span>
         <div class="plan__label">Foundation</div>
         <p class="plan__desc">Airbnb Revenue Audit</p>
-        <div class="plan__price"><em>One-time</em>\$290<span>One payment, buy anytime. No subscription.</span></div>
+        <div class="plan__price"><em>Only</em>\$290<span>to find a five-figure gap. One payment, no subscription.</span></div>
         <p class="plan__intro">What you get</p>
         <ul class="plan__list">
           <li>$TICK <span><b>Full listing audit with your inputs</b> - your villa vs comparable properties: ADR, occupancy, revenue signals, review score, min-stay, amenities listed and missing.</span></li>
           <li>$TICK <span><b>1-on-1 60-min expert consultation</b> - a screen-share walkthrough of the findings, with the recording to keep.</span></li>
           <li>$TICK <span><b>30-day gameplan for your property</b> - what to fix first, with KPI targets to watch.</span></li>
+          <li>$TICK <span><b>Done-for-you title, opening hook and caption rewrite</b> - written for your villa, ready to paste.</span></li>
+          <li>$TICK <span><b>Peak and low-season pricing and min-stay rulebook.</b></span></li>
           <li>$TICK <span><b>Q&amp;A during the 30 days</b>, plus AI prompts for your guest messaging.</span></li>
           <li>$TICK <span><b>Airbnb owner community.</b></span></li>
         </ul>
@@ -260,11 +274,11 @@ cat <<HTML
           <tr><th scope="row">Listing basic audit</th><td>$YES</td><td class="fd-was"><s>\$450</s></td><td class="is-pro">$YES</td></tr>
           <tr><th scope="row">Listing full audit with your inputs</th><td>$NO</td><td class="fd-was"><s>\$500</s></td><td class="is-pro">$YES</td></tr>
           <tr><th scope="row">1-on-1 60-min expert consultation</th><td>$NO</td><td class="fd-was"><s>\$400</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">Call recording</th><td>$NO</td><td class="fd-was"><s>\$150</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Done-for-you title, opening hook and caption rewrite</th><td>$NO</td><td class="fd-was"><s>\$150</s></td><td class="is-pro">$YES</td></tr>
           <tr><th scope="row">30-day gameplan for your property</th><td>$NO</td><td class="fd-was"><s>\$700</s></td><td class="is-pro">$YES</td></tr>
           <tr><th scope="row">Q&amp;A session during the 30 days</th><td>$NO</td><td class="fd-was"><s>\$250</s></td><td class="is-pro">$YES</td></tr>
           <tr><th scope="row">AI prompts for messaging</th><td>$NO</td><td class="fd-was"><s>\$250</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">KPI targets</th><td>$NO</td><td class="fd-was"><s>\$150</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Peak and low-season pricing and min-stay rulebook</th><td>$NO</td><td class="fd-was"><s>\$150</s></td><td class="is-pro">$YES</td></tr>
           <tr><th scope="row">Airbnb owner community</th><td>$NO</td><td class="fd-was"><s>\$50</s></td><td class="is-pro">$YES</td></tr>
         </tbody>
         <tfoot>
@@ -272,6 +286,7 @@ cat <<HTML
         </tfoot>
       </table>
     </div>
+    <div class="fd-cta-row"><a class="btn btn--primary" href="#foundation" data-buy>Unlock Foundation - \$290 <span class="arr" aria-hidden="true">&rarr;</span></a><span>90-day money-back guarantee</span></div>
   </div>
 </section>
 
@@ -311,13 +326,12 @@ cat <<HTML
       </div>
     </div>
 
-    <div class="fd-not">
-      <h3>What Foundation is not - in plain words</h3>
+    <div class="fd-not fd-zero">
+      <h3>Zero risk, zero setup.</h3>
       <ul>
-        <li>$XMARK <span>No account access, no logins, nothing connected, nothing synced.</span></li>
-        <li>$XMARK <span>No tool setup, no integrations, no messaging sequences, no channel manager.</span></li>
-        <li>$XMARK <span>No tool-specific "how to configure it" steps. The gameplan names the category of tool and the criteria to choose one, because PMS platforms differ.</span></li>
-        <li>$XMARK <span>No ongoing work of any kind.</span></li>
+        <li>$TICK <span><b>No Airbnb login needed.</b> Public listing data and the numbers you choose to share.</span></li>
+        <li>$TICK <span><b>Works with any PMS.</b> Nothing to connect, install or sync.</span></li>
+        <li>$TICK <span><b>Ready for your staff in under 3 hours.</b> Plain steps your own team can run.</span></li>
       </ul>
     </div>
 
@@ -329,6 +343,7 @@ cat <<HTML
         <p>If you follow your personalised gameplan and your numbers don't improve in 90 days, we refund you in full.</p>
       </div>
     </div>
+    <div class="fd-cta-row"><a class="btn btn--primary" href="#foundation" data-buy>Unlock Foundation - \$290 <span class="arr" aria-hidden="true">&rarr;</span></a><span>90-day money-back guarantee</span></div>
   </div>
 </section>
 
@@ -378,6 +393,7 @@ cat <<HTML
         <p>The top 10% is where guests pay a premium for a villa that is built and marketed to be distinct: fewer nights discounted, more booked a year ahead. Results start to show after 4 months, and your own team keeps running the house.</p>
       </div>
     </div>
+    <div class="fd-cta-row"><a class="btn btn--primary" href="#foundation" data-buy>Unlock Foundation - \$290 <span class="arr" aria-hidden="true">&rarr;</span></a><span>90-day money-back guarantee</span></div>
   </div>
 </section>
 
@@ -412,6 +428,7 @@ cat <<HTML
         <p>If you follow your personalised gameplan and your numbers don't improve in 90 days, we refund you in full.</p>
       </details>
     </div>
+    <div class="fd-cta-row"><a class="btn btn--primary" href="#foundation" data-buy>Unlock Foundation - \$290 <span class="arr" aria-hidden="true">&rarr;</span></a><span>90-day money-back guarantee</span></div>
   </div>
 </section>
 

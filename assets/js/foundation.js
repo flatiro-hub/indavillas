@@ -483,13 +483,20 @@ const HAS = {
   pool: /\bpool\b(?!\s*table)/i, ac: /air.?condition|\bAC\b/i, kitchen: /kitchen/i, gym: /\bgym\b|exercise equipment/i,
   hotTub: /hot tub|jacuzzi|whirlpool/i, parking: /parking/i, sauna: /sauna/i, coldPlunge: /cold plunge|ice bath/i,
   firePit: /fire pit/i, cinema: /theater|theatre|cinema|projector/i, games: /pool table|ping pong|table tennis|foosball|game room/i,
-  bathtub: /bathtub/i,
+  bathtub: /bathtub/i, workspace: /workspace|\bdesk\b/i,
 };
-const hasIt = (listing, key) => (Array.isArray(listing.amenities) ? listing.amenities.some(a => HAS[key].test(a)) : null);
+// Keys with no pattern (styling) cannot be read from a listing: they count as "not known".
+const hasIt = (listing, key) => (HAS[key] && Array.isArray(listing.amenities) ? listing.amenities.some(a => HAS[key].test(a)) : null);
 
 // Upgrades the snapshot prices. Bali installed cost in USD, running cost a year,
 // and a cautious yearly revenue lift in %: the same catalogue as the owner portal.
+// The first three are the fast-payback ones: cheap to buy, no building work. Their lifts are
+// cautious estimates (Kristaps' LP feedback, Dec 2026) - check them against real client results.
 const UPGRADES = [
+  { key: "styling", name: "Room styling refresh", cost: [500, 1500], run: 100, lift: 2.5, chip: "Upgrade",
+    why: "Rugs, framed art, lamps, throws and plants. No building work, and it changes every photo guests scroll past." },
+  { key: "workspace", name: "Workspace setup", cost: [400, 900], run: 0, lift: 1.5,
+    why: "A real desk, an ergonomic chair and a monitor. Remote workers filter for it and stay longer." },
   { key: "games", name: "Table tennis or a pool table", cost: [1500, 4000], run: 100, lift: 1,
     why: "Groups book around what they will do together. A table by the pool covers every age for hours, with nothing to staff or supervise, and guests post it." },
   { key: "firePit", name: "Fire pit", cost: [800, 2500], run: 100, lift: 1,
@@ -500,8 +507,8 @@ const UPGRADES = [
     why: "A six-person cedar cabin with a 6-9 kW heater. A ready-made outdoor unit retails around Rp 120M in Indonesia." },
   { key: "hotTub", name: "Jacuzzi / hot tub", cost: [6000, 15000], run: 1200, lift: 5,
     why: "The soak after the beach that guests picture when they book a villa. It leads the photos and the search filters." },
-  { key: "cinema", name: "Outdoor cinema", cost: [2000, 6000], run: 150, lift: 2,
-    why: "A projector and a screen turn the garden into the evening plan, and families filter for it." },
+  { key: "cinema", name: "Outdoor cinema kit", cost: [600, 1500], run: 80, lift: 2,
+    why: "A portable projector, a screen and speakers turn the garden into the evening plan, and families filter for it." },
   { key: "bathtub", name: "Bathtub in the main suite", cost: [1500, 3500], run: 50, lift: 1.5,
     why: "Couples and honeymooners filter for a bathtub. One in the main suite is enough." },
   { key: "gym", name: "Gym corner", cost: [3000, 8000], run: 300, lift: 2,
@@ -516,20 +523,27 @@ function upgradePlan(listing, base) {
   }).sort((a, b) => ({ green: 0, amber: 1, red: 2 }[a.light] - { green: 0, amber: 1, red: 2 }[b.light]) || (a.months ?? 1e9) - (b.months ?? 1e9));
 }
 
-// Urgency that is true: Bali's two peaks, counted down from today.
-function nextPeak(now = new Date()) {
-  const y = now.getFullYear(), d = (m, day, yy = y) => new Date(yy, m, day);
-  const peaks = [[d(6, 1), d(8, 31), "July-August high season"], [d(11, 20), d(0, 6, y + 1), "Christmas and New Year peak"], [d(6, 1, y + 1), d(8, 31, y + 1), "July-August high season"]];
-  for (const [start, end, name] of [[d(11, 20, y - 1), d(0, 6), "Christmas and New Year peak"], ...peaks]) {
-    if (now >= start && now <= end) return { name, on: true };
-    if (now < start) return { name, on: false, days: Math.ceil((start - now) / 864e5) };
-  }
-  return null;
-}
-
 const blur = v => `<span class="fd-blur">${v}</span>`;
 const kUsd = n => "$" + Math.round(n / 1000) + "K";
 const LIGHT = { green: "Pays back inside 12 months", amber: "Pays back within 24 months", red: "Takes longer than 24 months" };
+
+// The same button, the same words, everywhere on the page.
+const BUY_LABEL = "Unlock Foundation - $290";
+const buyBtn = (cls = "btn--primary") => `<a class="btn ${cls}" href="#foundation" data-buy>${BUY_LABEL} <span class="arr" aria-hidden="true">&rarr;</span></a>`;
+const ctaBand = line => `<div class="sn-cta"><p>${line}</p>${buyBtn("btn--gold")}</div>`;
+
+// Median / top 10% / gap: the hero calculator, the comp audit and the market band all use it.
+function gapTiles(m) {
+  const gap = Math.max(0, m.market.p90 - m.market.revenue);
+  // Full figures, with a $83K form for narrow phones (CSS picks one).
+  const v = (n, plus = "") => `<em class="gt-full">${usd(n)}${plus}</em><em class="gt-short">${kUsd(n)}${plus}</em>`;
+  return `<div class="gaptiles">` +
+    `<div class="gaptile"><span>Median earns</span><b>${v(m.market.revenue)}<i>/yr</i></b></div>` +
+    `<div class="gaptile"><span>Top 10% earn</span><b>${v(m.market.p90, "+")}<i>/yr</i></b></div>` +
+    `<div class="gaptile gaptile--gap"><span>The gap</span><b>${v(gap)}<i>/yr</i></b></div>` +
+  `</div>`;
+}
+const marketSrc = m => `AirDNA, ${m.n} ${m.beds}-bedroom listings ${m.radiusKm ? "within " + m.radiusKm + " km" : "across Bali"}, 12 months to ${monthLabel(m.dataTo)}.`;
 
 function render(listing, report, opts = {}) {
   state.report = report;
@@ -571,10 +585,11 @@ function render(listing, report, opts = {}) {
   /* 2. the listing score */
   const worst = report.categories.filter(c => c.possible).reduce((a, c) => (!a || c.possible - c.points > a.possible - a.points ? c : a), null);
   const cats = report.categories.map(c => {
+    // Compact: one short line per check; the engine's explanation moves to a tooltip.
     const checks = c.checks.map(ch => {
-      if (ch.na) return `<li class="chk chk--na"><span>${esc(dash(ch.label))}</span><em>${esc(dash(ch.note))}</em><b>-</b></li>`;
+      if (ch.na) return `<li class="chk chk--na" title="${esc(dash(ch.note))}"><span>${esc(dash(ch.label))}</span><b>-</b></li>`;
       const st = ch.points === ch.possible ? "full" : ch.points === 0 ? "zero" : "part";
-      return `<li class="chk chk--${st}"><span>${esc(dash(ch.label))}</span><em>${esc(dash(ch.note))}</em><b>${ch.points}/${ch.possible}</b></li>`;
+      return `<li class="chk chk--${st}" title="${esc(dash(ch.note))}"><span>${esc(dash(ch.label))}</span><b>${ch.points}/${ch.possible}</b></li>`;
     }).join("");
     const w = c.possible ? Math.round((c.points / c.possible) * 100) : 0;
     const flag = c === worst && c.points < c.possible ? '<span class="sn-flag">Biggest gap</span>' : "";
@@ -594,10 +609,11 @@ function render(listing, report, opts = {}) {
   const warn = (report.warnings || []).map(w => `<p class="fd-warn">${esc(dash(w))}</p>`).join("");
   const scoreBlock =
     `<section class="sn-sec"><div class="sn-sec__head"><span class="eyebrow">Listing score</span>` +
-      `<h3>${pct} of 100 points.</h3>` +
-      (short > 0 ? `<p>${short} ${plural(short, "point", "points")} short, and all of them sit in your listing. None are in your pricing, your minimum-stay rules or your positioning.</p>` : "<p>Nothing to fix in what guests can see. The money is now in pricing and positioning.</p>") +
-    `</div>${warn}<div class="acats">${cats}</div>${fixesHtml}${lockHtml}` +
-    `<p class="sn-know"><b>Worth knowing:</b> you can score 100/100 and still be priced 20% below your market. That gap never shows up here.</p></section>`;
+      `<h3>${pct} of 100 points.</h3></div>${warn}<div class="acats">${cats}</div>` +
+      (short > 0 ? `<p class="sn-know sn-know--lead"><b>${short} ${plural(short, "point", "points")} short</b>, and all of them sit in your listing. None are in your pricing, your minimum-stay rules or your positioning.</p>` : `<p class="sn-know sn-know--lead"><b>Nothing to fix in what guests can see.</b> The money is now in pricing and positioning.</p>`) +
+    `${fixesHtml}${lockHtml}` +
+    `<p class="sn-know"><b>Worth knowing:</b> you can score 100/100 and still be priced 20% below your market. That gap never shows up here.</p>` +
+    (locked > 0 ? ctaBand(`Get all ${fixes.length} fixes, ranked by what they add to your revenue.`) : "") + `</section>`;
 
   /* 3. you vs the top 10% */
   let vsBlock = "";
@@ -622,6 +638,7 @@ function render(listing, report, opts = {}) {
       ["Occupancy", lockCell, `${Math.round(t.occupancy)}%`, pill("")],
       ["Yearly revenue", lockCell, usd(t.revenue), pill("")],
     ];
+    const behind = rows.filter(r => r[3].includes("sn-pill--behind")).length;
     const amen = [["Private pool", "pool"], ["Air conditioning", "ac"], ["Full kitchen", "kitchen"], ["Parking", "parking"], ["Gym", "gym"], ["Hot tub", "hotTub"]];
     const yes = '<span class="sn-yes" role="img" aria-label="Yes">✓</span>', no = '<span class="sn-no" role="img" aria-label="No">✕</span>';
     const amenRows = amen.map(([label, k]) => {
@@ -634,10 +651,11 @@ function render(listing, report, opts = {}) {
         `<h3>How you measure up against the best-earning ${esc(sizeLabel)} villas ${esc(where)}.</h3>` +
         `<p>Your figures are read from your public listing. The top 10% are the ${t.n} of ${m.n} ${esc(sizeLabel)} listings ${esc(where)} earning the most.</p></div>` +
       `<div class="sn-table-wrap"><table class="sn-table"><thead><tr><th scope="col">Factor</th><th scope="col">You</th><th scope="col">Top 10%</th><th scope="col">Where you stand</th></tr></thead>` +
-        `<tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>` +
+        `<tbody>${rows.map(r => `<tr${r[3].includes("sn-pill--behind") ? ' class="is-behind"' : ""}><th scope="row">${r[0]}</th><td class="is-you">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>` +
       `<h4 class="sn-sub">Your amenities, you vs the top 10%</h4>` +
       `<div class="sn-table-wrap"><table class="sn-table sn-table--amen"><thead><tr><th scope="col">Amenity</th><th scope="col">You</th><th scope="col">Top 10% that have it</th></tr></thead>` +
         `<tbody>${amenRows}<tr class="sn-more"><th scope="row">Sauna, cold plunge, fire pit, cinema and 20 more</th><td colspan="2"><span class="sn-lock">${LOCK_SVG} In your Foundation audit</span></td></tr></tbody></table></div>` +
+      (behind ? ctaBand(`You are behind the top 10% on ${behind} of ${rows.length - 3} things guests can see. Foundation shows which ones cost you the most.`) : "") +
       `</section>`;
   }
 
@@ -646,10 +664,6 @@ function render(listing, report, opts = {}) {
   if (m) {
     const gap = Math.max(0, m.market.p90 - m.market.revenue);
     const topAlready = m.self && m.self.percentile >= 90;
-    const peak = nextPeak();
-    const peakLine = !peak ? "" : peak.on
-      ? `<p class="sn-urgent"><span>Bali's ${esc(peak.name)} is on now. Every week the listing stays as it is costs bookings at the highest rates of the year.</span></p>`
-      : `<p class="sn-urgent"><span>Bali's ${esc(peak.name)} starts in <b>${peak.days} days</b>. Guests are booking those dates now, and they book the listings that look best today.</span></p>`;
     const scale = Math.max(m.market.p90, m.market.revenue) || 1;
     gapBlock =
       `<section class="sn-gap"><span class="eyebrow eyebrow--light">The market</span>` +
@@ -659,8 +673,8 @@ function render(listing, report, opts = {}) {
         `<div class="sn-bars">` +
           `<div class="sn-bars__row"><span>Median ${esc(sizeLabel)} villa</span><span class="sn-bars__track"><i style="width:${Math.round((m.market.revenue / scale) * 100)}%"></i></span><b>${usd(m.market.revenue)}</b></div>` +
           `<div class="sn-bars__row sn-bars__row--top"><span>Top 10% start at</span><span class="sn-bars__track"><i style="width:100%"></i></span><b>${usd(m.market.p90)}</b></div>` +
-        `</div>` + peakLine +
-        `<div class="sn-gap__cta"><a class="btn btn--gold" href="#foundation" data-buy>Unlock Foundation - $290 <span class="arr" aria-hidden="true">&rarr;</span></a>` +
+        `</div>` +
+        `<div class="sn-gap__cta">${buyBtn("btn--gold")}` +
           `<span>One-time payment. 90-day money-back guarantee.</span></div>` +
         `<p class="sn-src">AirDNA, ${m.n} ${esc(sizeLabel)} listings ${esc(where)}, 12 months to ${esc(monthLabel(m.dataTo))}. Yearly revenue per listing, rounded.</p>` +
       `</section>`;
@@ -671,22 +685,33 @@ function render(listing, report, opts = {}) {
   let roiBlock = "";
   if (base) {
     const plan = upgradePlan(listing, base);
-    const count = k => plan.filter(p => p.light === k).length;
+    const wins = plan.filter(p => p.light !== "red").slice(0, 3);
+    const pits = plan.filter(p => p.light === "red");
     const fig = (lo, hi) => `$${blur(rand(lo, hi).toLocaleString("en-US"))}`;
-    const cards = plan.slice(0, 4).map(u =>
-      `<article class="upg l-${u.light}"><header><span class="light" role="img" aria-label="${u.light} light"></span><h4>${esc(u.name)}</h4><span class="sn-chip">Missing</span></header>` +
-        `<p class="upgv">${LIGHT[u.light]}</p><p class="upgw">${esc(u.why)}</p>` +
-        `<dl class="upgn"><div><dt>Cost</dt><dd>${fig(1000, 9999)} to ${fig(1000, 9999)}</dd></div><div><dt>Extra revenue</dt><dd>${fig(1000, 9999)} / yr</dd></div>` +
-        `<div><dt>Running cost</dt><dd>${fig(100, 999)} / yr</dd></div><div><dt>Comps with it</dt><dd>${blur(rand(10, 60))}%</dd></div></dl>` +
-        `<p class="sn-fig">${LOCK_SVG} Figures in your Foundation audit</p></article>`).join("");
+    // The first win shows its real modelled figures; the others stay behind the glass.
+    const card = (u, open) => {
+      const extra = base * (u.lift / 100);
+      const nums = open
+        ? `<div><dt>Cost</dt><dd>${usd(u.cost[0])} to ${usd(u.cost[1])}</dd></div><div><dt>Extra revenue</dt><dd>${usd(extra)} / yr</dd></div>` +
+          `<div><dt>Running cost</dt><dd>${u.run ? usd(u.run) + " / yr" : "None"}</dd></div><div><dt>Pays back in</dt><dd>${Math.max(1, Math.round(u.months))} months</dd></div>`
+        : `<div><dt>Cost</dt><dd>${fig(300, 999)} to ${fig(1000, 1999)}</dd></div><div><dt>Extra revenue</dt><dd>${fig(1000, 4999)} / yr</dd></div>` +
+          `<div><dt>Running cost</dt><dd>${fig(10, 199)} / yr</dd></div><div><dt>Pays back in</dt><dd>${blur(rand(4, 12))} months</dd></div>`;
+      return `<article class="upg l-${u.light}${open ? " upg--open" : ""}"><header><span class="light" role="img" aria-label="${u.light} light"></span><h4>${esc(u.name)}</h4><span class="sn-chip">${u.chip || "Missing"}</span></header>` +
+        `<p class="upgv">${LIGHT[u.light]}</p><p class="upgw">${esc(u.why)}</p><dl class="upgn">${nums}</dl>` +
+        `<p class="sn-fig">${open ? "Worked example, modelled on " + usd(base) + " a year" : LOCK_SVG + " Figures in your Foundation audit"}</p></article>`;
+    };
+    const pitCost = pits.reduce((s, u) => s + (u.cost[0] + u.cost[1]) / 2, 0);
+    const pitsBox = pits.length
+      ? `<div class="sn-pits"><b>Skip these money-pits.</b> <span>${pits.map(u => esc(u.name.replace(/ \/.*| in the main suite| or a pool table/, ""))).join(" · ")}</span>` +
+          `<p>Around <b>${usd(Math.round(pitCost / 500) * 500)}</b> of upgrades that would not pay back inside two years at this revenue. Foundation tells you which to leave alone.</p></div>`
+      : "";
     roiBlock = plan.length
       ? `<section class="sn-sec"><div class="sn-sec__head"><span class="eyebrow">Amenity ROI</span><h3>What would pay for itself.</h3>` +
-          (count("green") + count("amber")
-            ? `<p>Features your villa is missing, priced for Bali and checked against comparable villas nearby.</p></div>`
-            : `<p>Before you spend: at the revenue of a typical ${esc(sizeLabel)} villa ${esc(where)}, none of the usual upgrades pays back inside two years. At your villa, with your rates, one of them might. Foundation finds which, before you buy anything.</p></div>`) +
-          `<div class="apsum">${["green", "amber", "red"].map(k => `<span class="apcount l-${k}"><i aria-hidden="true"></i><b>${count(k)}</b> ${k}</span>`).join("")}</div>` +
-          `<div class="upgs">${cards}</div>` +
-          `<p class="sn-know">Every number here is modelled for your villa: cost, running cost, added revenue and how many comparable villas already have it. The lights are free. The figures come with your Foundation audit.</p></section>`
+          (wins.length
+            ? `<p>${wins.length} ${plural(wins.length, "upgrade pays", "upgrades pay")} back fast at the revenue of ${m.self ? "your villa" : "a typical " + esc(sizeLabel) + " villa " + esc(where)}. Priced for Bali.</p></div>` +
+              `<div class="upgs upgs--${wins.length}">${wins.map((u, i) => card(u, i === 0)).join("")}</div>`
+            : `<p>At the revenue of a typical ${esc(sizeLabel)} villa ${esc(where)}, none of the usual upgrades pays back inside two years. Foundation checks it against your own rates.</p></div>`) +
+          pitsBox + ctaBand("Know what to buy, and what to skip, before you spend a dollar.") + `</section>`
       : "";
   }
 
@@ -699,7 +724,7 @@ function render(listing, report, opts = {}) {
       `<p class="sn-know">Interior suggestions are part of Foundation: what to change, what it costs, and what it should do to your photos and your rate.</p></section>`;
 
   out.innerHTML =
-    head + `<div class="sn-tiles">${tileMarket}${tileScore}${tileComps}</div>` +
+    `<div class="sn-top">${head}<div class="sn-tiles">${tileMarket}${tileScore}${tileComps}</div></div>` +
     scoreBlock + vsBlock + gapBlock + roiBlock + compsTease(listing, m) + interior;
 
   // The cover starts hidden and shows once it loads (a hotlinked platform
@@ -749,22 +774,29 @@ function compsTease(l, m) {
   const nights = () => `<span class="fd-num">${blur(rand(1, 5))}<i>nights</i></span>`;
   const vs = (a, b) => `<span class="fd-cmp">${a}<i class="fd-vs">VS</i>${b}</span>`;
   const size = m ? `${m.n} ${n}listings ${m.radiusKm ? "within " + m.radiusKm + " km" : "across Bali"}` : "the properties competing for your guests";
+  // Two comp rows are real (the comp set's median rate and occupancy), so the data is felt, not
+  // just teased. The villa's own side stays locked: that is the audit.
+  const real = (v, unit) => `<span class="fd-num fd-num--real">${v}${unit ? `<i>${unit}</i>` : ""}</span>`;
+  const you = `<span class="fd-num fd-num--you">${LOCK_SVG}</span>`;
+  const gap = m ? Math.max(0, m.market.p90 - m.market.revenue) : 0;
   return `<section class="sn-sec"><div class="sn-sec__head"><span class="eyebrow">Still behind the glass</span>` +
-      `<h3>What stays locked, we go through with you on the call.</h3>` +
-      `<p>We bring the market and the model. You bring your rates, your calendar and your occupancy: the half that cannot be read from a public page.</p></div>` +
+      `<h3>${m ? `Villas like yours ${esc(m.radiusKm ? "within " + m.radiusKm + " km" : "in Bali")}: a <span class="sn-hl">${usd(gap)}</span> gap.` : "What stays locked, we go through with you on the call."}</h3>` +
+      `<p>Which side of it you are on needs your rates and calendar. We work it out with you on the call.</p></div>` +
+    (m ? gapTiles(m) : "") +
     `<div class="fd-tease">` +
       `<div class="fd-tease__head"><span class="eyebrow">Comp audit · in Foundation</span>` +
         `<h3>Your villa vs comparable ${esc(n)}villas</h3>` +
         `<p>Built from ${esc(size)}: we pick the ones genuinely competing for your guests.</p></div>` +
       `<div class="fd-tease__rows">` +
         `<div class="fd-tease__cols" aria-hidden="true"><span></span><span class="fd-cmp"><em>You</em><i class="fd-vs"></i><em>Comps</em></span></div>` +
-        `<div class="fd-tease__row"><span>Nightly rate (ADR)</span>${vs(money(180, 900), money(180, 900))}</div>` +
-        `<div class="fd-tease__row"><span>Occupancy</span>${vs(pct(), pct())}</div>` +
+        `<div class="fd-tease__row"><span>Nightly rate (ADR)</span>${vs(you, m ? real(usd(m.market.adr)) : money(180, 900))}</div>` +
+        `<div class="fd-tease__row"><span>Occupancy</span>${vs(you, m ? real(Math.round(m.market.occupancy), "%") : pct())}</div>` +
         `<div class="fd-tease__row"><span>Yearly revenue</span>${vs(money(40000, 260000), money(40000, 260000))}</div>` +
         `<div class="fd-tease__row"><span>Minimum stay</span>${vs(nights(), nights())}</div>` +
-        `<div class="fd-tease__row"><span>Amenities your competitors list that you don't</span><span class="fd-cmp fd-cmp--one"><span class="fd-num">${blur(rand(4, 14))}</span></span></div>` +
+        `<div class="fd-tease__row fd-tease__row--miss"><span>Amenities your competitors list that you don't</span><span class="fd-cmp fd-cmp--one"><span class="fd-num">${blur(rand(4, 14))}</span></span></div>` +
       `</div>` +
-    `</div></section>`;
+      (m ? `<p class="sn-src">Comps = the median of the comp set. ${esc(marketSrc(m))}</p>` : "") +
+    `</div>` + ctaBand("See which side of the gap you are on, and the plan to close it.") + `</section>`;
 }
 
 /* ---------- after the report: the sales half of the page ---------- */
@@ -773,10 +805,11 @@ function unlockPage() {
     if (el.hidden) { el.hidden = false; el.classList.add("fd-in"); }
   });
   $$("[data-before]").forEach(el => { el.hidden = true; });
+  document.body.classList.add("has-report");
   // header, drawer and phone dock stop asking for the snapshot and start
   // selling Foundation
   $$(".header__cta .btn, .drawer__foot .btn, .dock .btn").forEach(btn => {
-    btn.textContent = btn.closest(".header__cta") ? "Unlock Foundation" : "Unlock Foundation - $290";
+    btn.textContent = btn.closest(".header__cta") ? "Unlock Foundation" : BUY_LABEL;
     btn.setAttribute("href", "#foundation");
     btn.setAttribute("data-buy", "");
   });
@@ -863,6 +896,38 @@ document.addEventListener("click", e => {
   const field = $("#snap-url-hero");
   if (field) setTimeout(() => field.focus({ preventScroll: true }), 450);
 });
+
+/* ---------- hero: the 10-second gap calculator ----------
+   Bedrooms + area -> /api/market (the same AirDNA comp set the report uses) ->
+   median, top 10% and the gap between them. No contact details needed; the
+   full snapshot below still asks for them. */
+const calc = $("#gapcalc");
+if (calc) {
+  const areaSel = $("[name=area]", calc), bedSel = $("[name=beds]", calc), outEl = $(".gapcalc__out", calc);
+  const title = k => k.replace(/\b\w/g, c => c.toUpperCase());
+  areaSel.innerHTML = Object.keys(AREAS).sort().map(k => `<option value="${k}"${k === "uluwatu" ? " selected" : ""}>${title(k)}</option>`).join("");
+  const cache = {};
+  let seq = 0;
+  const run = async () => {
+    const key = areaSel.value + "|" + bedSel.value, n = ++seq;
+    calc.classList.add("is-busy");
+    if (!cache[key]) {
+      const [lat, lng] = AREAS[areaSel.value];
+      cache[key] = fetch("/api/market.php", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ beds: Number(bedSel.value), lat, lng }),
+      }).then(r => r.json()).then(d => (d && d.ok ? d : null)).catch(() => null);
+    }
+    const m = await cache[key];
+    if (n !== seq) return;
+    calc.classList.remove("is-busy");
+    if (!m) { delete cache[key]; outEl.innerHTML = `<p class="gapcalc__none">Not enough ${bedSel.value}-bedroom villas in our data for ${esc(title(areaSel.value))}. Try a nearby area.</p>`; return; }
+    outEl.innerHTML = gapTiles(m) + `<p class="gapcalc__src">10-second estimate · ${esc(marketSrc(m))}</p>`;
+  };
+  areaSel.addEventListener("change", run);
+  bedSel.addEventListener("change", run);
+  run();
+}
 
 /* ---------- sample report: /foundation/?demo=1 ---------- */
 // Runs the real engine on a made-up villa so the full post-report page can be

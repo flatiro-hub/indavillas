@@ -1455,3 +1455,128 @@ p{text-wrap:pretty}
   .fd-goal{grid-template-columns:1fr;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.sn-urgent::before{animation:none}}
+
+/* ============================================================
+   LP fixes, December 2026 (Kristaps' "Paid Ads LP fix" task):
+   guarantee bar, hero gap calculator, a buy button at every fold,
+   a compact snapshot, fast-payback upgrades and the money-pits box.
+   ============================================================ */
+
+/* sticky guarantee bar */
+.gbar{position:sticky;top:0;z-index:95;background:var(--teal-dp);color:#fff;font-size:var(--fs-sm)}
+.gbar__in{display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:44px;padding-block:6px}
+.gbar__badge{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1B1405;font-family:var(--ff-head);font-size:.8rem;font-weight:600;box-shadow:0 0 0 2px rgba(216,188,126,.35)}
+.gbar p{margin:0;color:rgba(255,255,255,.88)}
+.gbar p b{color:#fff}
+.gbar__buy{display:none;margin-left:.6rem}
+.has-report .gbar__buy{display:inline-flex}
+@media (max-width:760px){
+  .gbar__in{justify-content:flex-start;font-size:.8rem;gap:.6rem}
+  .has-report .gbar__buy{display:none} /* the phone dock carries the button */
+}
+
+/* hero gap calculator */
+.gapcalc{margin-top:1.3rem}
+.gapcalc__q{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;font-family:var(--ff-head);font-weight:500;color:var(--ink)}
+.gapcalc select{font:inherit;font-weight:600;color:var(--teal);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:.28em 1.9em .28em .6em;appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2313564F' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6em center}
+.gapcalc select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.gapcalc__out{margin-top:.85rem;transition:opacity .25s}
+.gapcalc.is-busy .gapcalc__out{opacity:.5}
+.gapcalc__src,.gapcalc__none{margin-top:.6rem;font-size:.76rem;color:var(--ink-mute)}
+.gapcalc__none{font-size:var(--fs-sm);color:var(--ink-soft)}
+
+/* median / top 10% / gap tiles (hero + comp audit) */
+.gaptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gaptile{display:flex;flex-direction:column;gap:.3rem;padding:.8rem .95rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);min-width:0}
+.gaptile span{font-family:var(--ff-head);font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.gaptile b{font-family:var(--ff-head);font-size:clamp(1.05rem,.9rem + .7vw,1.45rem);font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.gaptile b i{font-style:normal;font-size:.62em;font-weight:500;color:var(--ink-mute);margin-left:.1em}
+.gaptile--gap{background:linear-gradient(160deg,var(--teal-dk),var(--teal-dp));border-color:var(--gold-soft)}
+.gaptile--gap span{color:var(--gold-soft)}
+.gaptile--gap b{color:var(--gold-soft)}
+.gaptile--gap b i{color:rgba(255,255,255,.6)}
+.gaptile b em{font-style:normal}
+.gaptile .gt-short{display:none}
+.gaptiles--wait b{min-height:1.4em;border-radius:6px;background:linear-gradient(90deg,var(--sand),var(--sand-dp),var(--sand));background-size:200% 100%;animation:gc-wait 1.2s linear infinite}
+.gaptiles--wait .gaptile--gap b{background:rgba(255,255,255,.12)}
+@keyframes gc-wait{to{background-position:-200% 0}}
+.sn-sec .gaptiles{margin-bottom:clamp(16px,2vw,22px)}
+.sn-sec .gaptile{padding:clamp(14px,1.8vw,20px)}
+.sn-sec .gaptile b{font-size:clamp(1.3rem,1.05rem + 1vw,1.9rem)}
+@media (max-width:560px){
+  .gaptile{padding:.65rem .7rem}
+  .gaptile span{font-size:.56rem;letter-spacing:.08em}
+  .gaptile b{font-size:1.1rem}
+  .gaptile .gt-full{display:none}
+  .gaptile .gt-short{display:inline}
+}
+
+/* one buy button per fold */
+.fd-cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.2rem;margin-top:clamp(28px,3.6vw,44px);text-align:center}
+.fd-cta-row span{font-size:var(--fs-sm);color:var(--ink-mute)}
+.sn-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.6rem;margin-top:clamp(18px,2.4vw,26px);padding:clamp(18px,2.4vw,26px) clamp(20px,2.8vw,32px);border-radius:var(--r-lg);background:linear-gradient(160deg,var(--teal-dk),var(--teal-dp));color:#fff;box-shadow:var(--sh-md)}
+.sn-cta p{max-width:52ch;margin:0;font-family:var(--ff-head);font-size:clamp(1rem,.92rem + .4vw,1.18rem);font-weight:500;line-height:1.35}
+
+/* the snapshot, restyled after the "Revenue Snapshot" example */
+.sn-top{margin:0 calc(-1 * clamp(0px,2vw,24px));padding:clamp(22px,3.4vw,40px);border-radius:var(--r-lg);background:linear-gradient(160deg,var(--teal-dk),var(--teal-dp));color:#fff;box-shadow:var(--sh-lg)}
+.sn-top .sn-head{border-bottom-color:rgba(255,255,255,.16)}
+.sn-top .eyebrow{color:var(--gold-soft)}
+.sn-top .sn-head .fd-listing b{color:#fff}
+.sn-top .sn-head .fd-listing span,.sn-top .sn-date{color:rgba(255,255,255,.7)}
+.sn-top .sn-head .fd-listing a{color:var(--gold-soft)}
+.sn-top .sn-tile{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:none}
+.sn-top .sn-tile__k{color:rgba(255,255,255,.62)}
+.sn-top .sn-tile__v,.sn-top .sn-tile--good .sn-tile__v{color:#fff}
+.sn-top .sn-tile--mid .sn-tile__v{color:var(--gold-soft)}
+.sn-top .sn-tile--low .sn-tile__v{color:#F0A08D}
+.sn-top .sn-tile__v i{color:rgba(255,255,255,.55)}
+.sn-top .sn-tile p{color:rgba(255,255,255,.78)}
+.sn-top .sn-tile p b{color:#fff}
+.sn-top .sn-tile--locked{background:transparent;border:1px dashed var(--gold-soft)}
+.sn-top .sn-tile--locked p{color:var(--gold-soft)}
+
+.acats{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.acat{padding:14px 14px 12px}
+.acat h4{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+.acat header{flex-wrap:wrap;gap:.2rem .5rem}
+.acat .sn-flag{display:block;width:max-content;margin:.45rem 0 0;font-size:.55rem}
+.acat__bar{margin:.55rem 0 .7rem}
+.acat__checks{gap:.3rem}
+.chk{display:flex;justify-content:space-between;gap:.5rem;padding:0;border:0;font-size:.74rem}
+.chk span{font-weight:400;color:var(--ink-soft)}
+.chk b{font-size:.74rem}
+.sn-know--lead{margin-top:14px}
+@media (max-width:1080px){.acats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.acats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sn-table td.is-you{background:var(--teal-tint);font-weight:600}
+.sn-table thead th:nth-child(2){background:#DCE8E4;color:var(--teal-dk)}
+.sn-table tr.is-behind td.is-you{background:#F7E6E1;color:var(--alert)}
+
+/* amenity ROI: wins as cards, money-pits as a box */
+.upgs--1{grid-template-columns:minmax(0,1fr)}
+.upgs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.upgs--3{grid-template-columns:minmax(0,1fr)}}
+.upg--open{border-color:#2E7D52;box-shadow:0 0 0 1px #2E7D52,var(--sh-md)}
+.upg--open .sn-fig{color:#2E7D52}
+.sn-pits{margin-top:clamp(14px,1.8vw,20px);padding:1rem 1.2rem;font-size:var(--fs-sm);color:var(--ink-soft);background:#F7E6E1;border:1px solid #EAC7BD;border-left:3px solid var(--alert);border-radius:var(--r-sm)}
+.sn-pits>b{color:var(--alert);font-family:var(--ff-head)}
+.sn-pits>span{color:var(--ink)}
+.sn-pits p{margin-top:.35rem}
+.sn-pits p b{color:var(--ink)}
+
+/* comp audit: the gap up front, two real comp rows */
+.sn-hl{color:var(--teal);background:linear-gradient(transparent 62%,var(--gold-tint) 62%)}
+.fd-num--real{color:var(--ink)}
+.fd-num--you{color:var(--ink-mute)}
+.fd-num--you svg{width:16px;height:16px}
+.fd-tease__row--miss>span:first-child{color:var(--alert);font-weight:500}
+.fd-tease .sn-src{margin-top:1rem;font-size:.76rem;color:var(--ink-mute)}
+
+/* Zero risk, zero setup */
+.fd-zero{background:var(--teal-tint);border-color:#CFE0DA}
+.fd-zero ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fd-zero svg{color:#2E7D52}
+.fd-zero li b{color:var(--ink)}
+@media (max-width:860px){.fd-zero ul{grid-template-columns:1fr}}
