@@ -57,18 +57,18 @@ ICONS = {
 
 BRAND_MARK = '<svg viewBox="0 0 296 244" fill="currentColor" aria-hidden="true"><polygon points="0,0 88,0 44,75"/><polygon points="88,24 88,150 51,88"/><polygon points="100,23 100,166 141,95"/><polygon points="142,117 142,244 106,179"/><polygon points="154,117 154,244 190,179"/><polygon points="196,23 196,166 155,95"/><polygon points="208,24 208,150 245,88"/><polygon points="296,0 208,0 252,75"/></svg>'
 
-DESC_HOME = ("Revenue management for 5+ bedroom villas in Bali: rate strategy, content and distribution, "
+DESC_HOME = ("Revenue management for 5+ bedroom properties: rate strategy, content and distribution, "
              "while your own team keeps running the house. Get a free revenue gap analysis.")
 SCHEMA = '''<script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"ProfessionalService",
   "name":"IndaVillas",
-  "description":"Revenue management for 5+ bedroom luxury villas in Bali.",
+  "description":"Revenue management for 5+ bedroom luxury properties.",
   "url":"https://indavillas.com/",
   "image":"https://indavillas.com/v4/img/hero-night-2400.jpg",
   "email":"hi.flatiro@gmail.com",
-  "serviceType":"Luxury villa short-term rental revenue management",
+  "serviceType":"Luxury property short-term rental revenue management",
   "legalName":"PT. Flatiro Property Management",
   "address":{"@type":"PostalAddress","streetAddress":"Jl. Kayu Tulang No.81, Canggu, Kec. Kuta Utara","addressLocality":"Kabupaten Badung","addressRegion":"Bali","addressCountry":"ID"},
   "sameAs":["https://www.instagram.com/inda.villas/"]
@@ -79,27 +79,27 @@ SCHEMA = '''<script type="application/ld+json">
 # nav: "light" text over the dark home and system heroes, "ink" over the limestone ones
 PAGES = [
     dict(src="home.html", final="cliff", out="index.html", path="/", nav="home", bar="light",
-         title="IndaVillas | Revenue management for luxury villas in Bali", desc=DESC_HOME,
-         og="The value is already in your villa", image="hero-night-2400.jpg",
-         subject="New villa revenue analysis - IndaVillas (Home)",
+         title="IndaVillas | Revenue management for luxury properties", desc=DESC_HOME,
+         og="The value is already in your property", image="hero-night-2400.jpg",
+         subject="New property revenue analysis - IndaVillas (Home)",
          cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=SCHEMA),
     dict(src="services.html", out="services/index.html", path="/services/", nav="services", bar="ink",
-         title="Villa management services | IndaVillas",
-         desc="Villa management services: listing, photography, pricing optimisation, guest communication, "
+         title="Property management services | IndaVillas",
+         desc="Property management services: listing, photography, pricing optimisation, guest communication, "
               "arrivals and more, led by marketing and focused on revenue.",
-         og="Villa management services", image="services-1400.jpg",
-         subject="New villa revenue analysis - IndaVillas (Services)",
+         og="Property management services", image="services-1400.jpg",
+         subject="New property revenue analysis - IndaVillas (Services)",
          cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
     dict(src="system.html", out="system/index.html", path="/system/", nav="system", bar="light",
          title="The revenue growth system | IndaVillas",
-         desc="A structured three phase growth system for 5+ bedroom luxury villas: build the revenue "
+         desc="A structured three phase growth system for 5+ bedroom luxury properties: build the revenue "
               "foundation, generate demand, then maximise profitability.",
          og="The revenue growth system", image="system-1400.jpg",
-         subject="New villa revenue analysis - IndaVillas (System)",
+         subject="New property revenue analysis - IndaVillas (System)",
          cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
     dict(src="pricing.html", out="pricing/index.html", path="/pricing/", nav="pricing", bar="ink",
          title="Pricing: Growth and Excellence plans | IndaVillas",
-         desc="Two yearly plans for your villa, Growth and Excellence: one flat fee each, quoted for your "
+         desc="Two yearly plans for your property, Growth and Excellence: one flat fee each, quoted for your "
               "property with setup included. Rate strategy, content and distribution, while your own team "
               "keeps running the house.",
          og="Pricing: Growth and Excellence", image="pricing-1400.jpg",
@@ -108,10 +108,10 @@ PAGES = [
     dict(src="calculator.html", final="terrace", out="revenue-calculator/index.html",
          path="/revenue-calculator/", nav="tools", bar="light",
          title="Stop bleeding Airbnb revenue: free commission calculator | IndaVillas",
-         desc="See what platform commission really costs your villa each year, and how much you keep "
+         desc="See what platform commission really costs your property each year, and how much you keep "
               "by moving bookings direct. Free calculator, no email needed.",
-         og="What platform commission costs your villa", image="terrace-1300.jpg",
-         subject="New villa revenue analysis - IndaVillas (Revenue calculator)",
+         og="What platform commission costs your property", image="terrace-1300.jpg",
+         subject="New property revenue analysis - IndaVillas (Revenue calculator)",
          cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
     dict(src="privacy.html", out="privacy/index.html", path="/privacy/", nav="legal", bar="ink",
          title="Privacy policy | IndaVillas",
@@ -130,7 +130,7 @@ PAGES = [
          desc="Send your Airbnb or Booking.com link and get your listing scored out of 100 across photos, "
               "title, description, amenities, reviews and booking setup, with every fix ranked.",
          og="Audit your listing in one minute", image="camera-1400.jpg",
-         subject="New villa revenue analysis - IndaVillas (Listing audit)",
+         subject="New property revenue analysis - IndaVillas (Listing audit)",
          cta=("#top", "Score my listing", "Score my listing"), extra=""),
 ]
 INSTAGRAM = "https://www.instagram.com/inda.villas/"
@@ -254,8 +254,8 @@ def final(subject, mark, image="final"):
   <div class="fn__media" aria-hidden="true"><img src="/v4/img/{sm}" srcset="/v4/img/{sm} {w}w, /v4/img/{lg} {lw}w" sizes="100vw" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <p class="idx"><span>{mark}</span>Free revenue gap analysis</p>
-    <h2 class="fn__title" id="final-title" data-split>See what your villa could earn.</h2>
-    <p class="lede fn__lede">Tell us where the villa is. We place it against similar villas nearby and send you the three changes worth the most. Free, with no obligation.</p>
+    <h2 class="fn__title" id="final-title" data-split>See what your property could earn.</h2>
+    <p class="lede fn__lede">Tell us where the property is. We place it against similar properties nearby and send you the three changes worth the most. Free, with no obligation.</p>
 
     <form class="form" data-form novalidate aria-label="Request your free revenue analysis">
       <input type="hidden" name="_subject" value="{html.escape(subject)}">
@@ -273,7 +273,7 @@ def final(subject, mark, image="final"):
         <p class="field__err" id="f-wa-err"></p>
       </div>
       <div class="field">
-        <label for="f-where">Where is the villa?</label>
+        <label for="f-where">Where is the property?</label>
         <input id="f-where" name="property" type="text" autocomplete="off" placeholder="Uluwatu, Canggu, Ubud…" required aria-describedby="f-where-err">
         <p class="field__err" id="f-where-err"></p>
       </div>
@@ -285,7 +285,7 @@ def final(subject, mark, image="final"):
       <button class="btn form__submit" type="submit"><span data-label>Get my free analysis</span> {btn_icon()}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>
     </form>
-    <p class="fn__note">{icon("lock")} We only take on villas we're confident we can grow. Your details are used for the analysis only. <a href="/privacy/">Privacy policy</a></p>
+    <p class="fn__note">{icon("lock")} We only take on properties we're confident we can grow. Your details are used for the analysis only. <a href="/privacy/">Privacy policy</a></p>
   </div>
 </section>
 '''
@@ -305,7 +305,7 @@ def footer():
           {BRAND_MARK}
           <span translate="no">Inda<b>Villas</b></span>
         </a>
-        <p class="ft__about">Revenue management for 5+ bedroom luxury villas. Listed and optimised on Airbnb, Booking.com, Vrbo, Expedia and Google Vacation Rentals.</p>
+        <p class="ft__about">Revenue management for 5+ bedroom luxury properties. Listed and optimised on Airbnb, Booking.com, Vrbo, Expedia and Google Vacation Rentals.</p>
       </div>
       <nav class="ft__nav" aria-label="Footer">
 {links}

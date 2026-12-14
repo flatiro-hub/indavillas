@@ -653,3 +653,49 @@ indexable page, real change dates), `llms.txt` and `blog/feed.xml` on every run.
   bar and the copy button stay hidden and everything else works.
 - Upload: `indavillas-blog-layout-2026-11-16.zip` (all v4 pages for the footer change, blog/, v4/blog.css,
   v4/blog.js, sitemap.xml, llms.txt). Delete the zip from public_html after extracting.
+
+### 18. Market neutral copy and global benchmarks (14 December 2026)
+
+The site stopped being Bali specific. Two changes, in this order, because the second one forces the
+first:
+
+1. **"Villa" is now "property" in all visible copy.** 104 replacements across the eight page sources,
+   29 more in `_v4/build.py` (titles, meta descriptions, OG text, schema, form subjects), plus
+   `404.html` and `/foundation/`. Never renamed: the brand (`IndaVillas`, including the split
+   `Inda<b>Villas</b>` wordmark), the Instagram handle `inda.villas`, image file names such as
+   `hero-villa.jpg`, and the blog.
+2. **Every revenue figure was re-based.** All the old numbers came from the Bali AirDNA pull, so
+   deleting the word "Bali" would have left sourced claims that were no longer true. `_v4/benchmarks.py`
+   now pools six markets (United States, Australia, New Zealand, Canada, Ireland, Indonesia), de-duplicated
+   on platform id, same population rule as before: whole homes, available 271 to 365 nights, booked at
+   least one night. The Bali only script is kept as `_v4/benchmarks-bali-2026-10.py.bak`.
+
+| | old (Bali) | new (six markets) |
+|---|---|---|
+| 6+ bedrooms, median | $43K | **$81K** |
+| 6+ bedrooms, top 10% | $117K | **$211K** |
+| headline gap, /pricing/ | +$74K | **+$130K** |
+| 6BR median / top 10% | $47K / $104K | **$72K / $165K** |
+| 7BR median / top 10% | $47K / $107K | **$86K / $214K** |
+| 8+BR median / top 10% | $34K / $161K | **$103K / $308K** |
+| share of 6+ earning $90K+ | 1 in 5 | **more than 2 in 5** |
+| fee in context (6BR median) | $47K, 15 to 25% = $7,050 to $11,750 | **$72K, $10,800 to $18,000** |
+
+The home page gap chart moved from 3/4/5 bedrooms to **5/6/7** (median vs top 25%: $62K/$96K,
+$72K/$109K, $86K/$136K, headline +$50K). The regional pulls are 5+ bedrooms only, so 3 and 4 bedroom
+figures no longer exist outside Bali, and 5/6/7 matches the "5+ bedroom properties" positioning anyway.
+
+**Sample is 88.7% United States** (32,868 of 37,048 listings at 6+ bedrooms). The source lines name all
+six markets so a reader can judge that for themselves. To drop the US, remove it from `MARKETS` in
+`_v4/benchmarks.py` and re-run: that gives 6+ median $57K and top 10% $142K.
+
+Also removed: the home page claim that "professionally managed villas earn 25 to 36% more". Section 17e
+already recorded that the data does not support it (it was pulled from /pricing/ then but left on the
+home page), and `Host Unit Count` in the global pulls is 78% empty and never above 1, so it cannot be
+re-derived. Replaced with a qualitative line that section 03 then proves with data.
+
+Kept deliberately: the registered address (Canggu, Bali, Indonesia) in the schema, privacy and terms,
+because it is a fact about the company, not positioning. The **blog is untouched** (11 articles, three
+with `bali` in the URL, built on Bali data and targeting Bali keywords); only the shared header, footer
+and closing CTA changed, because those come from `build.py`. `METHOD` in `_v4/blog.py` still describes
+the Bali population, which is correct for the articles that use `{{method}}`.

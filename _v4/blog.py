@@ -649,7 +649,7 @@ def llms(posts):
     lines = "\n".join(f"- [{p['title']}]({p['url']}): {p['desc']}" for p in posts)
     (ROOT / "llms.txt").write_text(f'''# IndaVillas
 
-> IndaVillas runs the commercial side of 5+ bedroom luxury villas in Bali: rate strategy and pricing, listings, photography, distribution on the booking sites and guest communication. The owner's own team keeps running the house (arrivals, cleaning, maintenance) and guest payments stay with the owner. One flat yearly fee, quoted per villa, not a percentage of bookings. Legal entity: {build.LEGAL["name"]}, Canggu, Bali, Indonesia.
+> IndaVillas runs the commercial side of 5+ bedroom luxury properties: rate strategy and pricing, listings, photography, distribution on the booking sites and guest communication. The owner's own team keeps running the house (arrivals, cleaning, maintenance) and guest payments stay with the owner. One flat yearly fee, quoted per property, not a percentage of bookings. Legal entity: {build.LEGAL["name"]}, Canggu, Bali, Indonesia.
 
 ## Main pages
 - [Home]({SITE}/): what IndaVillas does and for whom
@@ -657,20 +657,19 @@ def llms(posts):
 - [The system]({SITE}/system/): the three phase revenue growth system
 - [Pricing]({SITE}/pricing/): the Growth and Excellence plans, and how the flat fee compares
 - [Listing audit]({SITE}/listing-audit/): free tool that scores an Airbnb or Booking.com listing out of 100
-- [Revenue calculator]({SITE}/revenue-calculator/): free tool showing what booking site commission costs a villa
+- [Revenue calculator]({SITE}/revenue-calculator/): free tool showing what booking site commission costs a property
 
 ## Blog
 {lines}
 
-## Key facts (source: AirDNA, Bali, trailing 12 months to October 2026, analysis by IndaVillas)
-- Population: 2,910 whole home Airbnb listings in Bali with 5 or more bedrooms, at least 180 days available and at least one reserved day.
-- Median occupancy: 44%. 59% of these villas fill less than half their nights.
-- Median yearly revenue: $46,000. Top 25% starts at $75,100; top 10% at $110,000.
-- Top 25% of villas (median): $101,700 a year, $700 a night, 61% occupied.
-- Bottom 25% (median): $8,900 a year, $341 a night, 22% occupied; includes many new or barely active listings.
-- Villas rated 4.85 or higher (5+ reviews) had a median of $65,900 a year; villas rated under 4.5 had $30,500.
-- Superhost villas had a median of $60,500 a year; others $32,000.
-- These figures show patterns, not causes, and are not a forecast for any one villa.
+## Key facts (source: AirDNA entire home listings in the United States, Australia, New Zealand, Canada, Ireland and Indonesia, trailing 12 months, analysis by IndaVillas)
+- Population: 37,048 whole home listings with 6 or more bedrooms, available 271 to 365 nights a year and booked at least one night.
+- Median yearly revenue, 6 or more bedrooms: $81,000. The top 10% earn $211,000 a year or more.
+- By size, median then top 10%: 6 bedrooms $72,000 and $165,000; 7 bedrooms $86,000 and $214,000; 8 or more bedrooms $103,000 and $308,000.
+- Across 5 or more bedrooms, median then top 25%: 5 bedrooms $62,000 and $96,000; 6 bedrooms $72,000 and $109,000; 7 bedrooms $86,000 and $136,000.
+- More than 2 in 5 properties with 6 or more bedrooms earn $90,000 a year or more.
+- Figures from the blog's Bali market analysis are labelled as such in the articles themselves.
+- These figures show patterns, not causes, and are not a forecast for any one property.
 
 ## Contact
 - Email: hi.flatiro@gmail.com
