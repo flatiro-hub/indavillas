@@ -151,7 +151,7 @@ const LINKS = {
 };
 const nameCell = (name, img, links, sub) => {
   const first = links && links.find((l) => okUrl(l[1]));
-  const pic = img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span class="ph"></span>';
+  const pic = img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ph"></span>';
   const wrapPic = first ? `<a href="${esc(first[1])}" target="_blank" rel="noopener" tabindex="-1">${pic}</a>` : pic;
   const title = first ? `<a href="${esc(first[1])}" target="_blank" rel="noopener" style="text-decoration:none"><b>${esc(name)}</b></a>` : `<b>${esc(name)}</b>`;
   const chips = (links || []).filter((l) => okUrl(l[1])).map((l) => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('');
@@ -169,7 +169,8 @@ function render(D) {
   const beat = compRevs.filter((v) => v < gp.annual_revenue_usd).length;
   const BK = D.booking || { groups: [], couples: [], extra: [] };
   const BT = new Set(BK.thumbs || []);
-  const bkImg = (slug) => BT.has(slug) ? `img/bk-${slug}.jpg` : (slug === GP_SLUG ? abImg('1230986313188983375') : null);
+  const BI = BK.imgs || {};
+  const bkImg = (slug) => BI[slug] ? 'https://cf.bstatic.com/xdata/images/hotel/max300/' + BI[slug] : BT.has(slug) ? `img/bk-${slug}.jpg` : (slug === GP_SLUG ? abImg('1230986313188983375') : null);
   const gpB = BK.groups.find((r) => r.slug === GP_SLUG);
   const others = BK.groups.filter((r) => r.slug !== GP_SLUG && r.reviews >= 10);
   const bScoreMed = med(others.map((r) => r.score)), bPriceMed = med(others.map((r) => r.price_night_idr));
