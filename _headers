@@ -15,3 +15,8 @@
 # the portal always loads its newest version
 /portal/*
   Cache-Control: no-cache, must-revalidate
+
+# private client reports: never indexed, always the newest data
+/reports/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache, must-revalidate
