@@ -339,3 +339,10 @@ button.lnk{min-height:44px}
   .ar-hero{padding-top:0}
   .ar__grid{display:block;border:0}
 }
+
+/* examples and templates: text to read or copy, set apart from the article */
+.ar__body .ar-tpl{margin-top:20px;padding:18px 22px 20px;border-radius:16px;border:1px solid var(--ln);border-left:4px solid var(--hi);background:var(--card);font-size:.98rem;line-height:1.6}
+.ar__body .ar-tpl--before{border-left-color:var(--ln);background:transparent}
+.ar__body .ar-tpl p{margin-top:8px;color:var(--fg)}
+.ar__body .ar-tpl--before p{color:var(--fg2)}
+.ar__body .ar-tpl .ar-tpl__h{margin-top:0;font-size:.84rem;font-weight:600;color:var(--fg3)}
