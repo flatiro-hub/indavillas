@@ -1,7 +1,7 @@
 page_foundation(){
 # Foundation - the $290 Airbnb revenue audit.
 # The hero works like flatiro.com/audit: paste a listing, get an instant score -
-# except here WhatsApp + email are required to run it. Sections marked
+# except here a WhatsApp number is required to run it. Sections marked
 # data-after stay hidden until a report has rendered; data-before ones hide then.
 # assets/js/foundation.js drives all of it. Every \$ below is escaped on purpose:
 # an unescaped "\$290" would be read by the shell as "\$2" followed by "90".
@@ -16,13 +16,6 @@ local HONEY='<input type="text" name="_honey" tabindex="-1" autocomplete="off" a
 # An ads landing page: no site header or footer, so nothing leads away from the offer. Before a
 # report only the snapshot form and "What you get free" show; everything else is data-after.
 cat <<HTML
-<div class="gbar" role="note">
-  <div class="wrap gbar__in">
-    <span class="gbar__badge" aria-hidden="true">90</span>
-    <p><b>90-day guarantee</b> - full refund if your numbers don't move.</p>
-    <a class="btn btn--gold btn--sm gbar__buy" href="#foundation" data-buy>Unlock Foundation - \$290</a>
-  </div>
-</div>
 <main id="main">
 
 <!-- ============ HERO: the free snapshot form ============ -->
@@ -34,15 +27,9 @@ cat <<HTML
   <div class="wrap hero__inner">
     <div class="lp-brand" aria-label="IndaVillas"><span class="brand__mark">$BRAND_MARK</span><span><b>Inda</b>Villas</span></div>
     <div class="glass hero__panel">
-      <span class="eyebrow">Free Airbnb revenue snapshot</span>
-      <h1>Audit your listing <span class="em">in 1 minute.</span></h1>
-      <div class="gapcalc" id="gapcalc" aria-live="polite">
-        <p class="gapcalc__q">Villas like yours in
-          <label class="sr-only" for="gc-area">Area</label><select id="gc-area" name="area"></select>
-          with <label class="sr-only" for="gc-beds">Bedrooms</label><select id="gc-beds" name="beds">$(for b in 2 3 4 5 6 7 8 9 10; do printf '<option value="%s"%s>%s</option>' $b "$([ $b = 5 ] && echo ' selected')" $b; done)</select> bedrooms:</p>
-        <div class="gapcalc__out"><div class="gaptiles gaptiles--wait"><div class="gaptile"><span>Median earns</span><b>&nbsp;</b></div><div class="gaptile"><span>Top 10% earn</span><b>&nbsp;</b></div><div class="gaptile gaptile--gap"><span>The gap</span><b>&nbsp;</b></div></div></div>
-      </div>
-      <p class="hero__sub">Where does your villa sit in that gap? Paste your listing below for your free snapshot.</p>
+      <span class="eyebrow">Complimentary Property Revenue Diagnostic</span>
+      <h1>What do top 10% properties <span class="em">do differently?</span></h1>
+      <p class="hero__sub">Paste your property link below to see where you’re losing money.</p>
     </div>
 
     <div class="lead snap" id="snapshot">
@@ -56,17 +43,43 @@ cat <<HTML
           <label for="snap-wa-hero">WhatsApp number</label>
           <input type="tel" id="snap-wa-hero" name="whatsapp" placeholder="+62 …" autocomplete="tel" required>
         </div>
-        <div class="lead__field">
-          <label for="snap-email-hero">Email</label>
-          <input type="email" id="snap-email-hero" name="email" placeholder="you@email.com" autocomplete="email" required>
-        </div>
         <div class="lead__submit"><button class="btn btn--primary" type="submit">Audit my listing <span class="arr" aria-hidden="true">&rarr;</span></button></div>
       </form>
       <p class="snap__err" role="alert" hidden></p>
       <div class="lead__note snap__note">
-        $LOCK
-        <span>Free. Public listing data only - no login, nothing connected.</span>
         <button class="link-arrow snap__manual" type="button" data-open-manual>No link handy? Enter the details by hand <span class="arr" aria-hidden="true">&rarr;</span></button>
+      </div>
+
+      <div class="fomo" id="fomo" role="button" tabindex="0" data-unlock-url aria-label="Example audit preview. Paste your property link above to unlock your real score.">
+        <span class="fomo__eyebrow">Example audit</span>
+        <span class="fomo__cards">
+          <span class="fomo__card">
+            <span class="fomo__kicker">Listing health score</span>
+            <span class="fomo__val"><strong>61</strong><em>/100</em></span>
+            <span class="fomo__desc">Needs attention &mdash; missing <b class="fomo__gold">~\$2,400/mo</b></span>
+            <span class="fomo__meter" aria-hidden="true"><i class="fomo__meter-fill" style="width:61%"></i><i class="fomo__meter-gap" style="width:39%"></i></span>
+          </span>
+          <span class="fomo__card">
+            <span class="fomo__kicker">Your earnings vs. top 10%</span>
+            <span class="fomo__val fomo__val--money"><span>\$4,800/mo</span><em>vs</em><span class="fomo__gold">\$7,200/mo</span></span>
+            <span class="fomo__compare" aria-hidden="true">
+              <span class="fomo__row"><span>You</span><i class="fomo__track"><b class="fomo__bar-you"></b></i></span>
+              <span class="fomo__row fomo__row--top"><span>Top 10%</span><i class="fomo__track"><b class="fomo__bar-top"></b></i></span>
+            </span>
+          </span>
+          <span class="fomo__card fomo__card--locked">
+            <span class="fomo__kicker fomo__kicker--accent">Top 2 actions to improve revenue</span>
+            <span class="fomo__fixes">
+              <span><b>1. Pricing</b> <span class="fomo__blur" aria-hidden="true">Weekend rates sit below comps</span></span>
+              <span><b>2. Photos</b> <span class="fomo__blur" aria-hidden="true">Cover crops pool and view</span></span>
+            </span>
+            <span class="fomo__meter fomo__meter--locked" aria-hidden="true"><i class="fomo__meter-lock"></i></span>
+          </span>
+        </span>
+        <span class="fomo__gapbar">
+          <span class="fomo__gap">Revenue gap: <b>\$2,400/mo</b></span>
+          <span class="fomo__cta">See your gap <span aria-hidden="true">&rarr;</span></span>
+        </span>
       </div>
     </div>
   </div>
@@ -89,17 +102,13 @@ cat <<HTML
             <input type="tel" id="mf-wa" name="whatsapp" placeholder="+62 …" autocomplete="tel" required>
           </div>
           <div class="afield">
-            <label for="mf-email">Email <b>*</b></label>
-            <input type="email" id="mf-email" name="email" placeholder="you@email.com" autocomplete="email" required>
-          </div>
-          <div class="afield">
             <label for="mf-url">Listing URL</label>
             <input type="text" id="mf-url" name="url" placeholder="If you have one" inputmode="url" autocapitalize="off" spellcheck="false">
           </div>
 
           <div class="afield afield--wide">
             <label for="mf-title">Listing title <b>*</b></label>
-            <input type="text" id="mf-title" name="title" placeholder="e.g. Clifftop 5BR Villa, Infinity Pool, Uluwatu" maxlength="120" required>
+            <input type="text" id="mf-title" name="title" placeholder="e.g. Clifftop 5BR Property, Infinity Pool, Uluwatu" maxlength="120" required>
             <span class="afield__hint">Paste it exactly as it appears - length, wording and the area name are all scored.</span>
           </div>
           <div class="afield afield--wide">
@@ -187,8 +196,8 @@ cat <<HTML
 <section class="section section--sand" id="foundation" data-after hidden>
   <div class="wrap">
     <div class="sec-head sec-head--center">
-      <span class="eyebrow">The full \$290 Foundation package</span>
-      <h2>Foundation - <span class="teal">Airbnb Revenue Audit.</span></h2>
+      <span class="eyebrow">Where your property is losing money</span>
+      <h2>The \$290 audit: <span class="teal">your rates, your comps, and a gameplan.</span></h2>
       <hr class="rule-line">
     </div>
 
@@ -199,11 +208,11 @@ cat <<HTML
         <div class="plan__price"><em>Only</em>\$290<span>to find a five-figure gap. One payment, no subscription.</span></div>
         <p class="plan__intro">What you get</p>
         <ul class="plan__list">
-          <li>$TICK <span><b>Full listing audit with your inputs</b> - your villa vs comparable properties: ADR, occupancy, revenue signals, review score, min-stay, amenities listed and missing.</span></li>
+          <li>$TICK <span><b>Full listing audit with your inputs</b> - your property vs comparable properties: ADR, occupancy, revenue signals, review score, min-stay, amenities listed and missing.</span></li>
           <li>$TICK <span><b>1-on-1 60-min expert consultation</b> - a screen-share walkthrough of the findings, with the recording to keep.</span></li>
           <li>$TICK <span><b>30-day gameplan for your property</b> - what to fix first, with KPI targets to watch.</span></li>
-          <li>$TICK <span><b>Done-for-you title, opening hook and caption rewrite</b> - written for your villa, ready to paste.</span></li>
-          <li>$TICK <span><b>Peak and low-season pricing and min-stay rulebook.</b></span></li>
+          <li>$TICK <span><b>Done-for-you title, opening hook and caption rewrite</b> - written for your property, ready to paste.</span></li>
+          <li>$TICK <span><b>Min-stay rulebook.</b></span></li>
           <li>$TICK <span><b>Q&amp;A during the 30 days</b>, plus AI prompts for your guest messaging.</span></li>
           <li>$TICK <span><b>Airbnb owner community.</b></span></li>
         </ul>
@@ -211,7 +220,7 @@ cat <<HTML
       </article>
 
       <aside class="fd-side">
-        <img class="fd-photo" src="/assets/img/villa-living.jpg" alt="Villa bedroom with a revenue analytics overlay" width="1024" height="585" loading="lazy" decoding="async">
+        <img class="fd-photo" src="/assets/img/villa-living.jpg" alt="Property bedroom with a revenue analytics overlay" width="1024" height="585" loading="lazy" decoding="async">
         <div class="fd-mini fd-mini--seal">
           $(fd_seal pkg)
           <div>
@@ -220,6 +229,95 @@ cat <<HTML
           </div>
         </div>
       </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="section section--paper" id="cases">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">Client results</span>
+      <h2>Real villas. <span class="teal">Measured revenue lift.</span></h2>
+      <hr class="rule-line">
+    </div>
+
+    <div class="grid grid--2 fd-cases">
+      <article class="fd-case">
+        <div class="fd-case__media">
+          <img src="/assets/img/case-villa-dew.webp" alt="Villa Dew pool and tropical garden in Canggu, Bali" width="1024" height="576" loading="lazy" decoding="async">
+          <span class="fd-case__tag">Case study &middot; Villa Dew, Canggu</span>
+        </div>
+        <div class="fd-case__body">
+          <div class="fd-case__head">
+            <h3>Villa Dew &middot; Canggu, Bali</h3>
+            <p class="fd-case__meta">4 bedrooms &middot; Canggu, Bali</p>
+          </div>
+          <div class="fd-case__stat">
+            <strong>+26%</strong>
+            <span>Monthly Airbnb revenue</span>
+          </div>
+          <div class="fd-case__occ">
+            <div class="fd-case__occ-head">
+              <b>49% &rarr; 72% occupancy</b>
+            </div>
+            <div class="fd-case__bars" aria-label="Occupancy increased from 49 percent in 2025 to 72 percent in 2026">
+              <div class="fd-case__bar-row">
+                <span class="fd-case__yr">2025</span>
+                <span class="fd-case__track"><i class="fd-case__fill fd-case__fill--muted" style="width:49%"></i></span>
+                <b class="fd-case__pct fd-case__pct--muted">49%</b>
+              </div>
+              <div class="fd-case__bar-row">
+                <span class="fd-case__yr fd-case__yr--now">2026</span>
+                <span class="fd-case__track"><i class="fd-case__fill fd-case__fill--brand" style="width:72%"></i></span>
+                <b class="fd-case__pct fd-case__pct--brand">72%</b>
+              </div>
+            </div>
+          </div>
+          <p class="fd-case__note">Full-year 2025 vs. July&ndash;December 2026, which includes peak season and stays booked through December 31.</p>
+          <a class="link-arrow fd-case__cta" href="#snapshot" data-focus-snap>Get my free revenue analysis <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="fd-case">
+        <div class="fd-case__media">
+          <picture>
+            <source srcset="/assets/img/case-addressbali.avif" type="image/avif">
+            <img src="/assets/img/case-addressbali.jpg" alt="AddressBali Uluwatu 9-bedroom luxury villa in Bingin, Uluwatu" width="1440" height="960" loading="lazy" decoding="async">
+          </picture>
+          <span class="fd-case__tag">Case study &middot; AddressBali Uluwatu</span>
+        </div>
+        <div class="fd-case__body">
+          <div class="fd-case__head">
+            <h3>AddressBali Uluwatu</h3>
+            <p class="fd-case__meta">9 bedrooms &middot; Bingin, Uluwatu</p>
+          </div>
+          <div class="fd-case__stat">
+            <strong>+70%</strong>
+            <span>Rental revenue year over year</span>
+          </div>
+          <div class="fd-case__occ">
+            <div class="fd-case__occ-head">
+              <b>67% &rarr; 81% July occupancy</b>
+              <span>July 2025 vs. July 2026</span>
+            </div>
+            <div class="fd-case__bars" aria-label="July occupancy increased from 67 percent in July 2025 to 81 percent in July 2026">
+              <div class="fd-case__bar-row">
+                <span class="fd-case__yr">Jul 2025</span>
+                <span class="fd-case__track"><i class="fd-case__fill fd-case__fill--muted" style="width:67%"></i></span>
+                <b class="fd-case__pct fd-case__pct--muted">67%</b>
+              </div>
+              <div class="fd-case__bar-row">
+                <span class="fd-case__yr fd-case__yr--now">Jul 2026</span>
+                <span class="fd-case__track"><i class="fd-case__fill fd-case__fill--brand" style="width:81%"></i></span>
+                <b class="fd-case__pct fd-case__pct--brand">81%</b>
+              </div>
+            </div>
+          </div>
+          <p class="fd-case__note">Revenue compares the latest 12 months with the prior 12 months. Source: Guesty and Airbnb, October 2026.</p>
+          <a class="link-arrow fd-case__cta" href="#snapshot" data-focus-snap>Get my free revenue analysis <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -233,10 +331,10 @@ cat <<HTML
       </div>
       <div>
         <span class="eyebrow">What you get free</span>
-        <h2 class="split__title" style="margin-top:.5em">Free Airbnb <b>Revenue Snapshot.</b></h2>
-        <p class="lead-p">Send your listing link. We read it, compare it with villas of the same size around you, and show you the gaps:</p>
+        <h2 class="split__title" style="margin-top:.5em">Complimentary Property <b>Revenue Diagnostic.</b></h2>
+        <p class="lead-p">Send your listing link. We read it, compare it with properties of the same size around you, and show you the gaps:</p>
         <ul class="ticks" style="margin-top:1.2rem">
-          <li>$TICK <span><b>Your market band</b>: what same-size villas near you earn, and where the top 10% start.</span></li>
+          <li>$TICK <span><b>Your market band</b>: what same-size properties near you earn, and where the top 10% start.</span></li>
           <li>$TICK <span><b>The rating of your current listing</b>, scored out of 100.</span></li>
           <li>$TICK <span><b>You vs the top 10%</b>: rating, reviews, Superhost and amenities.</span></li>
           <li>$TICK <span><b>Your top fixes</b>, and which upgrades would pay for themselves.</span></li>
@@ -255,7 +353,7 @@ cat <<HTML
   <div class="wrap">
     <div class="sec-head sec-head--center">
       <span class="eyebrow">Free vs Foundation</span>
-      <h2>\$2,900 of work. <span class="teal">Yours for \$290.</span></h2>
+      <h2>\$1,880 of work. <span class="teal">Yours for \$290.</span></h2>
       <hr class="rule-line">
     </div>
 
@@ -271,18 +369,18 @@ cat <<HTML
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Listing basic audit</th><td>$YES</td><td class="fd-was"><s>\$450</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">Listing full audit with your inputs</th><td>$NO</td><td class="fd-was"><s>\$500</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">1-on-1 60-min expert consultation</th><td>$NO</td><td class="fd-was"><s>\$400</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">Done-for-you title, opening hook and caption rewrite</th><td>$NO</td><td class="fd-was"><s>\$150</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">30-day gameplan for your property</th><td>$NO</td><td class="fd-was"><s>\$700</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">Q&amp;A session during the 30 days</th><td>$NO</td><td class="fd-was"><s>\$250</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">AI prompts for messaging</th><td>$NO</td><td class="fd-was"><s>\$250</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">Peak and low-season pricing and min-stay rulebook</th><td>$NO</td><td class="fd-was"><s>\$150</s></td><td class="is-pro">$YES</td></tr>
-          <tr><th scope="row">Airbnb owner community</th><td>$NO</td><td class="fd-was"><s>\$50</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Listing basic audit</th><td>$YES</td><td class="fd-was"><s>\$100</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Listing full audit with your inputs</th><td>$NO</td><td class="fd-was"><s>\$350</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">1-on-1 60-min expert consultation</th><td>$NO</td><td class="fd-was"><s>\$450</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Done-for-you title, opening hook and caption rewrite</th><td>$NO</td><td class="fd-was"><s>\$180</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">30-day gameplan for your property</th><td>$NO</td><td class="fd-was"><s>\$400</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Q&amp;A session during the 30 days</th><td>$NO</td><td class="fd-was"><s>\$150</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">AI prompts for messaging</th><td>$NO</td><td class="fd-was"><s>\$50</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Min-stay rulebook</th><td>$NO</td><td class="fd-was"><s>\$90</s></td><td class="is-pro">$YES</td></tr>
+          <tr><th scope="row">Airbnb owner community</th><td>$NO</td><td class="fd-was"><s>\$110</s></td><td class="is-pro">$YES</td></tr>
         </tbody>
         <tfoot>
-          <tr class="fd-total"><th scope="row">Total</th><td>$NO</td><td class="fd-was">\$2,900</td><td class="is-pro"><b>\$290</b></td></tr>
+          <tr class="fd-total"><th scope="row">Total</th><td>$NO</td><td class="fd-was">\$1,880</td><td class="is-pro"><b>\$290</b></td></tr>
         </tfoot>
       </table>
     </div>
@@ -301,13 +399,13 @@ cat <<HTML
 
     <div class="steps steps--4" style="margin-top:clamp(38px,5vw,58px)">
       <div class="step">
-        <img class="step__img" src="/assets/img/why-sops.jpg" alt="Intake documents on a villa table" width="1048" height="766" loading="lazy" decoding="async">
+        <img class="step__img" src="/assets/img/why-sops.jpg" alt="Intake documents on a table" width="1048" height="766" loading="lazy" decoding="async">
         <span class="step__n" aria-hidden="true">1</span>
         <h3>Buy Foundation - \$290</h3>
         <p>Complete a short intake: OTA links, current revenue, occupancy and so on.</p>
       </div>
       <div class="step">
-        <img class="step__img" src="/assets/img/diff-insights.jpg" alt="Market data for comparable villas" width="1024" height="585" loading="lazy" decoding="async">
+        <img class="step__img" src="/assets/img/diff-insights.jpg" alt="Market data for comparable properties" width="1024" height="585" loading="lazy" decoding="async">
         <span class="step__n" aria-hidden="true">2</span>
         <h3>Personalised analytics in 24h</h3>
         <p>We prepare public data + comps. No account access. Nothing connected.</p>
@@ -319,7 +417,7 @@ cat <<HTML
         <p>We walk through the findings together and build your personalised 30-day gameplan.</p>
       </div>
       <div class="step">
-        <img class="step__img" src="/assets/img/villa-pool.jpg" alt="Villa owner relaxing on a terrace above the ocean" width="1307" height="729" loading="lazy" decoding="async">
+        <img class="step__img" src="/assets/img/villa-pool.jpg" alt="Property owner relaxing on a terrace above the ocean" width="1307" height="729" loading="lazy" decoding="async">
         <span class="step__n" aria-hidden="true">4</span>
         <h3>You leave with clarity</h3>
         <p>Recording, outline and next steps.</p>
@@ -353,7 +451,7 @@ cat <<HTML
     <div class="sec-head sec-head--center">
       <span class="eyebrow">The difference</span>
       <h2>Why work <span class="teal">with us?</span></h2>
-      <p>We are not property managers. We run a 3-phase system built for luxury 5+ bedroom properties, aimed at one thing: your villa in the top 10% of its market.</p>
+      <p>We are not property managers. We run a 3-phase system built for luxury 5+ bedroom properties, aimed at one thing: your property in the top 10% of its market.</p>
       <hr class="rule-line">
     </div>
     <div class="grid grid--3 fd-phases" style="margin-top:clamp(34px,4.5vw,52px)">
@@ -362,7 +460,7 @@ cat <<HTML
         <h3>Revenue strategy</h3>
         <ul class="ticks">
           <li>$TICK <span><b>Know your numbers.</b> Full revenue analytics and a tailored growth strategy.</span></li>
-          <li>$TICK <span><b>Beat your competition.</b> Benchmark against the villas competing for your guests.</span></li>
+          <li>$TICK <span><b>Beat your competition.</b> Benchmark against the properties competing for your guests.</span></li>
           <li>$TICK <span><b>Invest smarter.</b> The upgrades and amenities with the highest return.</span></li>
         </ul>
       </article>
@@ -385,12 +483,17 @@ cat <<HTML
         </ul>
       </article>
     </div>
-    <div class="fd-goal">
-      <span class="fd-goal__n">10%</span>
-      <div>
-        <span class="eyebrow eyebrow--gold">The goal</span>
-        <h3>Your villa in the top 10% of its market.</h3>
-        <p>The top 10% is where guests pay a premium for a villa that is built and marketed to be distinct: fewer nights discounted, more booked a year ahead. Results start to show after 4 months, and your own team keeps running the house.</p>
+    <div class="fd-goal fd-goal--accent">
+      <div class="fd-goal__body">
+        <span class="fd-goal__n">10%</span>
+        <div>
+          <span class="eyebrow eyebrow--light">The goal</span>
+          <h3>Your property in the top 10% of its market.</h3>
+          <p>The top 10% is where guests pay a premium for a property that is built and marketed to be distinct: fewer nights discounted, more booked a year ahead. Results start to show after 4 months, and your own team keeps running the house.</p>
+        </div>
+      </div>
+      <div class="fd-goal__media">
+        <img src="/assets/img/goal-top10.jpg" alt="Distinctive 5-bedroom luxury Bali villa at twilight overlooking a calm infinity pool" width="1200" height="800" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="fd-cta-row"><a class="btn btn--primary" href="#foundation" data-buy>Unlock Foundation - \$290 <span class="arr" aria-hidden="true">&rarr;</span></a><span>90-day money-back guarantee</span></div>
@@ -437,7 +540,7 @@ cat <<HTML
   <div class="final__video" data-video="Igwinx0keg8" aria-hidden="true"></div>
   <div class="wrap final__inner">
     <span class="eyebrow eyebrow--light">Foundation - \$290</span>
-    <h2>Stop guessing why your villa isn't making more.</h2>
+    <h2>Stop guessing why your property isn't making more.</h2>
     <ul class="fd-final__points">
       <li>$TICK <span>Unlock Foundation for \$290 to see where your gaps are.</span></li>
       <li>$TICK <span>Get a personalised gameplan for maximum revenue.</span></li>
@@ -457,10 +560,6 @@ cat <<HTML
     <span class="eyebrow">Foundation - \$290</span>
     <h3 id="fd-buy-h">Reserve your Foundation audit</h3>
     <p class="fd-dialog__p">Leave your details and we'll send your secure payment link and the short intake form within one business day.</p>
-    <div class="afield">
-      <label for="buy-email">Email <b>*</b></label>
-      <input type="email" id="buy-email" name="email" placeholder="you@email.com" autocomplete="email" required>
-    </div>
     <div class="afield">
       <label for="buy-wa">WhatsApp number <b>*</b></label>
       <input type="tel" id="buy-wa" name="whatsapp" placeholder="+62 …" autocomplete="tel" required>

@@ -264,9 +264,9 @@ linked from the menu or footer, and not in `sitemap.xml` - share the URL directl
 
 **Before a report.** The hero works like flatiro.com/audit: paste an Airbnb or
 Booking.com link and get a score in about a minute. The difference is that the
-**WhatsApp number and email are required** to run it. Below the hero: what the free
+**WhatsApp number is required** to run it (the email field was removed on 18 December 2026). Below the hero: what the free
 snapshot includes, Free vs Foundation, how it works (plus what Foundation is not and
-the 90-day guarantee), bonuses, FAQ, and a final CTA with the same three fields.
+the 90-day guarantee), bonuses, FAQ, and a final CTA with the same two fields.
 
 **After a report.** The snapshot shows the score, the six-category breakdown and the
 **top 3 fixes only**. The remaining fixes sit blurred behind a lock, next to a
@@ -351,7 +351,7 @@ From the "LP Fixes" tab of "IndaVillas - Landing Page 10/2026 290$":
   `assets/js/vendor/libphonenumber-max.js`, about 60 KB gzipped, loaded in the
   background). A number without `+country code` is read as Indonesian; a valid one is
   rewritten in international format before it goes into the lead email.
-- **Value table**: what each part normally costs, $2,900 in total, against $290.
+- **Value table**: what each part normally costs, $1,880 in total, against $290.
 - **Removed**: the upgrade-credit box, every "credited if you upgrade" line, links to
   /pricing/, the "implement everything" FAQ, and the bonuses section (the video and
   images are no longer mentioned anywhere).

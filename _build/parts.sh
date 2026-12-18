@@ -95,7 +95,7 @@ cat <<HTML
     <a class="btn btn--primary btn--block" href="#analysis">Get your free revenue analysis</a>
     <div class="drawer__meta">
       <a href="mailto:hi.flatiro@gmail.com">hi.flatiro@gmail.com</a>
-      <span>Management for 5+ bedroom luxury villas.</span>
+      <span>Management for 5+ bedroom luxury properties.</span>
     </div>
   </div>
 </div>
@@ -215,7 +215,7 @@ cat <<HTML
           <span class="brand__mark">$BRAND_MARK</span>
           <span><b>Inda</b>Villas</span>
         </a>
-        <p class="footer__blurb">Revenue management for 5+ bedroom luxury villas. We grow occupancy, nightly rate and long term asset value, while your own team keeps running the house.</p>
+        <p class="footer__blurb">Revenue management for 5+ bedroom luxury properties. We grow occupancy, nightly rate and long term asset value, while your own team keeps running the house.</p>
         <div class="footer__badges">
           <span class="fbadge">15 to 50% revenue lift</span>
           <span class="fbadge">Live in 10 days</span>

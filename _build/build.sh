@@ -60,7 +60,7 @@ echo "Building IndaVillas…"
 # phone dock and a link-free footer. Its script is an ES module because it
 # imports Flatiro's scoring engine from assets/js/engine/.
 mkdir -p foundation
-{ head_open "Audit Your Listing in 1 Minute - Free Airbnb Revenue Snapshot | IndaVillas" \
+{ head_open "Audit Your Listing in 1 Minute - Complimentary Property Revenue Diagnostic | IndaVillas" \
     "Paste your Airbnb or Booking.com link and get a free revenue snapshot in about a minute. Then unlock Foundation: a full comp audit and a 60-minute live consult for \$290." \
     "/foundation/" "<script type=\"module\" src=\"/assets/js/foundation.js?v=$ASSET_V\"></script>" foundation
   page_foundation
