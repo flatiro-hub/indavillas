@@ -165,6 +165,47 @@ function paintNights(upTo) {
 
 /* ---------- 5. Forms + plan picker ---------- */
 const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/hi.flatiro@gmail.com';
+// Resolves once the email is accepted. FormSubmit can take over a minute to
+// answer, so the send carries on if the page is closed (keepalive).
+async function postLead(data) {
+  const res = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: data, keepalive: true });
+  if (!res.ok) throw new Error('status ' + res.status);
+  const reply = await res.json().catch(() => null);
+  // It can answer 200 and still refuse. Nothing is delivered then.
+  if (reply && String(reply.success) === 'false') throw Object.assign(new Error(reply.message || 'refused'), { refused: true });
+}
+// Tries twice more after a quick failure, or at once if the visitor leaves in between.
+async function sendLead(data) {
+  let failedAt = 0;
+  let leaving = null;
+  const onLeave = () => {
+    if (!failedAt || leaving) return;
+    // Closing the page reports a running send as failed just before this event,
+    // while the browser still finishes it. Sending again would double it.
+    leaving = performance.now() - failedAt < 1000 ? Promise.resolve() : postLead(data);
+    leaving.catch(() => {});
+  };
+  addEventListener('pagehide', onLeave);
+  try {
+    for (const wait of [2000, 8000, 0]) {
+      const started = performance.now();
+      try {
+        await postLead(data);
+        return;
+      } catch (err) {
+        console.warn('[lead] email not sent:', err.message);
+        // After a long wait it may have gone through, so do not risk a second email.
+        if (err.refused || !wait || performance.now() - started > 30000) throw err;
+        failedAt = performance.now();
+        await new Promise((done) => setTimeout(done, wait));
+        failedAt = 0;
+        if (leaving) { await leaving; return; }
+      }
+    }
+  } finally {
+    removeEventListener('pagehide', onLeave);
+  }
+}
 document.querySelectorAll('[data-form]').forEach((form) => {
   const status = form.querySelector('[data-status]');
   const submit = form.querySelector('[type=submit]');
@@ -199,9 +240,11 @@ document.querySelectorAll('[data-form]').forEach((form) => {
     if (firstBad) { firstBad.focus(); return; }
     submit.disabled = true;
     label.textContent = 'Sending…';
+    const slowNote = setTimeout(() => {
+      status.textContent = 'Still sending. This can take a minute. You can close this page and it will finish on its own.';
+    }, 5000);
     try {
-      const res = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      if (!res.ok) throw new Error('status ' + res.status);
+      await sendLead(new FormData(form));
       form.classList.add('is-sent');
       status.classList.add('is-ok');
       status.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg><span>Thank you. It is on its way, and we reply within one business day.</span>';
@@ -212,6 +255,8 @@ document.querySelectorAll('[data-form]').forEach((form) => {
       status.textContent = "That didn't send. Check your connection and try again, or email hi.flatiro@gmail.com.";
       submit.disabled = false;
       label.textContent = submitLabel;
+    } finally {
+      clearTimeout(slowNote);
     }
   });
 });

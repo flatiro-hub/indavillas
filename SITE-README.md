@@ -74,6 +74,11 @@ FormSubmit sends a **one-time confirmation email** the first time a form on a ne
 domain submits. Until you click the link in that email, leads are not delivered.
 Submit the form once yourself after going live and confirm it.
 
+The v4 pages and the blog send through `v4/main.js` (section 5). FormSubmit can take over
+a minute to answer, so a send finishes even if the visitor closes the page, and after five
+seconds the form says it is still sending. A quick failure is retried twice. If FormSubmit
+answers "200 OK" but refuses the request, the visitor sees an error instead of "Thank you".
+
 To change the destination address, edit **one line** in `assets/js/site.js`:
 
 ```js
