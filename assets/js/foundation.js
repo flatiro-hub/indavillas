@@ -153,15 +153,38 @@ function syncContact(c) {
 
 /* ---------- lead email ----------
    One email per attempt. It goes out once the audit settles, so it carries
-   the score - or straight away if the visitor leaves while it is running. */
+   the score - or straight away if the visitor leaves while it is running.
+   A send that fails is tried again, and once more when the visitor leaves. */
+const LEAD_RETRY_MS = [2000, 8000];
+const LEFT_EARLY = { audit_status: "Visitor left before the audit finished" };
 function queueLead(fields) {
-  state.lead = { fields, sent: false };
+  state.lead = { fields, sent: false, settled: false, sending: null, error: null };
 }
-function sendLead(extra, keepalive) {
+// Resolves to true once the email is accepted, false if it never was.
+async function sendLead(extra) {
   const lead = state.lead;
-  if (!lead || lead.sent) return;
-  lead.sent = true;
-  postLead({ ...lead.fields, ...extra }, keepalive).catch(() => {});
+  if (!lead) return false;
+  if (lead.sent) return true;
+  lead.settled = true;
+  lead.fields = { ...lead.fields, ...extra };
+  for (const wait of [0, ...LEAD_RETRY_MS]) {
+    if (wait) await new Promise(done => setTimeout(done, wait));
+    if (await deliverLead(lead, lead.fields)) return true;
+    if (lead.error && lead.error.rejected) break; // trying again cannot help
+  }
+  return false;
+}
+function deliverLead(lead, fields, keepalive) {
+  if (lead.sent) return Promise.resolve(true);
+  if (lead.sending) return lead.sending; // never two emails for one attempt
+  lead.sending = postLead(fields, keepalive)
+    .then(() => { lead.sent = true; })
+    .catch(err => {
+      lead.error = err;
+      console.warn("[lead] email not sent:", err.message);
+    })
+    .then(() => { lead.sending = null; return lead.sent; });
+  return lead.sending;
 }
 function postLead(fields, keepalive) {
   if (fields._honey) return Promise.resolve(); // a bot filled the hidden field
@@ -176,16 +199,26 @@ function postLead(fields, keepalive) {
     headers: { Accept: "application/json" },
     body: fd,
     keepalive: !!keepalive,
-  }).then(res => {
+  }).then(async res => {
     if (!res.ok) throw new Error("lead " + res.status);
+    // FormSubmit can answer 200 with success "false", e.g. while the inbox
+    // has not clicked its activation link. Nothing is delivered then.
+    const data = await res.json().catch(() => null);
+    if (data && String(data.success) === "false") {
+      throw Object.assign(new Error(data.message || "rejected"), { rejected: true });
+    }
     return res;
   });
 }
-const LEFT_EARLY = { audit_status: "Visitor left before the audit finished" };
+function leadOnLeave() {
+  const lead = state.lead;
+  if (!lead || lead.sent || (lead.error && lead.error.rejected)) return;
+  deliverLead(lead, lead.settled ? lead.fields : { ...lead.fields, ...LEFT_EARLY }, true);
+}
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") sendLead(LEFT_EARLY, true);
+  if (document.visibilityState === "hidden") leadOnLeave();
 });
-addEventListener("pagehide", () => sendLead(LEFT_EARLY, true));
+addEventListener("pagehide", leadOnLeave);
 
 function leadSummary(listing, report) {
   return {
@@ -224,7 +257,7 @@ function showError(code) {
     '<button class="btn btn--outline btn--sm" type="button" data-retry>Try again</button> ' +
     '<button class="btn btn--primary btn--sm" type="button" data-open-manual>Enter details by hand</button>' +
     "</span>" +
-    "<em>Your details came through - we will still be in touch with your snapshot.</em></div>";
+    "<em data-lead-note></em></div>";
 }
 function hideStatus() {
   clearInterval(msgTimer);
@@ -287,7 +320,12 @@ async function startAudit(form) {
   } catch (err) {
     const code = (err && err.code) || "network";
     showError(code);
-    sendLead({ audit_status: "Audit failed (" + code + ")" });
+    const note = $("[data-lead-note]", statusEl);
+    sendLead({ audit_status: "Audit failed (" + code + ")" }).then(sent => {
+      note.textContent = sent
+        ? "Your details came through - we will still be in touch with your snapshot."
+        : "Your details did not reach us. Email hi.flatiro@gmail.com and we will send your snapshot.";
+    });
   } finally {
     setBusy(false);
   }

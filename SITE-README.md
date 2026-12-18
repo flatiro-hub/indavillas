@@ -285,6 +285,9 @@ in the engine files. Note: `/listing-audit/` still uses the older port in
 the subject **"New Foundation snapshot - IndaVillas"**. It includes the listing URL,
 WhatsApp, email, score, top fixes, and whether the audit completed or failed. If the
 visitor leaves before the audit finishes, the lead is sent then, without a score.
+A failed send is retried twice, then once more when the visitor leaves. FormSubmit can
+answer "200 OK" without delivering (for example before its activation link is clicked);
+the page treats that as a failure and logs the reason in the browser console as `[lead]`.
 
 **Taking payment.** Set `CHECKOUT_URL` at the top of `assets/js/foundation.js` to a
 Stripe Payment Link for $290 (Stripe > Payment links > + New), then rebuild. Until
