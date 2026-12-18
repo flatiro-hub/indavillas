@@ -308,35 +308,53 @@ function scoreAmenities(l, warnings, S) {
   return cat;
 }
 
+// Reviews & host = 25: star rating 11, review count 11, Superhost 3.
+// A listing with no reviews scores 0 on both review rows (it is not "unknown"),
+// so a brand-new Superhost listing can no longer be stretched to 25/25.
+// Under a 4.70 rating the review-count score is multiplied by 0.25: many
+// mediocre reviews make a low rating harder to recover, not easier.
+export const LOW_RATING = 4.7;
+export function ratingPoints(r) {
+  if (!(r > 0)) return 0;
+  return r >= 4.95 ? 11 : r >= 4.9 ? 10 : r >= 4.85 ? 9 : r >= 4.8 ? 8 : r >= 4.75 ? 6
+    : r >= 4.7 ? 5 : r >= 4.6 ? 3 : r >= 4.4 ? 2 : 1;
+}
+export function reviewCountPoints(n, r) {
+  if (!(n > 0)) return 0;
+  const p = n >= 150 ? 11 : n >= 100 ? 10 : n >= 75 ? 9 : n >= 50 ? 8 : n >= 30 ? 6
+    : n >= 15 ? 4 : n >= 5 ? 2 : 1;
+  return r > 0 && r < LOW_RATING ? p * 0.25 : p;
+}
+
 function scoreReviews(l, warnings, S) {
   const cat = category("reviews", S.cat.reviews);
-  const r = l.rating;
-  // r === 0 means "no rating yet" on every platform (scales start at 1) —
-  // the zero-review-count row below already tells that story.
-  if (r != null && r > 0) {
-    const p = r >= 4.9 ? 10 : r >= 4.8 ? 8 : r >= 4.6 ? 6 : r >= 4.2 ? 4 : 2;
+  const rated = l.rating != null && l.rating > 0;
+  // No rating and no count while the host block was read = a listing with no
+  // reviews yet. Nothing read at all = the scrape missed the section.
+  const noReviews = l.reviewCount === 0 || (!rated && l.reviewCount == null && l.isSuperhost != null);
+  const n = noReviews ? 0 : l.reviewCount;
+  const r = rated ? l.rating : null;
+  if (r != null) {
     const shown = l.ratingDisplay ?? r; // Booking listings show their native /10 figure
-    cat.add(S.check.rating, 10, p, S.note.rating(shown), r < 4.8 ? {
+    cat.add(S.check.rating, 11, ratingPoints(r), S.note.rating(shown), r < 4.8 ? {
       text: S.fix.rating(shown),
       impact: "high",
     } : null);
-  } else if (r == null && l.reviewCount !== 0) {
-    // With zero reviews the missing rating is self-evident — the review-count
-    // row says it; a "rating unavailable" warning would just be noise.
+  } else if (noReviews) {
+    cat.add(S.check.rating, 11, 0, S.note.reviews(0), null);
+  } else {
     warnings.push(S.warn.rating);
   }
-  const n = l.reviewCount;
   if (n != null) {
-    const p = n >= 150 ? 10 : n >= 75 ? 8 : n >= 30 ? 6 : n >= 10 ? 4 : n >= 1 ? 2 : 0;
-    cat.add(S.check.reviewCount, 10, p, S.note.reviews(n), n < 30 ? {
-      text: n === 0 ? S.fix.reviewsNone : S.fix.reviewsFew(n),
+    cat.add(S.check.reviewCount, 11, reviewCountPoints(n, r), S.note.reviews(n), n < 30 || (r != null && r < LOW_RATING) ? {
+      text: n === 0 ? S.fix.reviewsNone : n < 30 ? S.fix.reviewsFew(n) : S.fix.rating(l.ratingDisplay ?? r),
       impact: "medium",
     } : null);
   } else {
     warnings.push(S.warn.reviews);
   }
   if (l.isSuperhost != null) {
-    cat.add(S.check.superhost, 5, l.isSuperhost ? 5 : 0, l.isSuperhost ? S.note.shYes : S.note.shNo, l.isSuperhost ? null : {
+    cat.add(S.check.superhost, 3, l.isSuperhost ? 3 : 0, l.isSuperhost ? S.note.shYes : S.note.shNo, l.isSuperhost ? null : {
       text: S.fix.superhost,
       impact: "quick",
     });

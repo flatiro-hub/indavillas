@@ -269,24 +269,41 @@
     return cat;
   }
 
+  // Reviews & host = 25: star rating 11, review count 11, Superhost 3.
+  // No reviews = 0 on both review rows (not "unknown"), so a new Superhost
+  // listing cannot be stretched to 25/25. Under 4.70 the count score x 0.25.
+  function ratingPoints(r) {
+    if (!(r > 0)) return 0;
+    return r >= 4.95 ? 11 : r >= 4.9 ? 10 : r >= 4.85 ? 9 : r >= 4.8 ? 8 : r >= 4.75 ? 6
+      : r >= 4.7 ? 5 : r >= 4.6 ? 3 : r >= 4.4 ? 2 : 1;
+  }
+  function reviewCountPoints(n, r) {
+    if (!(n > 0)) return 0;
+    var p = n >= 150 ? 11 : n >= 100 ? 10 : n >= 75 ? 9 : n >= 50 ? 8 : n >= 30 ? 6
+      : n >= 15 ? 4 : n >= 5 ? 2 : 1;
+    return r > 0 && r < 4.7 ? p * 0.25 : p;
+  }
+
   function scoreReviews(l) {
     var cat = category('reviews', S.cat.reviews);
-    var r = l.rating;
-    if (r != null && r > 0) {
-      var p = r >= 4.9 ? 10 : r >= 4.8 ? 8 : r >= 4.6 ? 6 : r >= 4.2 ? 4 : 2;
-      cat.add(S.check.rating, 10, p, S.note.rating(r), r < 4.8 ? {
+    var rated = l.rating != null && l.rating > 0;
+    var noReviews = l.reviewCount === 0 || (!rated && l.reviewCount == null && l.isSuperhost != null);
+    var n = noReviews ? 0 : l.reviewCount;
+    var r = rated ? l.rating : null;
+    if (r != null) {
+      cat.add(S.check.rating, 11, ratingPoints(r), S.note.rating(r), r < 4.8 ? {
         text: S.fix.rating(r), impact: 'high'
       } : null);
+    } else if (noReviews) {
+      cat.add(S.check.rating, 11, 0, S.note.reviews(0), null);
     }
-    var n = l.reviewCount;
     if (n != null) {
-      var rp = n >= 150 ? 10 : n >= 75 ? 8 : n >= 30 ? 6 : n >= 10 ? 4 : n >= 1 ? 2 : 0;
-      cat.add(S.check.reviewCount, 10, rp, S.note.reviews(n), n < 30 ? {
-        text: n === 0 ? S.fix.reviewsNone : S.fix.reviewsFew(n), impact: 'medium'
+      cat.add(S.check.reviewCount, 11, reviewCountPoints(n, r), S.note.reviews(n), n < 30 || (r != null && r < 4.7) ? {
+        text: n === 0 ? S.fix.reviewsNone : n < 30 ? S.fix.reviewsFew(n) : S.fix.rating(r), impact: 'medium'
       } : null);
     }
     if (l.isSuperhost != null) {
-      cat.add(S.check.superhost, 5, l.isSuperhost ? 5 : 0, l.isSuperhost ? S.note.shYes : S.note.shNo, l.isSuperhost ? null : {
+      cat.add(S.check.superhost, 3, l.isSuperhost ? 3 : 0, l.isSuperhost ? S.note.shYes : S.note.shNo, l.isSuperhost ? null : {
         text: S.fix.superhost, impact: 'quick'
       });
     } else {
