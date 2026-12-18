@@ -158,7 +158,7 @@ function syncContact(c) {
 const LEAD_RETRY_MS = [2000, 8000];
 const LEFT_EARLY = { audit_status: "Visitor left before the audit finished" };
 function queueLead(fields) {
-  state.lead = { fields, sent: false, settled: false, sending: null, error: null };
+  state.lead = { fields, sent: false, settled: false, sending: null, error: null, failedAt: 0 };
 }
 // Resolves to true once the email is accepted, false if it never was.
 async function sendLead(extra) {
@@ -174,19 +174,20 @@ async function sendLead(extra) {
   }
   return false;
 }
-function deliverLead(lead, fields, keepalive) {
+function deliverLead(lead, fields) {
   if (lead.sent) return Promise.resolve(true);
   if (lead.sending) return lead.sending; // never two emails for one attempt
-  lead.sending = postLead(fields, keepalive)
+  lead.sending = postLead(fields)
     .then(() => { lead.sent = true; })
     .catch(err => {
       lead.error = err;
+      lead.failedAt = performance.now();
       console.warn("[lead] email not sent:", err.message);
     })
     .then(() => { lead.sending = null; return lead.sent; });
   return lead.sending;
 }
-function postLead(fields, keepalive) {
+function postLead(fields) {
   if (fields._honey) return Promise.resolve(); // a bot filled the hidden field
   const fd = new FormData();
   Object.entries(fields).forEach(([k, v]) => {
@@ -198,7 +199,7 @@ function postLead(fields, keepalive) {
     method: "POST",
     headers: { Accept: "application/json" },
     body: fd,
-    keepalive: !!keepalive,
+    keepalive: true, // FormSubmit can take over a minute: finish even if the page is closed
   }).then(async res => {
     if (!res.ok) throw new Error("lead " + res.status);
     // FormSubmit can answer 200 with success "false", e.g. while the inbox
@@ -210,13 +211,19 @@ function postLead(fields, keepalive) {
     return res;
   });
 }
-function leadOnLeave() {
+function leadOnLeave(e) {
   const lead = state.lead;
   if (!lead || lead.sent || (lead.error && lead.error.rejected)) return;
-  deliverLead(lead, lead.settled ? lead.fields : { ...lead.fields, ...LEFT_EARLY }, true);
+  // Closing the page reports a running send as failed just before this event,
+  // while the browser still finishes it (keepalive). Sending again would double it.
+  if (lead.error && performance.now() - lead.failedAt < 1000) {
+    if (e.type === "pagehide") lead.sent = true;
+    return;
+  }
+  deliverLead(lead, lead.settled ? lead.fields : { ...lead.fields, ...LEFT_EARLY });
 }
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") leadOnLeave();
+document.addEventListener("visibilitychange", e => {
+  if (document.visibilityState === "hidden") leadOnLeave(e);
 });
 addEventListener("pagehide", leadOnLeave);
 
