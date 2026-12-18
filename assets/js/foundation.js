@@ -132,7 +132,7 @@ function checkContact(form) {
     showFormError(form, f.whatsapp, WA_ERROR);
     return false;
   }
-  if (!validEmail(f.email)) {
+  if (f.email && !validEmail(f.email)) {
     showFormError(form, f.email, "Add a valid email address.");
     return false;
   }
@@ -255,7 +255,7 @@ async function startAudit(form) {
   if (!eng.isListingUrl(url)) { showFormError(form, f.url, ERRORS.bad_url); return; }
   if (!checkContact(form)) return;
 
-  const contact = { url, whatsapp: f.whatsapp.value.trim(), email: f.email.value.trim() };
+  const contact = { url, whatsapp: f.whatsapp.value.trim(), email: f.email ? f.email.value.trim() : "" };
   f.url.value = url;
   syncContact(contact);
   lastForm = form;
@@ -347,13 +347,13 @@ function openManual() {
   const hero = snapForms[0];
   if (hero) {
     const h = hero.elements;
-    syncContact({ whatsapp: h.whatsapp.value.trim(), email: h.email.value.trim(), url: h.url.value.trim() });
+    syncContact({ whatsapp: h.whatsapp.value.trim(), email: h.email ? h.email.value.trim() : "", url: h.url.value.trim() });
   }
   hideStatus();
   openZone();
   manualWrap.hidden = false;
   const f = manualForm.elements;
-  const first = !validWhatsApp(f.whatsapp.value) ? f.whatsapp : !f.email.value.trim() ? f.email : f.title;
+  const first = !validWhatsApp(f.whatsapp.value) ? f.whatsapp : (f.email && !f.email.value.trim()) ? f.email : f.title;
   manualWrap.scrollIntoView({ behavior: smooth(), block: "start" });
   first.focus({ preventScroll: true });
 }
@@ -376,7 +376,7 @@ manualForm.addEventListener("submit", async e => {
 
   const url = f.url.value.trim() ? eng.normalizeInputUrl(f.url.value) : "";
   const tri = v => (v === "yes" ? true : v === "no" ? false : null);
-  const contact = { whatsapp: f.whatsapp.value.trim(), email: f.email.value.trim(), url };
+  const contact = { whatsapp: f.whatsapp.value.trim(), email: f.email ? f.email.value.trim() : "", url };
   syncContact(contact);
 
   const listing = eng.normalizeManual({
@@ -559,11 +559,10 @@ function render(listing, report, opts = {}) {
   const sizeLabel = beds ? `${beds}-bedroom` : "same-size";
   const prepared = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-  /* 1. the header and three tiles */
+  /* 1. the header */
   const head =
     `<header class="sn-head">` +
-      `<div><span class="eyebrow">IndaVillas · Revenue snapshot</span>` +
-      (opts.demo ? ' <span class="fd-demo">Sample report</span>' : "") +
+      `<div><div class="sn-kicker"><span class="eyebrow">IndaVillas</span> <span class="fd-demo">Revenue diagnostic</span></div>` +
       listingLine(listing) + `</div>` +
       `<span class="sn-date">Prepared ${esc(prepared)}</span>` +
     `</header>`;
@@ -601,19 +600,22 @@ function render(listing, report, opts = {}) {
   const fixesHtml = shown.length
     ? `<div class="afixes"><h3>Top ${shown.length} quick ${plural(shown.length, "fix", "fixes")}</h3><ul class="afix-list fd-fixes">${shown.map(fixItem).join("")}</ul></div>` : "";
   const lockHtml = locked > 0
-    ? `<div class="fd-lock"><ul class="afix-list fd-lock__rows" aria-hidden="true">` +
-        DECOY_FIXES.slice(0, Math.min(locked, 3)).map(([impact, cat, text]) => fixItem({ impact, category: cat, text, lost: rand(2, 9) })).join("") +
-      `</ul><div class="fd-lock__over"><span class="fd-lock__ic">${LOCK_SVG}</span>` +
-        `<b>${locked} more ${plural(locked, "fix", "fixes")}, ranked by revenue impact</b>` +
-        `<span>Unlocked in your Foundation audit, with the order to tackle them in.</span></div></div>` : "";
+    ? `<div class="amenband">` +
+        `<img class="amenband__img" src="/assets/img/amenband-bg.jpg" alt="Villa interior opening onto a terrace and infinity pool" width="1200" height="400" loading="lazy" decoding="async">` +
+        `<div class="amenband__ov" aria-hidden="true"></div>` +
+        `<div class="amenband__in">` +
+          `<p class="amenband__t">Get <em>all ${fixes.length} fixes</em>, ranked by what they add to your revenue.</p>` +
+          `<p class="amenband__sub">On the call we compare your rates and calendar with your competitors, then build a gameplan to raise your revenue.</p>` +
+          `<a class="btn btn--gold" href="#foundation" data-buy>Get all ${fixes.length} fixes - $290 <span class="arr" aria-hidden="true">&rarr;</span></a>` +
+        `</div>` +
+      `</div>` : "";
   const warn = (report.warnings || []).map(w => `<p class="fd-warn">${esc(dash(w))}</p>`).join("");
   const scoreBlock =
     `<section class="sn-sec"><div class="sn-sec__head"><span class="eyebrow">Listing score</span>` +
       `<h3>${pct} of 100 points.</h3></div>${warn}<div class="acats">${cats}</div>` +
       (short > 0 ? `<p class="sn-know sn-know--lead"><b>${short} ${plural(short, "point", "points")} short</b>, and all of them sit in your listing. None are in your pricing, your minimum-stay rules or your positioning.</p>` : `<p class="sn-know sn-know--lead"><b>Nothing to fix in what guests can see.</b> The money is now in pricing and positioning.</p>`) +
     `${fixesHtml}${lockHtml}` +
-    `<p class="sn-know"><b>Worth knowing:</b> you can score 100/100 and still be priced 20% below your market. That gap never shows up here.</p>` +
-    (locked > 0 ? ctaBand(`Get all ${fixes.length} fixes, ranked by what they add to your revenue.`) : "") + `</section>`;
+    `<p class="sn-know"><b>Worth knowing:</b> you can score 100/100 and still be priced 20% below your market. That gap never shows up here.</p></section>`;
 
   /* 3. you vs the top 10% */
   let vsBlock = "";
@@ -724,22 +726,75 @@ function render(listing, report, opts = {}) {
       `<p class="sn-know">Interior suggestions are part of Foundation: what to change, what it costs, and what it should do to your photos and your rate.</p></section>`;
 
   out.innerHTML =
-    `<div class="sn-top">${head}<div class="sn-tiles">${tileMarket}${tileScore}${tileComps}</div></div>` +
-    scoreBlock + vsBlock + gapBlock + roiBlock + compsTease(listing, m) + interior;
-
-  // The cover starts hidden and shows once it loads (a hotlinked platform
-  // image can fail); no loading="lazy" - a hidden lazy image never loads.
-  const cover = $(".fd-listing img", out);
-  if (cover) {
-    cover.addEventListener("load", () => { cover.hidden = false; }, { once: true });
-    cover.addEventListener("error", () => cover.remove(), { once: true });
-  }
+    scoreBlock + vsBlock + gapBlock + roiBlock + compsTease(listing, m, locked > 0 ? fixes.length : 0) + interior;
 
   out.hidden = false;
+  renderHeroAudit(listing, report, opts, head);
   unlockPage();
   if (!opts.quiet) {
-    out.scrollIntoView({ behavior: smooth(), block: "start" });
+    const target = $("#fomo") || out;
+    target.scrollIntoView({ behavior: smooth(), block: "start" });
     out.focus({ preventScroll: true });
+  }
+}
+
+function renderHeroAudit(listing, report, opts, headHtml) {
+  const fomo = $("#fomo");
+  if (!fomo) return;
+  const pct = Math.max(0, Math.min(100, report.score));
+  const scoreTier = pct < 60 ? "very-red" : pct < 80 ? "red" : pct < 93 ? "orange" : "white";
+  const upside = pct >= 76 ? "strong base, pricing upside left" : pct >= 52 ? "clear upside found" : "high upside found";
+  const where = listing.location ? ` for ${esc(listing.location)}` : "";
+  const top2 = (report.fixes || []).slice(0, 2);
+  const actionsHtml = top2.length
+    ? top2.map((f, i) =>
+        `<span class="fomo__action"><b>${i + 1}. ${esc(dash(f.category))}</b><span>${esc(dash(f.text))}</span></span>`
+      ).join("")
+    : `<span class="fomo__action"><b>Listing looks solid</b><span>The remaining upside is in pricing, min-stay &amp; comp positioning.</span></span>`;
+
+  fomo.classList.add("fomo--live");
+  fomo.removeAttribute("data-unlock-url");
+  fomo.removeAttribute("role");
+  fomo.removeAttribute("tabindex");
+  fomo.removeAttribute("aria-label");
+
+  fomo.innerHTML =
+    `<div class="fomo__villa">${headHtml}</div>` +
+    `<div class="fomo__cards">` +
+      `<div class="fomo__card">` +
+        `<span class="fomo__kicker">Listing health score</span>` +
+        `<span class="fomo__val fomo__val--${scoreTier}"><strong>${pct}</strong><em>/100</em></span>` +
+        `<span class="fomo__desc">Grade ${esc(report.grade)} &mdash; <b class="fomo__gold">${upside}</b></span>` +
+        `<span class="fomo__meter" aria-hidden="true"><i class="fomo__meter-fill" style="width:${pct}%"></i><i class="fomo__meter-gap" style="width:${100 - pct}%"></i></span>` +
+      `</div>` +
+      `<div class="fomo__card fomo__card--locked">` +
+        `<span class="fomo__kicker">Your earnings vs. top 10%</span>` +
+        `<span class="fomo__pending">${LOCK_SVG}<span>Pending <span class="fomo__gold">comp match</span></span></span>` +
+        `<span class="fomo__desc">Requires your actual revenue + manual lookalike check${where} &mdash; done live in Foundation.</span>` +
+        `<span class="fomo__compare" aria-hidden="true">` +
+          `<span class="fomo__row"><span>You</span><i class="fomo__track fomo__track--empty"></i></span>` +
+          `<span class="fomo__row fomo__row--top"><span>Top 10%</span><i class="fomo__track"><b class="fomo__bar-top"></b></i></span>` +
+        `</span>` +
+      `</div>` +
+      `<div class="fomo__card">` +
+        `<span class="fomo__kicker fomo__kicker--accent">Top 2 actions to improve revenue</span>` +
+        `<div class="fomo__actions">${actionsHtml}</div>` +
+        `<span class="fomo__meter fomo__meter--locked" aria-hidden="true"><i class="fomo__meter-lock"></i></span>` +
+      `</div>` +
+    `</div>` +
+    `<div class="fomo__gapbar">` +
+      `<span class="fomo__gap">Your revenue gap: <b>Needs comp audit</b></span>` +
+      `<a class="fomo__cta" href="#foundation" data-buy>Unlock Foundation &mdash; $290 <span aria-hidden="true">&rarr;</span></a>` +
+    `</div>`;
+
+  const heroCover = $(".fd-listing img", fomo);
+  if (heroCover) {
+    const show = () => { heroCover.hidden = false; };
+    if (heroCover.complete && heroCover.naturalWidth) show();
+    else {
+      heroCover.addEventListener("load", show, { once: true });
+      heroCover.addEventListener("error", () => heroCover.remove(), { once: true });
+    }
   }
 }
 const monthLabel = ym => { const [y, mo] = String(ym).split("-").map(Number); return y ? new Date(y, mo - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : ym; };
@@ -767,36 +822,68 @@ function listingLine(l) {
 // The comp audit, teased. Only the digits are real-looking: they are decoys,
 // re-randomised on every render so an unblurred value can never be read as a
 // computed claim. The $ and % stay sharp so the rows read at a glance.
-function compsTease(l, m) {
+function compsTease(l, m, fixesCount = 0) {
   const n = l.bedrooms ? `${l.bedrooms}-bedroom ` : "";
-  const money = (lo, hi) => `<span class="fd-num"><i>$</i>${blur(rand(lo, hi).toLocaleString("en-US"))}</span>`;
-  const pct = () => `<span class="fd-num">${blur(rand(38, 86))}<i>%</i></span>`;
-  const nights = () => `<span class="fd-num">${blur(rand(1, 5))}<i>nights</i></span>`;
-  const vs = (a, b) => `<span class="fd-cmp">${a}<i class="fd-vs">VS</i>${b}</span>`;
-  const size = m ? `${m.n} ${n}listings ${m.radiusKm ? "within " + m.radiusKm + " km" : "across Bali"}` : "the properties competing for your guests";
-  // Two comp rows are real (the comp set's median rate and occupancy), so the data is felt, not
-  // just teased. The villa's own side stays locked: that is the audit.
-  const real = (v, unit) => `<span class="fd-num fd-num--real">${v}${unit ? `<i>${unit}</i>` : ""}</span>`;
-  const you = `<span class="fd-num fd-num--you">${LOCK_SVG}</span>`;
-  const gap = m ? Math.max(0, m.market.p90 - m.market.revenue) : 0;
-  return `<section class="sn-sec"><div class="sn-sec__head"><span class="eyebrow">Still behind the glass</span>` +
-      `<h3>${m ? `Villas like yours ${esc(m.radiusKm ? "within " + m.radiusKm + " km" : "in Bali")}: a <span class="sn-hl">${usd(gap)}</span> gap.` : "What stays locked, we go through with you on the call."}</h3>` +
-      `<p>Which side of it you are on needs your rates and calendar. We work it out with you on the call.</p></div>` +
+  const money = (lo, hi) => `$${rand(lo, hi).toLocaleString("en-US")}`;
+  const pctVal = () => `${rand(38, 86)}%`;
+  const nightsVal = () => `${rand(1, 5)} nights`;
+  const pill = s => (s ? `<span class="fd-vs-pill fd-vs-pill--${s}">${{ ahead: "Ahead", level: "Level", behind: "Behind" }[s]}</span>` : `<span class="fd-vs-pill">-</span>`);
+
+  const ratingStatus = l.rating == null ? "" : l.rating > 4.95 ? "ahead" : l.rating >= 4.94 ? "level" : "behind";
+  const reviewsStatus = l.reviewCount == null ? "" : l.reviewCount >= 100 ? "ahead" : l.reviewCount >= 80 ? "level" : "behind";
+  const superhostStatus = l.isSuperhost == null ? "" : l.isSuperhost ? "level" : "behind";
+
+  const openRows = [
+    ["Guest rating", l.rating != null ? l.rating.toFixed(2) : "-", "4.95", pill(ratingStatus)],
+    ["Reviews", l.reviewCount != null ? String(l.reviewCount) : "-", "80+", pill(reviewsStatus)],
+    ["Superhost", l.isSuperhost == null ? "-" : l.isSuperhost ? "Yes" : "No", "Yes", pill(superhostStatus)],
+  ];
+
+  const lockedRows = [
+    ["Nightly rate (ADR)", LOCK_SVG, m ? usd(m.market.adr) : money(180, 900), pill("behind")],
+    ["Occupancy", LOCK_SVG, m ? `${Math.round(m.market.occupancy)}%` : pctVal(), pill("behind")],
+    ["Yearly revenue", money(40000, 260000), money(120000, 290000), pill("behind")],
+    ["Minimum stay", nightsVal(), nightsVal(), pill("level")],
+    ["Amenities your competitors list that you don't", String(rand(4, 14)), "All listed", pill("behind")],
+  ];
+
+  const renderRow = ([factor, youVal, topVal, standHtml], extraCls = "") =>
+    `<div class="fd-vs-row${extraCls ? " " + extraCls : ""}">` +
+      `<span class="fd-vs-factor">${factor}</span>` +
+      `<span class="fd-vs-you">${youVal}</span>` +
+      `<span class="fd-vs-top">${topVal}</span>` +
+      `<span class="fd-vs-stand">${standHtml}</span>` +
+    `</div>`;
+
+  return `<section class="sn-sec">` +
     (m ? gapTiles(m) : "") +
-    `<div class="fd-tease">` +
-      `<div class="fd-tease__head"><span class="eyebrow">Comp audit · in Foundation</span>` +
-        `<h3>Your villa vs comparable ${esc(n)}villas</h3>` +
-        `<p>Built from ${esc(size)}: we pick the ones genuinely competing for your guests.</p></div>` +
-      `<div class="fd-tease__rows">` +
-        `<div class="fd-tease__cols" aria-hidden="true"><span></span><span class="fd-cmp"><em>You</em><i class="fd-vs"></i><em>Comps</em></span></div>` +
-        `<div class="fd-tease__row"><span>Nightly rate (ADR)</span>${vs(you, m ? real(usd(m.market.adr)) : money(180, 900))}</div>` +
-        `<div class="fd-tease__row"><span>Occupancy</span>${vs(you, m ? real(Math.round(m.market.occupancy), "%") : pct())}</div>` +
-        `<div class="fd-tease__row"><span>Yearly revenue</span>${vs(money(40000, 260000), money(40000, 260000))}</div>` +
-        `<div class="fd-tease__row"><span>Minimum stay</span>${vs(nights(), nights())}</div>` +
-        `<div class="fd-tease__row fd-tease__row--miss"><span>Amenities your competitors list that you don't</span><span class="fd-cmp fd-cmp--one"><span class="fd-num">${blur(rand(4, 14))}</span></span></div>` +
+    `<div class="fd-tease fd-vs-card">` +
+      `<div class="fd-tease__head">` +
+        `<h3>You Vs. Top 10%</h3>` +
+        `<p>Built from the properties competing for your guests.</p>` +
       `</div>` +
-      (m ? `<p class="sn-src">Comps = the median of the comp set. ${esc(marketSrc(m))}</p>` : "") +
-    `</div>` + ctaBand("See which side of the gap you are on, and the plan to close it.") + `</section>`;
+      `<div class="fd-vs-table">` +
+        `<div class="fd-vs-row fd-vs-row--head" aria-hidden="true">` +
+          `<span class="fd-vs-factor">Factor</span>` +
+          `<span class="fd-vs-you">You</span>` +
+          `<span class="fd-vs-top">Top 10%</span>` +
+          `<span class="fd-vs-stand">Where you stand</span>` +
+        `</div>` +
+        openRows.map(r => renderRow(r)).join("") +
+        `<div class="fd-vs-locked">` +
+          `<div class="fd-vs-locked__rows" aria-hidden="true">` +
+            lockedRows.map((r, i) => renderRow(r, i === lockedRows.length - 1 ? "fd-vs-row--miss" : "")).join("") +
+          `</div>` +
+          `<div class="fd-vs-locked__overlay">` +
+            `<div class="fd-vs-locked__box">` +
+              `<p>See which side of the gap you are on, and the plan to close it.</p>` +
+              buyBtn("btn--gold") +
+            `</div>` +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+      (m ? `<p class="sn-src">Top 10% = benchmark from the comp set. ${esc(marketSrc(m))}</p>` : "") +
+    `</div></section>`;
 }
 
 /* ---------- after the report: the sales half of the page ---------- */
@@ -830,7 +917,7 @@ function openBuy() {
   if (state.contact) syncContact(state.contact);
   dialog.showModal();
   const f = buyForm.elements;
-  (!f.email.value ? f.email : !f.whatsapp.value ? f.whatsapp : $("button[type=submit]", buyForm)).focus();
+  (f.email && !f.email.value ? f.email : !f.whatsapp.value ? f.whatsapp : $("button[type=submit]", buyForm)).focus();
 }
 
 document.addEventListener("click", e => {
@@ -858,24 +945,25 @@ if (dialog) {
     e.preventDefault();
     clearFormError(buyForm);
     const f = buyForm.elements;
-    if (!validEmail(f.email)) { showFormError(buyForm, f.email, "Add a valid email address."); return; }
+    if (f.email && !validEmail(f.email)) { showFormError(buyForm, f.email, "Add a valid email address."); return; }
     if (!fixWhatsApp(f.whatsapp)) { showFormError(buyForm, f.whatsapp, f.whatsapp.value.trim() ? WA_ERROR : "Add your WhatsApp number, with country code."); return; }
     const btn = $("button[type=submit]", buyForm);
     const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Sending…";
     const r = state.report;
+    const emailVal = f.email ? f.email.value.trim() : "";
     postLead({
       _subject: "Foundation order request ($290) - IndaVillas",
       _honey: f._honey ? f._honey.value : "",
-      email: f.email.value.trim(),
+      email: emailVal,
       whatsapp: f.whatsapp.value.trim(),
       listing_url: f.listing_url.value.trim(),
       snapshot_score: r ? `${r.score}/100 (grade ${r.grade})` : "No snapshot run",
       product: "Foundation - Airbnb Revenue Audit, $290 one-time",
     })
       .then(() => {
-        syncContact({ email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim() });
+        syncContact({ email: emailVal, whatsapp: f.whatsapp.value.trim() });
         buyForm.hidden = true;
         buyDone.hidden = false;
         $("[data-close]", buyDone).focus();
@@ -951,3 +1039,18 @@ if (new URLSearchParams(location.search).has("demo")) {
     render(listing, eng.scoreListing(listing, "en"), { demo: true, quiet: true, market });
   });
 }
+
+/* Clicking the hero sample preview (before audit) focuses the listing URL input below it. */
+const focusHeroUrl = el => {
+  if (!el.hasAttribute("data-unlock-url")) return;
+  const input = $("#snap-url-hero");
+  if (!input) return;
+  input.scrollIntoView({ behavior: "smooth", block: "center" });
+  input.focus({ preventScroll: true });
+};
+$$("[data-unlock-url]").forEach(el => {
+  el.addEventListener("click", () => focusHeroUrl(el));
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focusHeroUrl(el); }
+  });
+});
