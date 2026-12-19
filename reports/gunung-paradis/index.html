@@ -65,6 +65,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
 th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
 th:first-child,td:first-child{text-align:left}
+tr.trk td{background:light-dark(#F3EAD6,#221E12)}
 tr.me td{background:light-dark(#E1EAE4,#12302B)}
 .up{color:var(--red);font-weight:700}
 .name{display:flex;gap:12px;align-items:center;text-align:left}
@@ -102,7 +103,7 @@ tr.me td{background:light-dark(#E1EAE4,#12302B)}
 </section>
 
 <style>
-.bars{display:grid;gap:6px}
+.bars{display:grid;gap:16px}
 .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .bar .t{display:grid;gap:3px}
 .bar i{display:block;height:10px;border-radius:1px}
@@ -113,8 +114,8 @@ tr.me td{background:light-dark(#E1EAE4,#12302B)}
 </style>
 <section id="forward">
   <h2>Forward bookings on Airbnb</h2>
-  <p class="lede">Nights already booked per month for the Gunung Paradis 8BR, next to Munduk Mountain Estate, the area's top Airbnb earner, from AirDNA's view of each Airbnb calendar.</p>
-  <p class="key"><span><i style="background:var(--red)"></i>Gunung Paradis 8BR</span><span><i style="background:var(--b1)"></i>Munduk Mountain Estate</span></p>
+  <p class="lede">Nights already booked per month on Airbnb for the Gunung Paradis 8BR next to the competitors tracked closely, from AirDNA's view of each Airbnb calendar.</p>
+  <p class="key" id="fwdkey"></p>
   <div class="bars" id="fwd"></div>
 </section>
 
@@ -147,6 +148,7 @@ const LINKS = {
   'Munduk Mountain Estate': { id: '1061239482087356229', links: [['Airbnb', 'https://www.airbnb.com/rooms/1061239482087356229'], ['Booking.com', 'https://www.booking.com/hotel/id/munduk-mountain-estate-3-bedroom-6000m2-estate.html'], ['Website', 'https://mundukmountainestate.com/'], ['Instagram', 'https://www.instagram.com/mundukmountainestate/']] },
   'Gunung Paradis 8BR': { id: '1230986313188983375', links: [['Airbnb', 'https://www.airbnb.com/rooms/1230986313188983375'], ['Booking.com', 'https://www.booking.com/hotel/id/residence-rangdu.html'], ['Website', 'https://gunungparadis.com/'], ['Instagram', 'https://www.instagram.com/gunungparadisretreat/']] },
   'Gunung Paradis': { id: '1230986313188983375', links: [['Airbnb', 'https://www.airbnb.com/rooms/1230986313188983375'], ['Booking.com', 'https://www.booking.com/hotel/id/residence-rangdu.html'], ['Website', 'https://gunungparadis.com/'], ['Instagram', 'https://www.instagram.com/gunungparadisretreat/']] },
+  'Wonderful Hideaway 4BR': { id: '731723168579933524', links: [['Airbnb', 'https://www.airbnb.com/rooms/731723168579933524']] },
   'Sanak Retreat': { id: null, links: [['Booking.com', 'https://www.booking.com/hotel/id/sanak-retreat-bali.html'], ['Website', 'https://sanakbali.com/'], ['Instagram', 'https://www.instagram.com/sanakbali/'], ['Tripadvisor', 'https://www.tripadvisor.com/Hotel_Review-g11435643-d6164357-Reviews-Sanak_Retreat_Bali-Kayuputih_Sukasada_Buleleng_Regency_Bali.html']] }
 };
 const nameCell = (name, img, links, sub) => {
@@ -157,10 +159,12 @@ const nameCell = (name, img, links, sub) => {
   const chips = (links || []).filter((l) => okUrl(l[1])).map((l) => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('');
   return `<div class="name">${wrapPic}<div>${title}${sub ? `<small>${esc(sub)}</small>` : ''}${chips ? `<div class="chips">${chips}</div>` : ''}</div></div>`;
 };
-const abImg = (id) => id && IMG.has(String(id)) ? `img/${id}.jpg` : null;
+const EXT = {};
+const abImg = (id) => id && IMG.has(String(id)) ? `img/${id}.jpg` : (EXT[String(id)] || null);
 const GP_SLUG = 'residence-rangdu';
 
 function render(D) {
+  for (const t of D.tracked || []) EXT[String(t.airbnb_id)] = t.img;
   const S = Object.fromEntries(D.summary.map((r) => [r.listing, r]));
   const mme = S['Munduk Mountain Estate'] || {}, gp = S['Gunung Paradis 8BR'] || {};
   const med = (a) => { const s = a.filter((x) => x != null && !isNaN(x)).sort((x, y) => x - y); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
@@ -197,12 +201,15 @@ function render(D) {
   for (const b of document.querySelectorAll('.seg button')) b.onclick = () => drawB(b.dataset.k);
   drawB('groups');
 
-  // forward bookings
+  // forward bookings: Gunung Paradis 8BR against each tracked competitor
   const today = localDate();
+  const names = [...new Set(D.calendar.map((r) => r.listing))].sort((a, b) => (/^Gunung/.test(b) - /^Gunung/.test(a)) || (b === 'Munduk Mountain Estate') - (a === 'Munduk Mountain Estate'));
+  const COL = (n, i) => /^Gunung/.test(n) ? 'var(--red)' : i === 1 ? 'var(--b1)' : 'var(--mute)';
   const by = {};
-  for (const r of D.calendar) { if (r.date < today) continue; const m = r.date.slice(0, 7); (by[m] ||= { m, a: 0, b: 0, n: 0 }); if (r.listing === 'Munduk Mountain Estate') { by[m].n++; if (r.status === 'booked') by[m].a++; } else if (r.status === 'booked') by[m].b++; }
-  const months = Object.values(by).sort((x, y) => x.m.localeCompare(y.m));
-  $('#fwd').innerHTML = months.map((r) => { const lab = new Date(r.m + '-15').toLocaleString('en-GB', { month: 'short', year: '2-digit' }); const n = r.n || 30; return `<div class="bar"><span>${esc(lab)}</span><div class="t"><i class="b" style="width:${(r.b / n * 100).toFixed(1)}%"></i><em>${r.b} of ${n} nights</em><i class="a" style="width:${(r.a / n * 100).toFixed(1)}%"></i><em>${r.a} of ${n} nights</em></div></div>`; }).join('');
+  for (const r of D.calendar) { if (r.date < today) continue; const m = r.date.slice(0, 7); by[m] ||= {}; const c = (by[m][r.listing] ||= { b: 0, n: 0 }); c.n++; if (r.status === 'booked') c.b++; }
+  const months = Object.keys(by).sort();
+  const fk = document.getElementById('fwdkey'); if (fk) fk.innerHTML = names.map((n, i) => `<span><i style="background:${COL(n, i)}"></i>${esc(n)}</span>`).join('');
+  $('#fwd').innerHTML = months.map((m) => { const lab = new Date(m + '-15').toLocaleString('en-GB', { month: 'short', year: '2-digit' }); return `<div class="bar"><span>${esc(lab)}</span><div class="t">${names.map((n, i) => { const c = by[m][n]; if (!c) return ''; return `<em>${esc(n)}: ${c.b} of ${c.n} nights</em><i style="background:${COL(n, i)};width:${(c.b / c.n * 100).toFixed(1)}%;min-width:2px"></i>`; }).join('')}</div></div>`; }).join('');
 
   // pricing
   const recMap = new Map(D.pricing.recommended.map((r) => [r.id + '|' + r.date, +r.price]));
@@ -221,10 +228,10 @@ function render(D) {
   const gpNames = D.summary.map((r) => r.listing).filter((n) => /^Gunung Paradis/.test(n));
   const list = D.comps.map((c) => ({ name: c.listing, id: String(c.airbnb_id), beds: c.bedrooms, rating: c.rating, rev: +c.revenue_usd, occ: +c.occupancy_pct, adr: +c.adr_usd, me: false, links: [['Airbnb', 'https://www.airbnb.com/rooms/' + c.airbnb_id]] }))
     .filter((c) => !D.summary.some((s) => String(s.airbnb_id) === c.id))
-    .concat(D.summary.map((s) => ({ name: s.listing, id: String(s.airbnb_id), beds: s.bedrooms, rating: null, rev: +s.annual_revenue_usd, occ: +s.occupancy_pct, adr: +s.adr_usd, me: gpNames.includes(s.listing), links: (LINKS[s.listing] || {}).links || [['Airbnb', 'https://www.airbnb.com/rooms/' + s.airbnb_id]] })))
+    .concat(D.summary.map((s) => ({ name: s.listing, id: String(s.airbnb_id), beds: s.bedrooms, rating: s.rating ?? null, rev: +s.annual_revenue_usd, occ: +s.occupancy_pct, adr: +s.adr_usd, me: gpNames.includes(s.listing), key: !!s.tracked || s.listing === 'Munduk Mountain Estate', links: (LINKS[s.listing] || {}).links || [['Airbnb', 'https://www.airbnb.com/rooms/' + s.airbnb_id]] })))
     .sort((a, b) => b.rev - a.rev);
   const max = Math.max(...list.map((r) => r.rev));
-  $('#ctab tbody').innerHTML = list.map((r) => `<tr class="${r.me ? 'me' : ''}"><td>${nameCell(r.name, abImg(r.id), r.links)}</td><td>${esc(r.beds)}</td><td>${r.rating == null ? '' : esc(Number(r.rating).toFixed(1))}</td><td><div class="rev"><i class="${r.me ? 'me' : ''}" style="width:${(r.rev / max * 100).toFixed(1)}%"></i><span>${usd(r.rev)}</span></div></td><td>${pct(r.occ)}</td><td>${usd(r.adr)}</td></tr>`).join('');
+  $('#ctab tbody').innerHTML = list.map((r) => `<tr class="${r.me ? 'me' : r.key ? 'trk' : ''}"><td>${nameCell(r.name, abImg(r.id), r.links, r.key ? 'Tracked competitor' : '')}</td><td>${esc(r.beds)}</td><td>${r.rating == null ? '' : esc(Number(r.rating).toFixed(1))}</td><td><div class="rev"><i class="${r.me ? 'me' : ''}" style="width:${(r.rev / max * 100).toFixed(1)}%"></i><span>${usd(r.rev)}</span></div></td><td>${pct(r.occ)}</td><td>${usd(r.adr)}</td></tr>`).join('');
 
   // presence
   $('#stab tbody').innerHTML = D.presence.map((p) => { const L = LINKS[p.property] || {}; return `<tr><td>${nameCell(p.property, abImg(L.id), L.links)}</td><td>${esc(p.booking_com)}</td><td>${esc(p.airbnb)}</td><td>${esc(p.vrbo)}</td><td>${esc(p.expedia)}</td><td>${esc(p.agoda)}</td><td>${p.instagram_followers == null ? 'Not checked' : Number(p.instagram_followers).toLocaleString('en-US')}</td><td style="text-align:left;min-width:220px">${esc(p.positioning)}</td></tr>`; }).join('');
