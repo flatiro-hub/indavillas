@@ -279,7 +279,7 @@ def head(title, desc, path, og_title, og_image, graph, article=None):
 <link rel="canonical" href="{SITE}{path}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#EEE8DC">
-<meta name="author" content="IndaVillas">
+<meta name="author" content="Kristaps Jansons">
 <meta property="og:type" content="{"article" if article else "website"}">
 <meta property="og:site_name" content="IndaVillas">
 <meta property="og:locale" content="en_GB">
@@ -369,7 +369,7 @@ def share(p, where):
 def byline(small=False):
     return (f'<div class="by{" by--sm" if small else ""}">\n'
             f'  <span class="by__av" aria-hidden="true">{build.BRAND_MARK}</span>\n'
-            f'  <p><b>IndaVillas</b><span>Revenue management for 5+ bedroom villas in Bali</span></p>\n</div>')
+            f'  <p><b>Kristaps Jansons</b><span>Co-founder, IndaVillas</span></p>\n</div>')
 
 
 def sources_block(p):
@@ -428,7 +428,7 @@ def article_page(p, posts):
         {"@type": "BlogPosting", "@id": p["url"] + "#article", "headline": p["title"], "description": p["desc"],
          "image": {"@type": "ImageObject", "url": f"{SITE}/v4/img/blog/{p['og_image']}", "width": 1200, "height": 630},
          "datePublished": iso(p["date"]), "dateModified": iso(p["updated"]),
-         "author": {"@type": "Organization", "@id": ORG, "name": "IndaVillas", "url": SITE + "/"},
+         "author": {"@type": "Person", "name": "Kristaps Jansons", "jobTitle": "Co-founder", "worksFor": {"@id": ORG}, "url": SITE + "/"},
          "publisher": {"@id": ORG}, "mainEntityOfPage": {"@id": p["url"] + "#webpage"}, "isPartOf": {"@id": BLOG},
          "articleSection": p["pillar"], "inLanguage": "en", "wordCount": p["words"],
          "about": [{"@type": "Thing", "name": a} for a in p.get("about", [])],
@@ -509,7 +509,7 @@ def article_page(p, posts):
 
       <aside class="ar-author" aria-label="About the author">
         {byline(small=True)}
-        <p>We run the commercial side of 5+ bedroom villas in Bali: rate strategy, listings, photography, distribution and guest communication, while the owner's team runs the house. Market figures on this blog come from our own analysis of AirDNA data.</p>
+        <p>Kristaps Jansons is Co-founder of IndaVillas, running the commercial side of 5+ bedroom luxury properties: rate strategy, listings, photography, distribution and guest communication, while the owner's team runs the house.</p>
         <p class="ar-author__links"><a href="/system/">How we work</a> <a href="{build.INSTAGRAM}" rel="noopener" target="_blank">Instagram{tab}</a></p>
       </aside>
 
@@ -628,7 +628,7 @@ def feed(posts):
   <link rel="self" href="{SITE}/blog/feed.xml"/>
   <id>{SITE}/blog/</id>
   <updated>{iso(newest)}</updated>
-  <author><name>IndaVillas</name><uri>{SITE}/</uri></author>{entries}
+  <author><name>Kristaps Jansons</name><uri>{SITE}/</uri></author>{entries}
 </feed>
 ''')
 
@@ -653,7 +653,7 @@ def llms(posts):
 
 ## Main pages
 - [Home]({SITE}/): what IndaVillas does and for whom
-- [Services]({SITE}/services/): listing, photography, pricing, guest communication, arrivals, concierge
+- [Services]({SITE}/services/): property revenue management, pricing strategy, listing optimization, photography direction, distribution and guest communication
 - [The system]({SITE}/system/): the three phase revenue growth system
 - [Pricing]({SITE}/pricing/): the Growth and Excellence plans, and how the flat fee compares
 - [Listing audit]({SITE}/listing-audit/): free tool that scores an Airbnb or Booking.com listing out of 100

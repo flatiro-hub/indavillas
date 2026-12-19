@@ -76,6 +76,149 @@ SCHEMA = '''<script type="application/ld+json">
 </script>
 '''
 
+SCHEMA_SERVICES = '''<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Service",
+      "name":"Property Revenue Management Services",
+      "serviceType":"Luxury short-term rental revenue management",
+      "description":"Property revenue management for luxury short-term rentals: pricing strategy, listing optimization, content and distribution while your team runs operations.",
+      "areaServed":"Worldwide",
+      "provider":{"@type":"ProfessionalService","name":"IndaVillas","url":"https://indavillas.com/"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://indavillas.com/"},
+        {"@type":"ListItem","position":2,"name":"Services","item":"https://indavillas.com/services/"}
+      ]
+    }
+  ]
+}
+</script>
+'''
+
+SCHEMA_SYSTEM = '''<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Service",
+      "name":"IndaVillas Revenue Growth System",
+      "serviceType":"Luxury short-term rental revenue management",
+      "description":"Three-phase revenue growth system for 5+ bedroom luxury properties: build the revenue foundation, generate demand, and maximise profitability.",
+      "areaServed":"Worldwide",
+      "provider":{"@type":"ProfessionalService","name":"IndaVillas","url":"https://indavillas.com/"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://indavillas.com/"},
+        {"@type":"ListItem","position":2,"name":"The system","item":"https://indavillas.com/system/"}
+      ]
+    }
+  ]
+}
+</script>
+'''
+
+SCHEMA_PRICING = '''<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Service",
+      "name":"Villa Revenue Management Plans",
+      "serviceType":"Luxury short-term rental revenue management",
+      "areaServed":"Worldwide",
+      "provider":{"@type":"ProfessionalService","name":"IndaVillas","url":"https://indavillas.com/"},
+      "offers":[
+        {"@type":"Offer","name":"Growth Plan","priceCurrency":"USD","description":"Flat yearly fee quoted per property with setup included, for 5+ bedroom luxury properties and strong smaller performers. Rate strategy, content and distribution while your team runs operations."},
+        {"@type":"Offer","name":"Excellence Plan","priceCurrency":"USD","description":"Flat yearly fee quoted per property with setup included, for properties earning around $90K a year or more looking to increase direct bookings and profitability."}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Which plan is right for my property?","acceptedAnswer":{"@type":"Answer","text":"Growth suits most properties with 5 or more bedrooms, and smaller properties that already perform well. Choose Excellence if your property already earns around $90K a year or more and you want more of your bookings to come to you directly."}},
+        {"@type":"Question","name":"How is the fee set?","acceptedAnswer":{"@type":"Answer","text":"Each plan is one flat yearly fee, quoted for your property, with setup included. You have the quote before you start."}},
+        {"@type":"Question","name":"Why a flat fee and not a percentage?","acceptedAnswer":{"@type":"Answer","text":"We don't handle your money, so there's nothing to take a cut of. You keep every booking in full, and the fee stays the same when your revenue grows."}},
+        {"@type":"Question","name":"Do you replace my property manager or staff?","acceptedAnswer":{"@type":"Answer","text":"No. Your team keeps running arrivals, cleaning and maintenance. We work on what decides the rate guests pay and whether they find you."}},
+        {"@type":"Question","name":"Where do the property analytics come from?","acceptedAnswer":{"@type":"Answer","text":"AirDNA data for entire home listings with 6 or more bedrooms in the United States, Australia, New Zealand, Canada, Ireland and Indonesia, available 271 to 365 nights a year and booked at least one night, over the trailing 12 months. “Top 10%” is the level nine in ten properties of that size don't reach."}},
+        {"@type":"Question","name":"I have a 1 or 2 bedroom property.","acceptedAnswer":{"@type":"Answer","text":"Start with the Revenue Gameplan. At that size a yearly plan would cost close to what a full management company charges, so the Gameplan is the better value. Smaller listings that already perform near the top can still qualify for Growth, so if yours already beats the market, let's talk."}},
+        {"@type":"Question","name":"I own several properties. How is that priced?","acceptedAnswer":{"@type":"Answer","text":"Your highest priced property pays its plan in full and each other property is 25% off. Properties can be on different plans and can share one brand and booking website. Depending on your portfolio, we will make an offer that suits your needs: tell us about your properties in the free audit form."}},
+        {"@type":"Question","name":"I manage properties for other owners.","acceptedAnswer":{"@type":"Answer","text":"With 6 or more properties we agree partner pricing for the whole portfolio. Tell us how many properties you run and their sizes."}},
+        {"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Results take time, so each plan has a minimum term: 4 months for Growth and 12 months for Excellence. After that, you can cancel any time."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://indavillas.com/"},
+        {"@type":"ListItem","position":2,"name":"Pricing","item":"https://indavillas.com/pricing/"}
+      ]
+    }
+  ]
+}
+</script>
+'''
+
+SCHEMA_AUDIT = '''<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Free Airbnb Listing Audit",
+      "url":"https://indavillas.com/listing-audit/",
+      "applicationCategory":"BusinessApplication",
+      "operatingSystem":"Any",
+      "isAccessibleForFree":true,
+      "description":"Free 100-point Airbnb and Booking.com listing audit across photos, title, description, amenities, reviews and booking setup, with every fix ranked.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "provider":{"@type":"Organization","name":"IndaVillas","url":"https://indavillas.com/"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://indavillas.com/"},
+        {"@type":"ListItem","position":2,"name":"Listing audit","item":"https://indavillas.com/listing-audit/"}
+      ]
+    }
+  ]
+}
+</script>
+'''
+
+SCHEMA_CALC = '''<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Free Airbnb Commission & Revenue Calculator",
+      "url":"https://indavillas.com/revenue-calculator/",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Any",
+      "isAccessibleForFree":true,
+      "description":"Free calculator showing what booking platform commission costs your property each year and how much you keep by moving bookings direct.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "provider":{"@type":"Organization","name":"IndaVillas","url":"https://indavillas.com/"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://indavillas.com/"},
+        {"@type":"ListItem","position":2,"name":"Revenue calculator","item":"https://indavillas.com/revenue-calculator/"}
+      ]
+    }
+  ]
+}
+</script>
+'''
+
 # nav: "light" text over the dark home and system heroes, "ink" over the limestone ones
 PAGES = [
     dict(src="home.html", final="cliff", out="index.html", path="/", nav="home", bar="light",
@@ -88,32 +231,31 @@ PAGES = [
          desc="Property revenue management for luxury short-term rentals: pricing strategy, listing optimization, content & distribution - while your team runs ops.",
          og="Property Revenue Management Services", image="services-1400.jpg",
          subject="New property revenue analysis - IndaVillas (Services)",
-         cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
+         cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=SCHEMA_SERVICES),
     dict(src="system.html", out="system/index.html", path="/system/", nav="system", bar="light",
          title="The revenue growth system | IndaVillas",
          desc="A structured three phase growth system for 5+ bedroom luxury properties: build the revenue "
               "foundation, generate demand, then maximise profitability.",
          og="The revenue growth system", image="system-1400.jpg",
          subject="New property revenue analysis - IndaVillas (System)",
-         cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
+         cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=SCHEMA_SYSTEM),
     dict(src="pricing.html", out="pricing/index.html", path="/pricing/", nav="pricing", bar="ink",
          title="Villa Revenue Management Pricing Plans | IndaVillas",
          desc="Flat-fee villa revenue management plans (Growth & Excellence) with setup included. Airbnb pricing, content & distribution—your team keeps operations.",
          og="Villa Revenue Management Pricing Plans", image="pricing-1400.jpg",
          subject=None,
-         cta=("#audit", "Free audit", "Get your free revenue audit"), extra=""),
+         cta=("#audit", "Free audit", "Get your free revenue audit"), extra=SCHEMA_PRICING),
     dict(src="calculator.html", final="terrace", out="revenue-calculator/index.html",
          path="/revenue-calculator/", nav="tools", bar="light",
-         title="Stop bleeding Airbnb revenue: free commission calculator | IndaVillas",
+         title="Free Airbnb Commission & Revenue Calculator | IndaVillas",
          desc="See what platform commission really costs your property each year, and how much you keep "
               "by moving bookings direct. Free calculator, no email needed.",
          og="What platform commission costs your property", image="terrace-1300.jpg",
          subject="New property revenue analysis - IndaVillas (Revenue calculator)",
-         cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
+         cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=SCHEMA_CALC),
     dict(src="privacy.html", out="privacy/index.html", path="/privacy/", nav="legal", bar="ink",
          title="Privacy policy | IndaVillas",
-         desc="What IndaVillas collects when you use indavillas.com, why, who else handles it, and how to "
-              "have it deleted. No cookies, no tracking, and we never sell your data.",
+         desc="What IndaVillas collects on indavillas.com, why, who handles it, and how to delete it. No cookies, no tracking, and we never sell your data.",
          og="Privacy policy", image="hero-night-2400.jpg", subject=None, legal=True,
          cta=("/#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
     dict(src="terms.html", out="terms/index.html", path="/terms/", nav="legal", bar="ink",
@@ -127,7 +269,7 @@ PAGES = [
          desc="Paste your Airbnb or Booking.com link for a free 100-point listing audit across photos, title, amenities, reviews & booking setup—every fix ranked.",
          og="Free Airbnb Listing Audit in 1 Minute", image="camera-1400.jpg",
          subject="New property revenue analysis - IndaVillas (Listing audit)",
-         cta=("#top", "Score my listing", "Score my listing"), extra=""),
+         cta=("#top", "Score my listing", "Score my listing"), extra=SCHEMA_AUDIT),
 ]
 INSTAGRAM = "https://www.instagram.com/inda.villas/"
 
@@ -265,12 +407,12 @@ def final(subject, mark, image="final"):
       </div>
       <div class="field">
         <label for="f-wa">WhatsApp <span>optional</span></label>
-        <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+62 812 3456 7890" aria-describedby="f-wa-err">
+        <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 234 5678" aria-describedby="f-wa-err">
         <p class="field__err" id="f-wa-err"></p>
       </div>
       <div class="field">
         <label for="f-where">Where is the property?</label>
-        <input id="f-where" name="property" type="text" autocomplete="off" placeholder="Uluwatu, Canggu, Ubud…" required aria-describedby="f-where-err">
+        <input id="f-where" name="property" type="text" autocomplete="off" placeholder="City or region…" required aria-describedby="f-where-err">
         <p class="field__err" id="f-where-err"></p>
       </div>
       <div class="field">

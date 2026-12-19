@@ -113,7 +113,7 @@ function parseWhatsApp(v) {
   return p && p.isValid() ? p.formatInternational() : null;
 }
 const validWhatsApp = v => parseWhatsApp(v) !== null;
-const WA_ERROR = "That doesn't look like a real WhatsApp number. Include the country code, for example +62 812 3456 7890.";
+const WA_ERROR = "That doesn't look like a real WhatsApp number. Include the country code, for example +1 555 234 5678.";
 // Validates and, when valid, tidies the field in place.
 function fixWhatsApp(input) {
   const ok = parseWhatsApp(input.value);
@@ -512,7 +512,7 @@ async function fetchMarket(listing, place) {
 function marketLead(m) {
   if (!m) return { market: "No market data (no bedroom count, or too few comparable listings)" };
   const f = {
-    market: `${m.n} x ${m.beds}-bedroom listings ${m.radiusKm ? "within " + m.radiusKm + " km" : "across Bali"} (AirDNA to ${m.dataTo})`,
+    market: `${m.n} x ${m.beds}-bedroom listings ${m.radiusKm ? "within " + m.radiusKm + " km" : "in your market"} (AirDNA to ${m.dataTo})`,
     market_median_revenue: usd(m.market.revenue),
     market_top10_starts_at: usd(m.market.p90),
   };
@@ -549,7 +549,7 @@ const UPGRADES = [
   { key: "coldPlunge", name: "Cold plunge / ice bath", cost: [2500, 6000], run: 600, lift: 2,
     why: "A tub with a 220-240V chiller. Next to a sauna it becomes the contrast-therapy corner wellness guests search for by name." },
   { key: "sauna", name: "Sauna", cost: [7000, 12000], run: 900, lift: 4,
-    why: "A six-person cedar cabin with a 6-9 kW heater. A ready-made outdoor unit retails around Rp 120M in Indonesia." },
+    why: "A six-person cedar cabin with a 6-9 kW heater. A ready-made outdoor unit retails around $7,500 installed." },
   { key: "hotTub", name: "Jacuzzi / hot tub", cost: [6000, 15000], run: 1200, lift: 5,
     why: "The soak after the beach that guests picture when they book a villa. It leads the photos and the search filters." },
   { key: "cinema", name: "Outdoor cinema kit", cost: [600, 1500], run: 80, lift: 2,
@@ -588,7 +588,7 @@ function gapTiles(m) {
     `<div class="gaptile gaptile--gap"><span>The gap</span><b>${v(gap)}<i>/yr</i></b></div>` +
   `</div>`;
 }
-const marketSrc = m => `AirDNA, ${m.n} ${m.beds}-bedroom listings ${m.radiusKm ? "within " + m.radiusKm + " km" : "across Bali"}, 12 months to ${monthLabel(m.dataTo)}.`;
+const marketSrc = m => `AirDNA, ${m.n} ${m.beds}-bedroom listings ${m.radiusKm ? "within " + m.radiusKm + " km" : "in your market"}, 12 months to ${monthLabel(m.dataTo)}.`;
 
 function render(listing, report, opts = {}) {
   state.report = report;
@@ -600,7 +600,7 @@ function render(listing, report, opts = {}) {
   const locked = fixes.length - shown.length;
   const short = 100 - pct;
   const beds = listing.bedrooms;
-  const where = m ? (m.radiusKm ? `within ${m.radiusKm} km` : "across Bali") : "";
+  const where = m ? (m.radiusKm ? `within ${m.radiusKm} km` : "in your market") : "";
   const sizeLabel = beds ? `${beds}-bedroom` : "same-size";
   const prepared = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -755,7 +755,7 @@ function render(listing, report, opts = {}) {
     roiBlock = plan.length
       ? `<section class="sn-sec"><div class="sn-sec__head"><span class="eyebrow">Amenity ROI</span><h3>What would pay for itself.</h3>` +
           (wins.length
-            ? `<p>${wins.length} ${plural(wins.length, "upgrade pays", "upgrades pay")} back fast at the revenue of ${m.self ? "your villa" : "a typical " + esc(sizeLabel) + " villa " + esc(where)}. Priced for Bali.</p></div>` +
+            ? `<p>${wins.length} ${plural(wins.length, "upgrade pays", "upgrades pay")} back fast at the revenue of ${m.self ? "your villa" : "a typical " + esc(sizeLabel) + " villa " + esc(where)}.</p></div>` +
               `<div class="upgs upgs--${wins.length}">${wins.map((u, i) => card(u, i === 0)).join("")}</div>`
             : `<p>At the revenue of a typical ${esc(sizeLabel)} villa ${esc(where)}, none of the usual upgrades pays back inside two years. Foundation checks it against your own rates.</p></div>`) +
           pitsBox + ctaBand("Know what to buy, and what to skip, before you spend a dollar.") + `</section>`

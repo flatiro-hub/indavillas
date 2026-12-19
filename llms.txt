@@ -4,7 +4,7 @@
 
 ## Main pages
 - [Home](https://indavillas.com/): what IndaVillas does and for whom
-- [Services](https://indavillas.com/services/): listing, photography, pricing, guest communication, arrivals, concierge
+- [Services](https://indavillas.com/services/): property revenue management, pricing strategy, listing optimization, photography direction, distribution and guest communication
 - [The system](https://indavillas.com/system/): the three phase revenue growth system
 - [Pricing](https://indavillas.com/pricing/): the Growth and Excellence plans, and how the flat fee compares
 - [Listing audit](https://indavillas.com/listing-audit/): free tool that scores an Airbnb or Booking.com listing out of 100
