@@ -637,6 +637,7 @@ def sitemap(posts):
     def day(rel):
         return dt.date.fromtimestamp((ROOT / rel).stat().st_mtime).isoformat()
     urls = [(p["path"], day(p["out"])) for p in build.PAGES if "noindex" not in p.get("robots", "")]
+    urls.append(("/foundation/", day("foundation/index.html")))
     urls.append(("/blog/", max(p["updated"] for p in posts)))
     urls += [(p["path"], p["updated"]) for p in posts]
     rows = "\n".join(f"  <url><loc>{SITE}{path}</loc><lastmod>{mod}</lastmod></url>" for path, mod in urls)
@@ -659,6 +660,7 @@ def llms(posts):
 - [Listing audit]({SITE}/listing-audit/): free tool that scores an Airbnb or Booking.com listing out of 100
 - [Revenue calculator]({SITE}/revenue-calculator/): free tool showing what booking site commission costs a property
 - [Revenue benchmarks]({SITE}/luxury-airbnb-revenue-benchmarks/): global annual revenue benchmarks across 37,048 active 6+ bedroom luxury rentals
+- [Foundation]({SITE}/foundation/): $290 one-time Revenue Diagnostic, comp audit and 60-minute consult for short-term rental owners
 
 ## Blog
 {lines}
