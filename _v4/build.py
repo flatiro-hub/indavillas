@@ -57,18 +57,18 @@ ICONS = {
 
 BRAND_MARK = '<svg viewBox="0 0 296 244" fill="currentColor" aria-hidden="true"><polygon points="0,0 88,0 44,75"/><polygon points="88,24 88,150 51,88"/><polygon points="100,23 100,166 141,95"/><polygon points="142,117 142,244 106,179"/><polygon points="154,117 154,244 190,179"/><polygon points="196,23 196,166 155,95"/><polygon points="208,24 208,150 245,88"/><polygon points="296,0 208,0 252,75"/></svg>'
 
-DESC_HOME = ("Revenue management for 5+ bedroom properties: rate strategy, content and distribution, "
-             "while your own team keeps running the house. Get a free revenue gap analysis.")
+DESC_HOME = ("Property revenue management for 5+ BR real estate on Airbnb & Booking.com. "
+             "Rate strategy, content & distribution while your team runs operations.")
 SCHEMA = '''<script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"ProfessionalService",
   "name":"IndaVillas",
-  "description":"Revenue management for 5+ bedroom luxury properties.",
+  "description":"Luxury villa revenue management for 5+ bedroom Airbnb and short-term rental properties.",
   "url":"https://indavillas.com/",
   "image":"https://indavillas.com/v4/img/hero-night-2400.jpg",
   "email":"hi.flatiro@gmail.com",
-  "serviceType":"Luxury property short-term rental revenue management",
+  "serviceType":"Luxury villa revenue management for Airbnb and short-term rentals",
   "legalName":"PT. Flatiro Property Management",
   "address":{"@type":"PostalAddress","streetAddress":"Jl. Kayu Tulang No.81, Canggu, Kec. Kuta Utara","addressLocality":"Kabupaten Badung","addressRegion":"Bali","addressCountry":"ID"},
   "sameAs":["https://www.instagram.com/inda.villas/"]
@@ -79,15 +79,14 @@ SCHEMA = '''<script type="application/ld+json">
 # nav: "light" text over the dark home and system heroes, "ink" over the limestone ones
 PAGES = [
     dict(src="home.html", final="cliff", out="index.html", path="/", nav="home", bar="light",
-         title="IndaVillas | Revenue management for luxury properties", desc=DESC_HOME,
-         og="The value is already in your property", image="hero-night-2400.jpg",
+         title="+5BR Luxury Airbnb Revenue Management | IndaVillas", desc=DESC_HOME,
+         og="+5BR Luxury Airbnb Revenue Management", image="hero-night-2400.jpg",
          subject="New property revenue analysis - IndaVillas (Home)",
          cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=SCHEMA),
     dict(src="services.html", out="services/index.html", path="/services/", nav="services", bar="ink",
-         title="Property management services | IndaVillas",
-         desc="Property management services: listing, photography, pricing optimisation, guest communication, "
-              "arrivals and more, led by marketing and focused on revenue.",
-         og="Property management services", image="services-1400.jpg",
+         title="Property Revenue Management Services | IndaVillas",
+         desc="Property revenue management for luxury short-term rentals: pricing strategy, listing optimization, content & distribution - while your team runs ops.",
+         og="Property Revenue Management Services", image="services-1400.jpg",
          subject="New property revenue analysis - IndaVillas (Services)",
          cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
     dict(src="system.html", out="system/index.html", path="/system/", nav="system", bar="light",
@@ -98,11 +97,9 @@ PAGES = [
          subject="New property revenue analysis - IndaVillas (System)",
          cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
     dict(src="pricing.html", out="pricing/index.html", path="/pricing/", nav="pricing", bar="ink",
-         title="Pricing: Growth and Excellence plans | IndaVillas",
-         desc="Two yearly plans for your property, Growth and Excellence: one flat fee each, quoted for your "
-              "property with setup included. Rate strategy, content and distribution, while your own team "
-              "keeps running the house.",
-         og="Pricing: Growth and Excellence", image="pricing-1400.jpg",
+         title="Villa Revenue Management Pricing Plans | IndaVillas",
+         desc="Flat-fee villa revenue management plans (Growth & Excellence) with setup included. Airbnb pricing, content & distribution—your team keeps operations.",
+         og="Villa Revenue Management Pricing Plans", image="pricing-1400.jpg",
          subject=None,
          cta=("#audit", "Free audit", "Get your free revenue audit"), extra=""),
     dict(src="calculator.html", final="terrace", out="revenue-calculator/index.html",
@@ -126,10 +123,9 @@ PAGES = [
          cta=("/#analysis", "Free analysis", "Get your free revenue analysis"), extra=""),
     dict(src="audit.html", out="listing-audit/index.html",
          path="/listing-audit/", nav="tools", bar="light", script="audit.js",
-         title="Audit your listing in one minute: free Airbnb listing audit | IndaVillas",
-         desc="Send your Airbnb or Booking.com link and get your listing scored out of 100 across photos, "
-              "title, description, amenities, reviews and booking setup, with every fix ranked.",
-         og="Audit your listing in one minute", image="camera-1400.jpg",
+         title="Free Airbnb Listing Audit in 1 Minute | IndaVillas",
+         desc="Paste your Airbnb or Booking.com link for a free 100-point listing audit across photos, title, amenities, reviews & booking setup—every fix ranked.",
+         og="Free Airbnb Listing Audit in 1 Minute", image="camera-1400.jpg",
          subject="New property revenue analysis - IndaVillas (Listing audit)",
          cta=("#top", "Score my listing", "Score my listing"), extra=""),
 ]
