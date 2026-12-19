@@ -4,132 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gunung Paradis competitor report – Munduk · IndaVillas</title>
-<meta name="claude:search" content="A public competitor report for Gunung Paradis and the villa market around Munduk in north Bali. It ranks Booking.com competitors for group and couple stays by review score and nightly price, ranks Airbnb competitors by 12-month revenue from AirDNA, compares Gunung Paradis prices with AirDNA's recommended prices, shows forward bookings against the area's top Airbnb earner, and lists each property's online presence. Styled in the IndaVillas cream, green and gold.">
+<meta name="claude:search" content="A public competitor report for Gunung Paradis and the villa market around Munduk in north Bali, for villa owners. It compares Booking.com competitors for group and couple stays by review score and nightly price, ranks Airbnb competitors by 12-month revenue from AirDNA, compares Gunung Paradis prices with AirDNA's suggested prices, shows forward bookings against tracked competitors, and lists where each property sells. Light, friendly layout in white, soft sand and green.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#EEE8DC,#0B1311);--ink:light-dark(#121512,#EEE8DC);--mute:light-dark(#5C6056,#A9AE9F);--line:light-dark(#D9D0BE,#22302B);--red:light-dark(#0E4A43,#62AB9B);--b1:light-dark(#C9A15A,#DDBB7C);--b2:light-dark(#9a9a9a,#6b6b6b);--panel:light-dark(#F7F3EB,#111C19)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#F8F6F1;--card:#FFFFFF;--ink:#1E2420;--soft:#3F4640;--mute:#717769;--line:#ECE6DA;--line2:#F3EFE7;--red:#2E7D6B;--red-bg:#EAF4F0;--b1:#D4AE6A;--gold-bg:#FBF5E9;--warn:#B76E1E;--warn-bg:#FCF0E1;--panel:#F3EFE7;--r:16px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
-.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
-.brand a{text-decoration:none}
-.brand b{font-family:Poppins,system-ui,sans-serif;font-weight:700;letter-spacing:.14em}
-.brand span{color:var(--mute)}
-h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
-main{max-width:1240px;margin:0 auto;padding:0 20px 60px}
-section{border-top:6px solid var(--ink);padding-top:22px;margin-top:48px}
-.lede{color:var(--mute);max-width:68ch;margin:0 0 18px}
-.scroll{overflow-x:auto}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0;color:var(--ink)}
+h2{font-size:clamp(21px,2.6vw,27px);margin-bottom:6px}
 a{color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 18px;font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.bar-top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar-top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing:.16em;font-size:14px;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:var(--panel);color:var(--ink)}
+@media(max-width:720px){.bar-top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:4px}.nav{margin-left:0;width:100%;padding-bottom:8px}.nav a{padding:6px 10px;font-size:13px}html{scroll-padding-top:100px}}
+.nav a:focus-visible,.seg button:focus-visible,.chips a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* sections as cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px);margin-top:22px;box-shadow:0 1px 2px rgba(30,36,32,.03),0 8px 24px -16px rgba(30,36,32,.08)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<main>
-<nav class="brand"><a href="https://indavillas.com/"><b>INDAVILLAS</b></a><span>Market report</span></nav>
+<header class="bar-top"><div class="wrap">
+  <a class="logo" href="https://indavillas.com/">INDAVILLAS</a>
+  <nav class="nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#booking">Booking.com</a><a href="#comps">Airbnb</a><a href="#pricing">Our prices</a><a href="#forward">Bookings ahead</a><a href="#presence">Channels</a></nav>
+</div></header>
 
+<main class="wrap">
 <style>
-.top{padding-top:36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
-.top h1{font-size:clamp(34px,5.2vw,52px)}
-.top h1{margin-bottom:16px}
-.top .kick{color:var(--red);font-weight:700;margin:0 0 10px}
-.hero{border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
-.hero img{width:100%;height:100%;object-fit:cover;display:block}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
-.fig{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
-.fig b{display:block;font-family:Poppins,system-ui,sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
-.fig span{color:var(--mute);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(18px,3vw,30px)}
+.hero h1{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
+.hero .lede{font-size:16px;color:var(--soft);margin:0}
+.photo{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);background:var(--panel);border-radius:999px;padding:4px 12px;margin-top:16px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:14px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fig span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.fig b{display:block;font-family:Poppins,system-ui,sans-serif;font-size:clamp(24px,2.8vw,30px);font-weight:600;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.fig small{display:block;font-size:13px;color:var(--mute)}
+.fig.red{background:var(--red-bg);border-color:#D3E7DF}
 .fig.red b{color:var(--red)}
-.upd{color:var(--mute);font-size:13px;margin-top:10px}
-@media(max-width:760px){.top{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1}}
 </style>
-<header class="top">
+<section class="card hero" id="overview">
   <div>
-    <p class="kick">Munduk &amp; north Bali highlands · competitor report</p>
-    <h1 id="headline">Gunung Paradis against the Munduk market</h1>
-    <p class="lede" id="finding">Loading the latest AirDNA figures…</p>
+    <span class="eyebrow">Munduk &amp; north Bali · competitor report</span>
+    <h1 id="headline">How Gunung Paradis compares with villas around Munduk</h1>
+    <p class="lede" id="finding">Loading the latest figures…</p>
+    <span class="pill" id="upd">Updated daily</span>
   </div>
-  <div class="hero"><img src="img/1230986313188983375.jpg" alt="Gunung Paradis"></div>
-</header>
+  <div class="photo"><img src="img/1230986313188983375.jpg" alt="Gunung Paradis"></div>
+</section>
 <div class="figs" id="figs"></div>
-<p class="upd" id="upd"></p>
 
 <style>
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
-th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:12px 14px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--line2)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600;background:var(--panel);border-bottom:0;white-space:nowrap}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
 th:first-child,td:first-child{text-align:left}
-tr.trk td{background:light-dark(#F3EAD6,#221E12)}
-tr.me td{background:light-dark(#E1EAE4,#12302B)}
-.up{color:var(--red);font-weight:700}
-.name{display:flex;gap:12px;align-items:center;text-align:left}
-.name img,.name .ph{width:84px;height:63px;object-fit:cover;border-radius:3px;flex:none;background:var(--panel);display:block}
-.name b{display:block;font-weight:700;line-height:1.25}
-.name small{display:block;color:var(--mute);font-size:12px}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.chips a{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;text-decoration:none;color:var(--mute)}
-.chips a:hover{color:var(--ink);border-color:var(--ink)}
-.rev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-width:140px}
-.rev i{display:block;height:8px;background:var(--b1)}
+tbody tr:hover td{background:#FCFBF8}
+tbody tr:last-child td{border-bottom:0}
+tr.me td{background:var(--red-bg)!important}
+tr.me td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+tr.trk td{background:var(--gold-bg)!important}
+tr.trk td:first-child{box-shadow:inset 3px 0 0 var(--b1)}
+.up{display:inline-block;color:var(--warn);background:var(--warn-bg);font-weight:700;border-radius:999px;padding:2px 10px}
+.name{display:flex;gap:14px;align-items:center;text-align:left}
+.name>a,.name>.ph{flex:none}
+.name img,.name .ph{width:76px;height:57px;object-fit:cover;border-radius:10px;flex:none;background:var(--panel);display:block}
+.name b{display:block;font-weight:600;line-height:1.3}
+.name small{display:inline-block;margin-top:2px;font-size:12px;font-weight:600;color:var(--soft);background:rgba(212,174,106,.22);border-radius:999px;padding:0 8px}
+tr.me .name small{background:rgba(46,125,107,.14);color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips a{font-size:12px;font-weight:500;background:var(--panel);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--soft)}
+.chips a:hover{background:var(--line);color:var(--ink)}
+.rev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-width:150px}
+.rev i{display:block;height:8px;border-radius:99px;background:var(--b1)}
 .rev i.me{background:var(--red)}
-.seg{display:inline-flex;border:2px solid var(--ink);margin:0 0 14px}
-.seg button{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.seg button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.seg{display:inline-flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px;margin:0 0 16px}
+.seg button{font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border:0;border-radius:999px;background:transparent;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(30,36,32,.12)}
+.hint{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media(max-width:640px){
+  table{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;gap:2px;padding:14px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .stack tr.me{background:var(--red-bg)}.stack tr.trk{background:var(--gold-bg)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9.5em;text-align:start;background:transparent!important;box-shadow:none!important}
+  .stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--mute);font-size:13px}
+  .stack td:first-child{padding-inline-start:0;margin-bottom:6px}.stack td:first-child::before{display:none}
+  .stack td:empty{display:none}
+}
 </style>
-<section id="booking">
-  <h2>Booking.com competitors</h2>
+<section class="card" id="booking">
+  <span class="eyebrow">Booking.com</span>
+  <h2>Who you compete with on Booking.com</h2>
   <p class="lede" id="bk-lede">Properties Booking.com shows for Munduk, in Booking.com's own ranking order, with review score and nightly price.</p>
   <div class="seg" role="group" aria-label="Booking.com search"><button type="button" data-k="groups" aria-pressed="true">Groups of 8, whole place</button><button type="button" data-k="couples" aria-pressed="false">Couples, 2 guests</button></div>
-  <div class="scroll"><table class="stack" id="btab"><thead><tr><th>Property</th><th>Booking.com rank</th><th>Review score</th><th>Reviews</th><th>Price per night</th><th>km from Munduk</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table class="stack" id="btab"><thead><tr><th>Property</th><th>Rank</th><th>Score</th><th>Reviews</th><th>Price / night</th><th>km from Munduk</th></tr></thead><tbody></tbody></table></div>
 </section>
 
-<section id="comps">
-  <h2>Airbnb competitors, ranked by 12-month revenue</h2>
-  <p class="lede">Comparable villas around Munduk with AirDNA's estimates of what each earned on Airbnb over the last 12 months. Gunung Paradis is in red. Click a photo or name to open the listing.</p>
-  <div class="scroll"><table class="stack" id="ctab"><thead><tr><th>Villa</th><th>Bedrooms</th><th>Rating</th><th>Revenue, 12 months</th><th>Occupancy</th><th>Avg nightly rate</th></tr></thead><tbody></tbody></table></div>
+<section class="card" id="comps">
+  <span class="eyebrow">Airbnb</span>
+  <h2>What villas around Munduk earn on Airbnb</h2>
+  <p class="lede">AirDNA's estimate of each villa's Airbnb income over the last 12 months, highest first. Gunung Paradis is in green, competitors we watch closely in gold. Tap a photo or name to open the listing.</p>
+  <div class="scroll"><table class="stack" id="ctab"><thead><tr><th>Villa</th><th>Bedrooms</th><th>Rating</th><th>Income, 12 months</th><th>Nights booked</th><th>Avg price / night</th></tr></thead><tbody></tbody></table></div>
 </section>
 
-<section id="pricing">
+<section class="card" id="pricing">
+  <span class="eyebrow">Our prices</span>
   <h2 id="price-h">Gunung Paradis prices vs what the market suggests</h2>
-  <p class="lede">Average nightly Airbnb price over the unbooked nights in the next 90 days, against the price AirDNA's pricing model recommends for the same nights. AirDNA cuts hard for empty nights close to the date and has no minimum set here, so read it as the market's view, not a floor.</p>
-  <div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Unit</th><th>Unbooked nights</th><th>Current price</th><th>AirDNA suggests</th><th>Current vs suggested</th><th>Next 7 nights: current</th><th>Next 7 nights: suggested</th></tr></thead><tbody></tbody></table></div>
+  <p class="lede">Our average Airbnb price over the free nights in the next 90 days, next to the price AirDNA's pricing tool suggests for the same nights. AirDNA lowers prices sharply for empty nights close to the date, so treat it as the market's view, not a minimum.</p>
+  <div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Unit</th><th>Free nights</th><th>Our price</th><th>AirDNA suggests</th><th>Difference</th><th>Next 7 nights: ours</th><th>Next 7 nights: suggested</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <style>
-.bars{display:grid;gap:16px}
-.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.bar .t{display:grid;gap:3px}
-.bar i{display:block;height:10px;border-radius:1px}
-.bar i.a{background:var(--b1)}.bar i.b{background:var(--red)}
-.bar em{font-style:normal;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
-.key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.ft td{min-width:150px}
+.ft td:first-child{min-width:70px;font-weight:600}
+.mb{display:grid;gap:5px}
+.mb span{font-size:13px;color:var(--soft);white-space:nowrap}
+.mb i{display:block;height:8px;border-radius:99px;background:var(--panel);overflow:hidden}
+.mb i b{display:block;height:100%;border-radius:99px}
+.ft th:not(:first-child),.ft td:not(:first-child){text-align:left}
 </style>
-<section id="forward">
-  <h2>Forward bookings on Airbnb</h2>
-  <p class="lede">Nights already booked per month on Airbnb for the Gunung Paradis 8BR next to the competitors tracked closely, from AirDNA's view of each Airbnb calendar.</p>
-  <p class="key" id="fwdkey"></p>
-  <div class="bars" id="fwd"></div>
+<section class="card" id="forward">
+  <span class="eyebrow">Bookings ahead</span>
+  <h2>Nights already booked, month by month</h2>
+  <p class="lede">Airbnb nights already booked for the Gunung Paradis 8BR next to the competitors we watch closely, from AirDNA's view of each Airbnb calendar. Bookings Gunung Paradis takes on other channels only show here if they block the Airbnb calendar.</p>
+  <div class="scroll"><table class="ft stack" id="ftab"><thead><tr></tr></thead><tbody></tbody></table></div>
 </section>
 
-<section id="presence">
+<section class="card" id="presence">
+  <span class="eyebrow">Channels</span>
   <h2>Where the key properties sell</h2>
-  <p class="lede">Channels, websites and Instagram, checked by hand on 15 December 2026. Sanak Retreat is a hotel and isn't on Airbnb, so AirDNA has no figures for it.</p>
+  <p class="lede">Booking channels, websites and Instagram, checked by hand on 15 December 2026. Sanak Retreat is a hotel and isn't on Airbnb, so AirDNA has no figures for it.</p>
   <div class="scroll"><table class="stack" id="stab"><thead><tr><th>Property</th><th>Booking.com</th><th>Airbnb</th><th>Vrbo</th><th>Expedia</th><th>Agoda</th><th>Instagram followers</th><th>Positioning</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <style>
-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;max-width:80ch}
+footer{margin:28px 0 48px;color:var(--mute);font-size:13px;max-width:85ch;line-height:1.6}
+footer b{color:var(--soft)}
 </style>
 <footer>
-  <p id="srcnote">Sources: Booking.com search results for Munduk, AirDNA (12-month performance, forward calendars, comparable villas and recommended prices, all AirDNA's own estimates from Airbnb activity), Gunung Paradis' Airbnb prices from its channel manager, and a manual check of each property's online presence. Airbnb revenue is in US dollars; prices are in rupiah per night. Booking.com shows prices and scores but not sales, so revenue and occupancy come from Airbnb only.</p>
+  <p id="srcnote"><b>Where the numbers come from.</b> Booking.com search results for Munduk; AirDNA for Airbnb income, nights booked, comparable villas and suggested prices (AirDNA's own estimates from Airbnb activity); Gunung Paradis' Airbnb prices from its channel manager; and a manual check of each property's online presence. Airbnb income is in US dollars; prices are in rupiah per night. Booking.com shows prices and scores but not sales, so income and occupancy come from Airbnb only. Prepared by IndaVillas.</p>
 </footer>
 </main>
 
@@ -153,7 +188,7 @@ const LINKS = {
 };
 const nameCell = (name, img, links, sub) => {
   const first = links && links.find((l) => okUrl(l[1]));
-  const pic = img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ph"></span>';
+  const pic = img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<span class="ph"></span>';
   const wrapPic = first ? `<a href="${esc(first[1])}" target="_blank" rel="noopener" tabindex="-1">${pic}</a>` : pic;
   const title = first ? `<a href="${esc(first[1])}" target="_blank" rel="noopener" style="text-decoration:none"><b>${esc(name)}</b></a>` : `<b>${esc(name)}</b>`;
   const chips = (links || []).filter((l) => okUrl(l[1])).map((l) => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('');
@@ -180,18 +215,18 @@ function render(D) {
   const bScoreMed = med(others.map((r) => r.score)), bPriceMed = med(others.map((r) => r.price_night_idr));
   const nm = (d) => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-  $('#finding').textContent = `On Airbnb, AirDNA estimates the Gunung Paradis 8BR earned ${usd(gp.annual_revenue_usd)} over the last 12 months at ${pct(gp.occupancy_pct)} occupancy, ahead of ${beat} of the ${compRevs.length} comparable villas (median ${usd(compMed)}), while Munduk Mountain Estate led the area with ${usd(mme.annual_revenue_usd)}.` + (gpB ? ` On Booking.com, Gunung Paradis scores ${gpB.score.toFixed(1)} from ${gpB.reviews} reviews against a median ${bScoreMed.toFixed(1)} for group-sized competitors, and asks ${idr(gpB.price_night_idr)} a night for 8 guests against a median ${idr(bPriceMed)}.` : '');
+  $('#finding').textContent = `Over the last 12 months the Gunung Paradis 8BR earned about ${usd(gp.annual_revenue_usd)} on Airbnb (AirDNA estimate), more than ${beat} of the ${compRevs.length} comparable villas nearby. The area's top earner, Munduk Mountain Estate, made ${usd(mme.annual_revenue_usd)}.` + (gpB ? ` On Booking.com guests rate Gunung Paradis ${gpB.score.toFixed(1)}, above the typical ${bScoreMed.toFixed(1)}, and it asks ${idr(gpB.price_night_idr)} a night for 8 guests against a typical ${idr(bPriceMed)}.` : '');
   $('#figs').innerHTML = [
-    [usd(gp.annual_revenue_usd), 'Gunung Paradis 8BR, Airbnb revenue last 12 months', true],
-    [usd(compMed), 'Median Airbnb competitor, 12 months'],
-    [usd(mme.annual_revenue_usd), 'Top earner: Munduk Mountain Estate'],
-    gpB ? [gpB.score.toFixed(1), `Gunung Paradis on Booking.com (median competitor ${bScoreMed.toFixed(1)})`, true] : null,
-    gpB ? [idr(gpB.price_night_idr), `Gunung Paradis, 8 guests per night (median ${idr(bPriceMed)})`] : null
-  ].filter(Boolean).map(([v, l, r]) => `<div class="fig${r ? ' red' : ''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  $('#upd').textContent = 'Data updated ' + new Date(D.updated).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    ['Gunung Paradis 8BR', usd(gp.annual_revenue_usd), `Airbnb income, last 12 months · ${pct(gp.occupancy_pct)} of nights booked`, true],
+    ['Typical Airbnb competitor', usd(compMed), 'Median of ' + compRevs.length + ' comparable villas'],
+    ['Top earner nearby', usd(mme.annual_revenue_usd), 'Munduk Mountain Estate'],
+    gpB ? ['Our Booking.com score', gpB.score.toFixed(1), `${gpB.reviews} reviews · competitors ${bScoreMed.toFixed(1)}`, true] : null,
+    gpB ? ['Our price for 8 guests', idr(gpB.price_night_idr), `per night on Booking.com · competitors ${idr(bPriceMed)}`] : null
+  ].filter(Boolean).map(([t, v, n, r]) => `<div class="fig${r ? ' red' : ''}"><span>${esc(t)}</span><b>${esc(v)}</b><small>${esc(n)}</small></div>`).join('');
+  $('#upd').textContent = 'Updated ' + new Date(D.updated).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   // Booking.com
-  if (BK.checkin) $('#bk-lede').textContent = `Properties Booking.com shows for Munduk for ${nm(BK.checkin)}–${nm(BK.checkout)} (${BK.nights} nights), in Booking.com's own ranking order. Prices are the total Booking.com shows divided by the nights. Searched ${new Date(BK.searched + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
+  if (BK.checkin) $('#bk-lede').textContent = `Properties Booking.com shows for Munduk for ${nm(BK.checkin)}–${nm(BK.checkout)} (${BK.nights} nights), in Booking.com's own ranking order. Prices are per night. Searched ${new Date(BK.searched + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
   const drawB = (k) => {
     const rows = (BK[k] || []).slice();
     if (k === 'groups') for (const x of BK.extra || []) if (!rows.some((r) => r.slug === x.slug)) rows.push({ ...x, rank: null, km: null });
@@ -204,12 +239,12 @@ function render(D) {
   // forward bookings: Gunung Paradis 8BR against each tracked competitor
   const today = localDate();
   const names = [...new Set(D.calendar.map((r) => r.listing))].sort((a, b) => (/^Gunung/.test(b) - /^Gunung/.test(a)) || (b === 'Munduk Mountain Estate') - (a === 'Munduk Mountain Estate'));
-  const COL = (n, i) => /^Gunung/.test(n) ? 'var(--red)' : i === 1 ? 'var(--b1)' : 'var(--mute)';
+  const COL = (n, i) => /^Gunung/.test(n) ? 'var(--red)' : i === 1 ? 'var(--b1)' : '#8FA7C4';
   const by = {};
   for (const r of D.calendar) { if (r.date < today) continue; const m = r.date.slice(0, 7); by[m] ||= {}; const c = (by[m][r.listing] ||= { b: 0, n: 0 }); c.n++; if (r.status === 'booked') c.b++; }
   const months = Object.keys(by).sort();
-  const fk = document.getElementById('fwdkey'); if (fk) fk.innerHTML = names.map((n, i) => `<span><i style="background:${COL(n, i)}"></i>${esc(n)}</span>`).join('');
-  $('#fwd').innerHTML = months.map((m) => { const lab = new Date(m + '-15').toLocaleString('en-GB', { month: 'short', year: '2-digit' }); return `<div class="bar"><span>${esc(lab)}</span><div class="t">${names.map((n, i) => { const c = by[m][n]; if (!c) return ''; return `<em>${esc(n)}: ${c.b} of ${c.n} nights</em><i style="background:${COL(n, i)};width:${(c.b / c.n * 100).toFixed(1)}%;min-width:2px"></i>`; }).join('')}</div></div>`; }).join('');
+  $('#ftab thead tr').innerHTML = '<th>Month</th>' + names.map((n) => `<th>${esc(n)}</th>`).join('');
+  $('#ftab tbody').innerHTML = months.map((m) => { const lab = new Date(m + '-15').toLocaleString('en-GB', { month: 'short', year: 'numeric' }); return `<tr><td>${esc(lab)}</td>${names.map((n, i) => { const c = by[m][n]; if (!c) return '<td>—</td>'; return `<td><div class="mb"><span>${c.b} of ${c.n} nights</span><i><b style="background:${COL(n, i)};width:${(c.b / c.n * 100).toFixed(1)}%"></b></i></div></td>`; }).join('')}</tr>`; }).join('');
 
   // pricing
   const recMap = new Map(D.pricing.recommended.map((r) => [r.id + '|' + r.date, +r.price]));
@@ -222,7 +257,7 @@ function render(D) {
     const ca = avg(open.map((c) => +c.price)), ra = avg(open.map((c) => recMap.get(u.id + '|' + c.date)));
     return { u, open: open.length, total: cur.length, ca, ra, gap: ca && ra ? ca / ra - 1 : null, c7: avg(nx.map((c) => +c.price)), r7: avg(nx.map((c) => recMap.get(u.id + '|' + c.date))) };
   });
-  $('#ptab tbody').innerHTML = rows.map((r) => `<tr><td>${nameCell(r.u.name, abImg(r.u.id), [['Airbnb', 'https://www.airbnb.com/rooms/' + r.u.id]])}</td><td>${r.open} of ${r.total}</td><td>${idr(r.ca)}</td><td>${idr(r.ra)}</td><td class="${r.gap > 0.25 ? 'up' : ''}">${r.gap == null ? '—' : (r.gap >= 0 ? '+' : '') + Math.round(r.gap * 100) + '%'}</td><td>${idr(r.c7)}</td><td>${idr(r.r7)}</td></tr>`).join('');
+  $('#ptab tbody').innerHTML = rows.map((r) => `<tr><td>${nameCell(r.u.name, abImg(r.u.id), [['Airbnb', 'https://www.airbnb.com/rooms/' + r.u.id]])}</td><td>${r.open} of ${r.total}</td><td>${idr(r.ca)}</td><td>${idr(r.ra)}</td><td>${r.gap == null ? '—' : `<span class="${r.gap > 0.25 ? 'up' : ''}">${(r.gap >= 0 ? '+' : '') + Math.round(r.gap * 100)}%</span>`}</td><td>${idr(r.c7)}</td><td>${idr(r.r7)}</td></tr>`).join('');
 
   // Airbnb comps
   const gpNames = D.summary.map((r) => r.listing).filter((n) => /^Gunung Paradis/.test(n));
