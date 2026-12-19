@@ -658,6 +658,7 @@ def llms(posts):
 - [Pricing]({SITE}/pricing/): the Growth and Excellence plans, and how the flat fee compares
 - [Listing audit]({SITE}/listing-audit/): free tool that scores an Airbnb or Booking.com listing out of 100
 - [Revenue calculator]({SITE}/revenue-calculator/): free tool showing what booking site commission costs a property
+- [Revenue benchmarks]({SITE}/luxury-airbnb-revenue-benchmarks/): global annual revenue benchmarks across 37,048 active 6+ bedroom luxury rentals
 
 ## Blog
 {lines}

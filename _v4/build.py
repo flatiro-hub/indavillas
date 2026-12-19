@@ -219,6 +219,44 @@ SCHEMA_CALC = '''<script type="application/ld+json">
 </script>
 '''
 
+SCHEMA_BENCHMARKS = '''<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Dataset",
+      "name":"Global Luxury Short-Term Rental Revenue Benchmarks (5+ Bedrooms)",
+      "description":"Annual revenue benchmarks across 37,048 active, de-duplicated 6+ bedroom whole-home short-term rental listings across six international markets: median vs. top 10% and top 25% by bedroom count.",
+      "url":"https://indavillas.com/luxury-airbnb-revenue-benchmarks/",
+      "datePublished":"2026-12-19",
+      "dateModified":"2026-12-19",
+      "inLanguage":"en",
+      "variableMeasured":"Annual gross short-term rental revenue (USD)",
+      "creator":{"@type":"Organization","name":"IndaVillas","url":"https://indavillas.com/"},
+      "publisher":{"@type":"Organization","name":"IndaVillas","url":"https://indavillas.com/"},
+      "spatialCoverage":["United States","Australia","New Zealand","Canada","Ireland","Indonesia"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"How much does a 6-bedroom luxury Airbnb earn per year?","acceptedAnswer":{"@type":"Answer","text":"Across the six markets studied, the median active 6-bedroom entire-home listing earns $72,000 per year. The top 25% earn $109,000 or more, and the top 10% earn $165,000 or more per year."}},
+        {"@type":"Question","name":"Why is there a $93K–$205K gap between median and top 10% large properties?","acceptedAnswer":{"@type":"Answer","text":"Location and architecture matter, but much of the spread comes from commercial execution: dynamic seasonal pricing, minimum-stay rules, cover photo and listing conversion, guest ratings, and distribution beyond Airbnb into Booking.com, Vrbo, Google Vacation Rentals, and direct channels."}},
+        {"@type":"Question","name":"Which markets are included in the IndaVillas benchmark study?","acceptedAnswer":{"@type":"Answer","text":"The pooled dataset covers active whole-home listings across six international markets: the United States, Australia, New Zealand, Canada, Ireland, and Indonesia, de-duplicated across major booking platforms."}},
+        {"@type":"Question","name":"How do I see where my own property sits relative to the top 10%?","acceptedAnswer":{"@type":"Answer","text":"Start with our free 1-minute listing audit to score your Airbnb or Booking.com page out of 100, or use the Foundation Revenue Diagnostic to compare your property against comparable listings in your area."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://indavillas.com/"},
+        {"@type":"ListItem","position":2,"name":"Revenue benchmarks","item":"https://indavillas.com/luxury-airbnb-revenue-benchmarks/"}
+      ]
+    }
+  ]
+}
+</script>
+'''
+
 # nav: "light" text over the dark home and system heroes, "ink" over the limestone ones
 PAGES = [
     dict(src="home.html", final="cliff", out="index.html", path="/", nav="home", bar="light",
@@ -270,6 +308,13 @@ PAGES = [
          og="Free Airbnb Listing Audit in 1 Minute", image="camera-1400.jpg",
          subject="New property revenue analysis - IndaVillas (Listing audit)",
          cta=("#top", "Score my listing", "Score my listing"), extra=SCHEMA_AUDIT),
+    dict(src="benchmarks.html", out="luxury-airbnb-revenue-benchmarks/index.html",
+         path="/luxury-airbnb-revenue-benchmarks/", nav="tools", bar="ink",
+         title="Luxury Airbnb Revenue Benchmarks (5+ BR) | IndaVillas",
+         desc="Global annual revenue benchmarks across 37,048 active 6+ bedroom short-term rentals: median vs. top 10% and top 25% by bedroom count.",
+         og="Global Luxury Airbnb Revenue Benchmarks", image="cliff-2000.jpg",
+         subject="New property revenue analysis - IndaVillas (Benchmarks)",
+         cta=("#analysis", "Free analysis", "Get your free revenue analysis"), extra=SCHEMA_BENCHMARKS),
 ]
 INSTAGRAM = "https://www.instagram.com/inda.villas/"
 
@@ -449,6 +494,7 @@ def footer():
 {links}
         <a href="/revenue-calculator/">Revenue calculator</a>
         <a href="/listing-audit/">Listing audit</a>
+        <a href="/luxury-airbnb-revenue-benchmarks/">Revenue benchmarks</a>
         <a href="/blog/">Blog</a>
       </nav>
       <div class="ft__contact">
