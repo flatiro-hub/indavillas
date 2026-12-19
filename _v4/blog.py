@@ -486,10 +486,10 @@ def article_page(p, posts):
         </ol>
       </details>
 
-      <aside class="ar-qa-box" aria-labelledby="qa-h">
-        <h2 id="qa-h">Quick answer</h2>
+      <section class="ar-qa-box" aria-labelledby="qa-h">
+        <h2 id="qa-h">Quick answer: {p["title"]}</h2>
         <p>{p["lede"]}</p>
-      </aside>
+      </section>
 
       <aside class="ar-key" aria-labelledby="key-h">
         <h2 id="key-h">Key takeaways</h2>

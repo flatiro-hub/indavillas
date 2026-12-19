@@ -806,3 +806,9 @@ mark.todo{padding:.05em .4em;border-radius:4px;background:#F2CF7E;color:var(--in
   .ft__bar{flex-direction:column;align-items:flex-start}
 }
 
+/* ---------- Quick answer (GEO/AIO direct-answer block) ---------- */
+.qa-band{padding-block:clamp(40px,5vw,68px)}
+.qa-box{max-width:78ch;padding:clamp(22px,2.8vw,32px);border:1px solid var(--ln);border-radius:16px;background:var(--card)}
+.qa-box__h{display:flex;align-items:center;gap:10px;margin:0;font:600 .92rem/1.35 var(--f-t);letter-spacing:0;color:var(--fg)}
+.qa-box__h::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--brass);flex:none}
+.qa-box p{margin:12px 0 0;color:var(--fg2);line-height:1.65}
