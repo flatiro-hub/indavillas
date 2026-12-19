@@ -22,6 +22,11 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache, must-revalidate
 
+# foundation thank-you page: never indexed, always fresh
+/foundation/thank-you/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache, must-revalidate
+
 # 404 page: never indexed even if fetched directly
 /404
   X-Robots-Tag: noindex, nofollow

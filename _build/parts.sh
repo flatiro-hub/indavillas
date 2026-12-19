@@ -16,6 +16,7 @@ head_open(){
   # immediately followed by og:title. Keeping the brand in both doubles it, so
   # og:title gets the page name alone; <title> keeps the brand for the tab and
   # for search results, where it stands on its own.
+  local robots="${6:-index, follow, max-image-preview:large}"
   local OG_TITLE="$1"
   OG_TITLE="${OG_TITLE#IndaVillas - }"
   OG_TITLE="${OG_TITLE% | IndaVillas}"
@@ -30,7 +31,7 @@ cat <<HTML
 <meta name="description" content="$2">
 <link rel="canonical" href="https://indavillas.com$3">
 <meta name="theme-color" content="#F4F0E7">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="$robots">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IndaVillas">
