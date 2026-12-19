@@ -379,7 +379,24 @@ def head(p):
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script type="module" src="/v4/main.js?v={stamp("v4/main.js")}"></script>
-{f'<script src="/v4/{p["script"]}?v={stamp("v4/" + p["script"])}" defer></script>' + chr(10) if p.get("script") else ""}</head>'''
+{f'<script src="/v4/{p["script"]}?v={stamp("v4/" + p["script"])}" defer></script>' + chr(10) if p.get("script") else ""}<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2451493762259408');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2451493762259408&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>'''
 
 
 def header(p):
