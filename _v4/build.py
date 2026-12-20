@@ -515,7 +515,7 @@ def footer():
         <a href="/blog/">Blog</a>
       </nav>
       <div class="ft__contact">
-        <a class="ft__mail" href="mailto:hi.flatiro@gmail.com">{icon("letter")} hi.flatiro@gmail.com</a>
+        <a class="ft__mail" href="mailto:hi@indavillas.com">{icon("letter")} hi@indavillas.com</a>
         <a class="ft__mail" href="{INSTAGRAM}" target="_blank" rel="noopener">{icon("instagram")} @inda.villas<span class="sr-only"> on Instagram (opens in a new tab)</span></a>
       </div>
     </div>
