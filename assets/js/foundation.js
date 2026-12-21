@@ -160,6 +160,18 @@ const LEFT_EARLY = { audit_status: "Visitor left before the audit finished" };
 function queueLead(fields) {
   state.lead = { fields, sent: false, settled: false, sending: null, error: null, failedAt: 0 };
 }
+// One Lead per browser session, including "Try again" and the manual fallback.
+// No WhatsApp number, email, or listing URL is sent with the event.
+function trackLead() {
+  const key = "iv_px_lead_foundation";
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+  } catch (e) {}
+  if (typeof fbq === "function") {
+    fbq("track", "Lead", { content_name: "Foundation free audit" });
+  }
+}
 // Resolves to true once the email is accepted, false if it never was.
 async function sendLead(extra) {
   const lead = state.lead;
@@ -308,6 +320,7 @@ async function startAudit(form) {
     email: contact.email,
     form: form.dataset.snap === "final" ? "Final CTA" : "Hero",
   });
+  if (!(f._honey && f._honey.value)) trackLead();
 
   setBusy(true);
   resetReport();
@@ -449,6 +462,7 @@ manualForm.addEventListener("submit", async e => {
     email: contact.email,
     form: "Manual entry",
   });
+  if (!(f._honey && f._honey.value) && url && eng.isListingUrl(url)) trackLead();
   const market = await fetchMarket(listing, placeOf(null, url, listing.location));
   hideStatus();
   manualWrap.hidden = true;
