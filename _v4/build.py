@@ -325,7 +325,7 @@ LEGAL = {
     "name": "PT. Flatiro Property Management",   # Indonesian limited liability company (PT)
     "address": "Jl. Kayu Tulang No.81, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali, Indonesia",
     "law": "the Republic of Indonesia",           # follows from the company being an Indonesian PT
-    "updated": "11 November 2026",
+    "updated": "21 December 2026",
 }
 LEGAL_LABELS = {"name": "registered company name", "address": "registered address", "law": "country whose law applies"}
 NAV = [("services", "/services/", "Services"), ("system", "/system/", "The system"), ("pricing", "/pricing/", "Pricing")]
@@ -396,6 +396,14 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2451493762259408&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JXK147H06G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-JXK147H06G');
+</script>
 </head>'''
 
 

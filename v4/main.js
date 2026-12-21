@@ -245,6 +245,7 @@ document.querySelectorAll('[data-form]').forEach((form) => {
     }, 5000);
     try {
       await sendLead(new FormData(form));
+      if (typeof gtag === 'function') gtag('event', 'generate_lead');
       form.classList.add('is-sent');
       status.classList.add('is-ok');
       status.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg><span>Thank you. It is on its way, and we reply within one business day.</span>';
