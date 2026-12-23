@@ -138,3 +138,113 @@ export async function market(request, env) {
     top: { ...profile(top), n: top.length, superhostShare: r0(100 * shTop / top.length) },
     amenities, self: selfOut });
 }
+
+/* ------------------------------------------------------------------ lead (Brevo) */
+// POST /api/lead  -> upserts contact in Brevo + sends confirmation email from hi@indavillas.com
+// Env vars (Cloudflare Pages -> Settings -> Variables and secrets):
+//   BREVO_API_KEY       required (secret) - Brevo v3 API key
+//   BREVO_FROM_EMAIL    optional, default hi@indavillas.com
+//   BREVO_FROM_NAME     optional, default "Kristaps Jansons | IndaVillas"
+//   BREVO_LIST_ID       optional numeric Brevo list ID (triggers automations, e.g. 15-min WA delay)
+const escHtml = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+export async function lead(request, env) {
+  if (request.method !== "POST") return json(405, { ok: false, code: "method" });
+  if (!env.BREVO_API_KEY) return json(200, { ok: false, code: "brevo_unconfigured" });
+
+  let input = {};
+  try { input = await request.json(); } catch (e) { input = {}; }
+  if (input._honey) return json(200, { ok: true, skipped: true });
+
+  const email = String(input.email || "").trim().toLowerCase();
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  const whatsapp = String(input.whatsapp || "").trim();
+  const location = String(input.property || input.area || input.location || "").trim();
+  const bedrooms = String(input.bedrooms || "").trim();
+  const listingUrl = String(input.listing_url || input.url || "").trim();
+  const source = String(input.source || input._subject || "Website form").trim();
+  const score = String(input.score || "").trim();
+
+  if (!validEmail && !whatsapp) return json(400, { ok: false, code: "missing_contact" });
+
+  const headers = {
+    "api-key": env.BREVO_API_KEY,
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+  const fromEmail = env.BREVO_FROM_EMAIL || "hi@indavillas.com";
+  const fromName = env.BREVO_FROM_NAME || "Kristaps Jansons | IndaVillas";
+  const listId = Number(env.BREVO_LIST_ID);
+  const results = { contact: false, email: false };
+
+  // 1. Upsert contact in Brevo (when email is present)
+  if (validEmail) {
+    const attrs = {};
+    if (whatsapp) { attrs.WHATSAPP = whatsapp; attrs.SMS = whatsapp; }
+    if (location) attrs.LOCATION = location;
+    if (bedrooms) attrs.BEDROOMS = bedrooms;
+    if (listingUrl) attrs.LISTING_URL = listingUrl;
+    if (source) attrs.SOURCE = source;
+    if (score) attrs.SCORE = score;
+
+    const contactBody = { email, attributes: attrs, updateEnabled: true };
+    if (Number.isInteger(listId) && listId > 0) contactBody.listIds = [listId];
+
+    try {
+      const r = await fetch("https://api.brevo.com/v3/contacts", {
+        method: "POST", headers, body: JSON.stringify(contactBody), signal: AbortSignal.timeout(8000),
+      });
+      results.contact = r.ok || r.status === 204;
+    } catch (e) { /* leave results.contact false */ }
+  }
+
+  // 2. Send transactional confirmation email from hi@indavillas.com
+  if (validEmail) {
+    const propDesc = bedrooms && location
+      ? `${bedrooms}-bedroom property in ${location}`
+      : location ? `property in ${location}` : "property";
+
+    const isAudit = /audit|snapshot|foundation/i.test(source) || !!listingUrl;
+    const subject = isAudit
+      ? `Your IndaVillas revenue diagnostic${location ? " — " + location : ""}`
+      : `Your free revenue gap analysis — ${propDesc}`;
+
+    const htmlBody = isAudit
+      ? `<div style="font-family:Helvetica,Arial,sans-serif;color:#121512;line-height:1.6;max-width:560px">
+          <p>Hi there,</p>
+          <p>Thanks for running your <strong>${escHtml(propDesc)}</strong> through the IndaVillas revenue diagnostic${score ? ` (initial score: <strong>${escHtml(score)}</strong>)` : ""}.</p>
+          ${listingUrl ? `<p>Listing reviewed: <a href="${escHtml(listingUrl)}">${escHtml(listingUrl)}</a></p>` : ""}
+          <p>If you'd like us to compare it against similar top-10% properties in your area and walk through the top changes worth the most, just reply <strong>&ldquo;Yes&rdquo;</strong> to this email.</p>
+          <p>Best,<br><strong>Kristaps Jansons</strong><br>Co-founder, IndaVillas<br><a href="https://indavillas.com">indavillas.com</a></p>
+        </div>`
+      : `<div style="font-family:Helvetica,Arial,sans-serif;color:#121512;line-height:1.6;max-width:560px">
+          <p>Hi there,</p>
+          <p>Thanks for requesting your free revenue gap analysis on IndaVillas for your <strong>${escHtml(propDesc)}</strong>.</p>
+          <p>To place it against similar properties nearby and send over the three changes worth the most, could you reply with:</p>
+          <ol>
+            <li>Your <strong>Airbnb, Booking.com, or Vrbo link</strong></li>
+            <li><em>(Optional)</em> Your rough average monthly revenue or occupancy right now</li>
+          </ol>
+          <p>Once you send that over, I'll take a look and come back with a clear breakdown&mdash;free, with no obligation.</p>
+          <p>Best,<br><strong>Kristaps Jansons</strong><br>Co-founder, IndaVillas<br><a href="https://indavillas.com">indavillas.com</a></p>
+        </div>`;
+
+    try {
+      const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          sender: { name: fromName, email: fromEmail },
+          replyTo: { name: fromName, email: fromEmail },
+          to: [{ email }],
+          subject,
+          htmlContent: htmlBody,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      results.email = r.ok;
+    } catch (e) { /* leave results.email false */ }
+  }
+
+  return json(200, { ok: results.contact || results.email, ...results });
+}

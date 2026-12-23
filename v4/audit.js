@@ -594,6 +594,12 @@
     Object.keys(fields).forEach(function (k) {
       if (fields[k] != null && fields[k] !== '') payload.append(k, String(fields[k]));
     });
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fields),
+      keepalive: true
+    }).catch(function () {});
     fetch(LEAD_ENDPOINT, {
       method: 'POST',
       headers: { Accept: 'application/json' },

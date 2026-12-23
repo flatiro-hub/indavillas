@@ -201,6 +201,12 @@ function deliverLead(lead, fields) {
 }
 function postLead(fields) {
   if (fields._honey) return Promise.resolve(); // a bot filled the hidden field
+  fetch("/api/lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(fields),
+    keepalive: true,
+  }).catch(() => {});
   const fd = new FormData();
   Object.entries(fields).forEach(([k, v]) => {
     if (v != null && v !== "" && k !== "_honey") fd.append(k, String(v));

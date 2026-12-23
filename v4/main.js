@@ -174,8 +174,21 @@ async function postLead(data) {
   // It can answer 200 and still refuse. Nothing is delivered then.
   if (reply && String(reply.success) === 'false') throw Object.assign(new Error(reply.message || 'refused'), { refused: true });
 }
+function notifyBrevo(data) {
+  try {
+    const obj = {};
+    if (data && typeof data.forEach === 'function') data.forEach((v, k) => { obj[k] = v; });
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(obj),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (e) {}
+}
 // Tries twice more after a quick failure, or at once if the visitor leaves in between.
 async function sendLead(data) {
+  notifyBrevo(data);
   let failedAt = 0;
   let leaving = null;
   const onLeave = () => {
