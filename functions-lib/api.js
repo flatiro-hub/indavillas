@@ -145,8 +145,11 @@ export async function market(request, env) {
 //   BREVO_API_KEY       required (secret) - Brevo v3 API key
 //   BREVO_FROM_EMAIL    optional, default hi@indavillas.com
 //   BREVO_FROM_NAME     optional, default "Kristaps Jansons | IndaVillas"
-//   BREVO_LIST_ID       optional numeric Brevo list ID (triggers automations, e.g. 15-min WA delay)
+//   BREVO_LIST_ID         optional numeric Brevo list ID (triggers automations, e.g. 15-min WA delay)
+//   BREVO_WA_SENDER       optional registered WhatsApp Business sender digits (enables instant WA send)
+//   BREVO_WA_TEMPLATE_ID  optional numeric Brevo WhatsApp template ID (default 49 = "290_msg1")
 const escHtml = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const waDigits = s => String(s || "").replace(/\D/g, "");
 
 export async function lead(request, env) {
   if (request.method !== "POST") return json(405, { ok: false, code: "method" });
@@ -175,7 +178,7 @@ export async function lead(request, env) {
   const fromEmail = env.BREVO_FROM_EMAIL || "hi@indavillas.com";
   const fromName = env.BREVO_FROM_NAME || "Kristaps Jansons | IndaVillas";
   const listId = Number(env.BREVO_LIST_ID);
-  const results = { contact: false, email: false };
+  const results = { contact: false, email: false, whatsapp: false };
 
   // 1. Upsert contact in Brevo (when email is present)
   if (validEmail) {
@@ -246,5 +249,27 @@ export async function lead(request, env) {
     } catch (e) { /* leave results.email false */ }
   }
 
-  return json(200, { ok: results.contact || results.email, ...results });
+  // 3. Send WhatsApp template message directly (when BREVO_WA_SENDER is set + WA number provided)
+  // Leave BREVO_WA_SENDER unset if you prefer sending via a Brevo Automation (e.g. 15-min delay)
+  // to avoid double-sending. Default templateId 49 = "290_msg1".
+  const waSender = waDigits(env.BREVO_WA_SENDER);
+  const waTo = waDigits(whatsapp);
+  const waTemplateId = Number(env.BREVO_WA_TEMPLATE_ID || 49);
+  if (waSender && waTo.length >= 6 && Number.isInteger(waTemplateId) && waTemplateId > 0) {
+    try {
+      const r = await fetch("https://api.brevo.com/v3/whatsapp/sendMessage", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          senderNumber: waSender,
+          contactNumbers: [waTo],
+          templateId: waTemplateId,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      results.whatsapp = r.ok;
+    } catch (e) { /* template may still be pending Meta approval */ }
+  }
+
+  return json(200, { ok: results.contact || results.email || results.whatsapp, ...results });
 }
