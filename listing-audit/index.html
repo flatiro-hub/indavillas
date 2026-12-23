@@ -55,7 +55,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script type="module" src="/v4/main.js?v=1797843175"></script>
-<script src="/v4/audit.js?v=1797574703" defer></script>
+<script src="/v4/audit.js?v=1797997577" defer></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -127,11 +127,15 @@ src="https://www.facebook.com/tr?id=2451493762259408&ev=PageView&noscript=1"
         <label for="au-url">Your Airbnb or Booking.com link</label>
         <input type="url" id="au-url" name="url" placeholder="https://www.airbnb.com/rooms/12345678" inputmode="url" autocomplete="url" spellcheck="false" required>
       </div>
+      <div class="field">
+        <label for="au-wa">WhatsApp number</label>
+        <input type="tel" id="au-wa" name="whatsapp" placeholder="+1 555 234 5678" inputmode="tel" autocomplete="tel" required>
+      </div>
       <button class="btn" type="submit"><span data-label>Audit my listing</span> <span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></span></button>
     </form>
     <div class="astatus" id="audit-status" role="status" aria-live="polite" hidden></div>
     <p class="au-alt"><button class="lnk" type="button" id="audit-open-manual" aria-controls="audit-manual">No link handy? Enter the details by hand <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4L12 20M6 14L12 20L18 14"/></svg></button></p>
-    <p class="pg__proof"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg> Free. Your score appears right here, no email needed.</p>
+    <p class="pg__proof"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg> Free. Your score appears right here.</p>
   </div>
   <figure class="pg__media" data-hero-media>
     <img src="/v4/img/camera-1400.jpg" srcset="/v4/img/camera-800.jpg 800w, /v4/img/camera-1400.jpg 1400w" sizes="(min-width: 901px) 38vw, 100vw" alt="A camera on a tripod and a softbox set up in a living room that opens onto the pool" width="1400" height="1045" fetchpriority="high" decoding="async">
@@ -162,6 +166,10 @@ src="https://www.facebook.com/tr?id=2451493762259408&ev=PageView&noscript=1"
         <div class="field">
           <label for="af-area">Area or location</label>
           <input type="text" id="af-area" name="area" placeholder="e.g. Marbella, Byron Bay, Uluwatu…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="af-wa">WhatsApp number</label>
+          <input type="tel" id="af-wa" name="whatsapp" placeholder="+1 555 234 5678" inputmode="tel" autocomplete="tel">
         </div>
         <div class="field">
           <label for="af-photos">Number of photos</label>

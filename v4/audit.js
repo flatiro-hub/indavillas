@@ -580,15 +580,51 @@
   });
   if (openManual) openManual.addEventListener('click', function () { revealManual(); });
 
+  /* ---------- lead email via FormSubmit ---------- */
+  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/hi.flatiro@gmail.com';
+  function validWa(v) {
+    return String(v || '').replace(/\D/g, '').length >= 6;
+  }
+  function sendLead(fields) {
+    var payload = new FormData();
+    payload.append('_subject', 'New listing audit lead - IndaVillas');
+    payload.append('_template', 'table');
+    payload.append('_captcha', 'false');
+    payload.append('page', location.href);
+    Object.keys(fields).forEach(function (k) {
+      if (fields[k] != null && fields[k] !== '') payload.append(k, String(fields[k]));
+    });
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: payload,
+      keepalive: true
+    }).catch(function () {});
+  }
+  function summarizeFixes(res) {
+    return (res.fixes || []).slice(0, 3).map(function (f) { return f.category + ': ' + f.text; }).join(' | ');
+  }
+
   /* ---------- automatic: URL -> PHP endpoint -> normalize -> score ---------- */
   urlForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var field = urlForm.elements.url;
     var url = field.value.trim();
+    var waField = urlForm.elements.whatsapp;
+    var wa = waField ? waField.value.trim() : '';
     out.hidden = true;
     out.innerHTML = '';
 
     if (!isListingUrl(url)) { showError('bad_url'); return; }
+    if (waField && !validWa(wa)) {
+      status.innerHTML = '<div class="astatus__err"><b>Add your WhatsApp number</b><p>Include your country code, for example +1 555 234 5678.</p></div>';
+      status.hidden = false;
+      waField.focus();
+      return;
+    }
+    if (form.elements.whatsapp && wa && !form.elements.whatsapp.value.trim()) {
+      form.elements.whatsapp.value = wa;
+    }
 
     var btn = urlForm.querySelector('button[type=submit]');
     var lab = btn.querySelector('[data-label]') || btn;
@@ -606,10 +642,25 @@
       .then(function (data) {
         if (!data || !data.ok || !data.item) throw Object.assign(new Error('audit'), { code: (data && data.code) || 'method' });
         hideStatus();
-        render(scoreListing(normalizeScraped(data.item, url)), url);
+        var scored = scoreListing(normalizeScraped(data.item, url));
+        sendLead({
+          source: 'Listing audit (URL)',
+          whatsapp: wa,
+          listing_url: url,
+          score: scored.score + '/100 (Grade ' + scored.grade + ')',
+          top_fixes: summarizeFixes(scored)
+        });
+        render(scored, url);
       })
       .catch(function (err) {
-        showError(err && err.code ? err.code : 'network');
+        var code = err && err.code ? err.code : 'network';
+        sendLead({
+          source: 'Listing audit (URL - failed scrape)',
+          whatsapp: wa,
+          listing_url: url,
+          audit_status: 'Audit failed (' + code + ')'
+        });
+        showError(code);
       })
       .then(function () {
         btn.disabled = false;
@@ -679,7 +730,17 @@
     e.preventDefault();
     if (!form.reportValidity()) return;
     hideStatus();
-    render(scoreListing(readForm()), '');
+    var scored = scoreListing(readForm());
+    var wa = (form.elements.whatsapp && form.elements.whatsapp.value.trim()) || (urlForm.elements.whatsapp && urlForm.elements.whatsapp.value.trim()) || '';
+    sendLead({
+      source: 'Listing audit (Manual)',
+      whatsapp: wa,
+      title: form.elements.title.value.trim(),
+      area: form.elements.area.value.trim(),
+      score: scored.score + '/100 (Grade ' + scored.grade + ')',
+      top_fixes: summarizeFixes(scored)
+    });
+    render(scored, '');
   });
 
   form.addEventListener('reset', function () {
