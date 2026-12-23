@@ -12,6 +12,7 @@
  *   MARKET_KEY               key that unlocks the AirDNA dataset in functions-lib/market-data.js (secret)
  */
 import MARKET from "./market-data.js";
+import { normalizeWhatsApp, phoneDigits, PHONE_ERROR } from "../assets/js/phone.js";
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 
@@ -145,30 +146,199 @@ export async function market(request, env) {
 //   BREVO_API_KEY       required (secret) - Brevo v3 API key
 //   BREVO_FROM_EMAIL    optional, default hi@indavillas.com
 //   BREVO_FROM_NAME     optional, default "Kristaps Jansons | IndaVillas"
-//   BREVO_LIST_ID         optional numeric Brevo list ID (triggers automations, e.g. 15-min WA delay)
-//   BREVO_WA_SENDER       optional registered WhatsApp Business sender digits (enables instant WA send)
+//   BREVO_LIST_ID       numeric Brevo list ID. Production uses 45 ("Website Audit Leads").
+//   BREVO_WA_SENDER     leave empty in production. The Brevo automation on list 45 sends WhatsApp.
+//                       Setting this would send the first message twice.
 //   BREVO_WA_TEMPLATE_ID  optional numeric Brevo WhatsApp template ID (default 49 = "290_msg1")
 const escHtml = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const waDigits = s => String(s || "").replace(/\D/g, "");
+const BREVO = "https://api.brevo.com/v3";
+const SOURCE_VALUE = ["Website Form"];
+
+function leadLog(event, detail) {
+  const safe = detail && typeof detail === "object" ? detail : {};
+  console.warn("[lead]", event, JSON.stringify(safe));
+}
+
+function bedroomsValue(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function hasSource(contact) {
+  const v = contact && contact.attributes && contact.attributes.SOURCE;
+  if (Array.isArray(v)) return v.some(x => String(x || "").trim());
+  return Boolean(String(v || "").trim());
+}
+
+function contactEmail(contact) {
+  return String((contact && contact.email) || "").trim().toLowerCase();
+}
+
+async function brevoJson(headers, method, path, body) {
+  const r = await fetch(BREVO + path, {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(8000),
+  });
+  let data = null;
+  const text = await r.text();
+  if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+  return { ok: r.ok || r.status === 204, status: r.status, data, code: data && data.code };
+}
+
+async function getContact(headers, identifier, identifierType) {
+  const q = identifierType ? `?identifierType=${encodeURIComponent(identifierType)}` : "";
+  const res = await brevoJson(headers, "GET", `/contacts/${encodeURIComponent(identifier)}${q}`);
+  if (res.status === 404 || res.code === "document_not_found") return null;
+  if (!res.ok) {
+    const err = new Error("brevo_lookup_failed");
+    err.status = res.status;
+    err.code = res.code || "lookup_failed";
+    throw err;
+  }
+  return res.data;
+}
+
+async function findByPhone(headers, e164) {
+  const digits = phoneDigits(e164);
+  const tries = [
+    [e164, "phone_id"],
+    [digits, "phone_id"],
+    [e164, "whatsapp_id"],
+    [digits, "whatsapp_id"],
+  ];
+  for (const [id, type] of tries) {
+    if (!id) continue;
+    const found = await getContact(headers, id, type);
+    if (found) return found;
+  }
+  return null;
+}
+
+function leadAttributes({ phone, location, bedrooms, listingUrl, score, existing, includePhone, setSource }) {
+  const attrs = {};
+  if (includePhone && phone) {
+    attrs.SMS = phone;
+    attrs.WHATSAPP = phone;
+  }
+  if (location) attrs.LOCATION = location;
+  if (bedrooms != null) attrs.BEDROOMS = bedrooms;
+  if (listingUrl) attrs.LISTING_URL = listingUrl;
+  if (score) attrs.SCORE = score;
+  if (setSource && !hasSource(existing)) attrs.SOURCE = SOURCE_VALUE;
+  return attrs;
+}
+
+function coreAttributes(phone, includePhone) {
+  const attrs = {};
+  if (includePhone && phone) {
+    attrs.SMS = phone;
+    attrs.WHATSAPP = phone;
+  }
+  return attrs;
+}
+
+async function writeContact(headers, { existing, email, attrs, listId, phone, includePhone }) {
+  const listIds = Number.isInteger(listId) && listId > 0 ? [listId] : undefined;
+  const payload = { attributes: attrs };
+  if (listIds) payload.listIds = listIds;
+
+  const attempt = async (attributes) => {
+    if (existing && existing.id) {
+      return brevoJson(headers, "PUT", `/contacts/${existing.id}?identifierType=contact_id`, { ...payload, attributes });
+    }
+    const body = { attributes, updateEnabled: true, getId: true };
+    if (email) body.email = email;
+    if (listIds) body.listIds = listIds;
+    return brevoJson(headers, "POST", "/contacts", body);
+  };
+
+  let res = await attempt(attrs);
+  if (res.ok) return { ok: true, id: (res.data && res.data.id) || (existing && existing.id) || null };
+
+  // One rejected optional field must not lose the lead.
+  if (res.status === 400) {
+    leadLog("optional_attribute_rejected", { status: res.status, code: res.code || "invalid_parameter" });
+    res = await attempt(coreAttributes(phone, includePhone));
+    if (res.ok) return { ok: true, id: (res.data && res.data.id) || (existing && existing.id) || null, retried: true };
+  }
+
+  if (!existing && (res.status === 400 || res.code === "duplicate_parameter")) {
+    const again = email ? await getContact(headers, email) : null;
+    const byPhone = !again && phone ? await findByPhone(headers, phone) : null;
+    const found = again || byPhone;
+    if (found) {
+      const retryAttrs = leadAttributes({
+        phone, location: attrs.LOCATION, bedrooms: attrs.BEDROOMS, listingUrl: attrs.LISTING_URL,
+        score: attrs.SCORE, existing: found, includePhone, setSource: true,
+      });
+      return writeContact(headers, { existing: found, email, attrs: retryAttrs, listId, phone, includePhone });
+    }
+  }
+
+  leadLog("contact_write_failed", { status: res.status, code: res.code || "write_failed" });
+  return { ok: false };
+}
+
+async function saveLeadContact(headers, env, lead) {
+  const listId = Number(env.BREVO_LIST_ID);
+  const emailContact = lead.email ? await getContact(headers, lead.email) : null;
+  const phoneContact = lead.phone ? await findByPhone(headers, lead.phone) : null;
+  const split = Boolean(emailContact && phoneContact && emailContact.id !== phoneContact.id);
+
+  if (split) {
+    leadLog("email_phone_conflict", { emailContactId: emailContact.id, phoneContactId: phoneContact.id });
+    const emailAttrs = leadAttributes({ ...lead, existing: emailContact, includePhone: false, setSource: true });
+    const phoneAttrs = leadAttributes({ ...lead, existing: phoneContact, includePhone: true, setSource: true });
+    const a = await writeContact(headers, { existing: emailContact, email: lead.email, attrs: emailAttrs, listId, phone: lead.phone, includePhone: false });
+    const b = await writeContact(headers, { existing: phoneContact, email: "", attrs: phoneAttrs, listId, phone: lead.phone, includePhone: true });
+    return { ok: a.ok || b.ok, split: true };
+  }
+
+  const existing = emailContact || phoneContact;
+  const includePhone = Boolean(lead.phone);
+  const attrs = leadAttributes({ ...lead, existing, includePhone, setSource: true });
+  if (existing && lead.email && !contactEmail(existing)) attrs.EMAIL = lead.email;
+  return writeContact(headers, {
+    existing,
+    email: existing ? "" : lead.email,
+    attrs,
+    listId,
+    phone: lead.phone,
+    includePhone,
+  });
+}
 
 export async function lead(request, env) {
   if (request.method !== "POST") return json(405, { ok: false, code: "method" });
-  if (!env.BREVO_API_KEY) return json(200, { ok: false, code: "brevo_unconfigured" });
 
   let input = {};
   try { input = await request.json(); } catch (e) { input = {}; }
   if (input._honey) return json(200, { ok: true, skipped: true });
 
-  const email = String(input.email || "").trim().toLowerCase();
-  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  const whatsapp = String(input.whatsapp || "").trim();
+  const emailRaw = String(input.email || "").trim().toLowerCase();
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailRaw);
+  const email = validEmail ? emailRaw : "";
+  const phoneIn = String(input.whatsapp || "").trim();
+  const phoneNorm = normalizeWhatsApp(phoneIn);
   const location = String(input.property || input.area || input.location || "").trim();
-  const bedrooms = String(input.bedrooms || "").trim();
+  const bedrooms = bedroomsValue(input.bedrooms);
   const listingUrl = String(input.listing_url || input.url || "").trim();
-  const source = String(input.source || input._subject || "Website form").trim();
-  const score = String(input.score || "").trim();
+  const formSource = String(input.source || input._subject || "Website form").trim();
+  const score = String(input.score || input.listing_score || input.snapshot_score || "").trim();
 
-  if (!validEmail && !whatsapp) return json(400, { ok: false, code: "missing_contact" });
+  if (phoneIn && !phoneNorm.ok) {
+    return json(400, { ok: false, code: "invalid_phone", error: PHONE_ERROR });
+  }
+  if (!email && !phoneNorm.e164) return json(400, { ok: false, code: "missing_contact" });
+
+  if (!env.BREVO_API_KEY) {
+    leadLog("brevo_unconfigured", { hasEmail: Boolean(email), hasPhone: Boolean(phoneNorm.e164) });
+    return json(200, { ok: false, code: "brevo_unconfigured" });
+  }
 
   const headers = {
     "api-key": env.BREVO_API_KEY,
@@ -177,37 +347,24 @@ export async function lead(request, env) {
   };
   const fromEmail = env.BREVO_FROM_EMAIL || "hi@indavillas.com";
   const fromName = env.BREVO_FROM_NAME || "Kristaps Jansons | IndaVillas";
-  const listId = Number(env.BREVO_LIST_ID);
   const results = { contact: false, email: false, whatsapp: false };
+  const phone = phoneNorm.e164;
 
-  // 1. Upsert contact in Brevo (when email is present)
-  if (validEmail) {
-    const attrs = {};
-    if (whatsapp) { attrs.WHATSAPP = whatsapp; attrs.SMS = whatsapp; }
-    if (location) attrs.LOCATION = location;
-    if (bedrooms) attrs.BEDROOMS = bedrooms;
-    if (listingUrl) attrs.LISTING_URL = listingUrl;
-    if (source) attrs.SOURCE = source;
-    if (score) attrs.SCORE = score;
-
-    const contactBody = { email, attributes: attrs, updateEnabled: true };
-    if (Number.isInteger(listId) && listId > 0) contactBody.listIds = [listId];
-
-    try {
-      const r = await fetch("https://api.brevo.com/v3/contacts", {
-        method: "POST", headers, body: JSON.stringify(contactBody), signal: AbortSignal.timeout(8000),
-      });
-      results.contact = r.ok || r.status === 204;
-    } catch (e) { /* leave results.contact false */ }
+  try {
+    const saved = await saveLeadContact(headers, env, { email, phone, location, bedrooms, listingUrl, score });
+    results.contact = Boolean(saved && saved.ok);
+    if (!results.contact) leadLog("contact_not_saved", { hasEmail: Boolean(email), hasPhone: Boolean(phone) });
+  } catch (e) {
+    leadLog("brevo_unavailable", { status: e && e.status, code: (e && e.code) || "network" });
   }
 
   // 2. Send transactional confirmation email from hi@indavillas.com
-  if (validEmail) {
+  if (email) {
     const propDesc = bedrooms && location
       ? `${bedrooms}-bedroom property in ${location}`
       : location ? `property in ${location}` : "property";
 
-    const isAudit = /audit|snapshot|foundation/i.test(source) || !!listingUrl;
+    const isAudit = /audit|snapshot|foundation/i.test(formSource) || !!listingUrl;
     const subject = isAudit
       ? `Your IndaVillas revenue diagnostic${location ? " — " + location : ""}`
       : `Your free revenue gap analysis — ${propDesc}`;
@@ -246,14 +403,16 @@ export async function lead(request, env) {
         signal: AbortSignal.timeout(8000),
       });
       results.email = r.ok;
-    } catch (e) { /* leave results.email false */ }
+      if (!r.ok) leadLog("confirm_email_failed", { status: r.status });
+    } catch (e) {
+      leadLog("confirm_email_failed", { code: "network" });
+    }
   }
 
-  // 3. Send WhatsApp template message directly (when BREVO_WA_SENDER is set + WA number provided)
-  // Leave BREVO_WA_SENDER unset if you prefer sending via a Brevo Automation (e.g. 15-min delay)
-  // to avoid double-sending. Default templateId 49 = "290_msg1".
-  const waSender = waDigits(env.BREVO_WA_SENDER);
-  const waTo = waDigits(whatsapp);
+  // 3. Instant WhatsApp send. Leave BREVO_WA_SENDER empty in production: the Brevo
+  // automation on list 45 already sends the first message. Setting the sender would send it twice.
+  const waSender = phoneDigits(env.BREVO_WA_SENDER);
+  const waTo = phoneDigits(phone);
   const waTemplateId = Number(env.BREVO_WA_TEMPLATE_ID || 49);
   if (waSender && waTo.length >= 6 && Number.isInteger(waTemplateId) && waTemplateId > 0) {
     try {
@@ -268,7 +427,10 @@ export async function lead(request, env) {
         signal: AbortSignal.timeout(8000),
       });
       results.whatsapp = r.ok;
-    } catch (e) { /* template may still be pending Meta approval */ }
+      if (!r.ok) leadLog("whatsapp_send_failed", { status: r.status });
+    } catch (e) {
+      leadLog("whatsapp_send_failed", { code: "network" });
+    }
   }
 
   return json(200, { ok: results.contact || results.email || results.whatsapp, ...results });

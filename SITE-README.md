@@ -707,3 +707,47 @@ because it is a fact about the company, not positioning. The **blog is untouched
 with `bali` in the URL, built on Bali data and targeting Bali keywords); only the shared header, footer
 and closing CTA changed, because those come from `build.py`. `METHOD` in `_v4/blog.py` still describes
 the Bali population, which is correct for the articles that use `{{method}}`.
+
+## 19. Website leads and Brevo (December 2026)
+
+The live site is hosted on Cloudflare Pages. Forms still email the team through FormSubmit, and they
+also POST to `/api/lead`, which saves the person in Brevo.
+
+A visitor who leaves a WhatsApp number, an email, or both is stored as a Brevo contact and added to
+the list **Website Audit Leads**. That list starts the automation that sends the WhatsApp messages.
+The listing audit form collects only a listing link and a WhatsApp number, so those leads are saved
+by phone even when there is no email.
+
+### Cloudflare variables
+
+Set these in Cloudflare Pages → Settings → Variables and secrets, for Production and Preview:
+
+| Variable | Value |
+|---|---|
+| `BREVO_API_KEY` | Brevo API key (secret). Without it, `/api/lead` cannot save the contact. The FormSubmit email still goes out. |
+| `BREVO_LIST_ID` | `45` |
+| `BREVO_WA_SENDER` | **Leave empty.** The Brevo automation already sends the first WhatsApp message. If this sender is filled in, the site also sends template 49 and the visitor gets that first message twice. |
+| `BREVO_FROM_EMAIL` | optional, default `hi@indavillas.com` |
+| `BREVO_FROM_NAME` | optional |
+| `BREVO_WA_TEMPLATE_ID` | optional, default `49`. Used only when `BREVO_WA_SENDER` is set. |
+
+Also still required for the rest of the site: `APIFY_TOKEN` (secret) and `MARKET_KEY` (secret).
+
+### Phone numbers
+
+Every form now asks for the country code, for example `+1 555 234 5678`. The browser and the server
+both rewrite a valid number into full international format, and Brevo stores it on `WHATSAPP` and
+`SMS`. A number that cannot be used is refused with a short error.
+
+The Foundation page used to treat a number with no country code as Indonesian. That guess is gone:
+the site is no longer Bali-only, and guessing a country could message a stranger. `00` at the start
+is still accepted as `+`.
+
+### Checks
+
+```
+node scripts/test-lead.mjs
+```
+
+That script talks to a fake Brevo, not the live account. Do not submit the live `/api/lead` form
+just to test, and do not push to `main` until the change is reviewed: every push to `main` deploys.

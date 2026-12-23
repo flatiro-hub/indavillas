@@ -22,6 +22,8 @@ const FREE_FIXES = 2;
 
 // The engine loads in the background; handlers await it. Its URLs carry this
 // script's own ?v= build stamp so a rebuild busts the long-lived JS cache.
+import { normalizeWhatsApp, PHONE_ERROR } from "./phone.js?v=202612230845";
+
 const V = new URL(import.meta.url).search;
 const engine = Promise.all([import(`./engine/score.js${V}`), import(`./engine/scrape.js${V}`)])
   .then(([score, scrape]) => ({ ...score, ...scrape }));
@@ -99,21 +101,16 @@ function clearFormError(form) {
   $$("[aria-invalid]", form).forEach(f => f.removeAttribute("aria-invalid"));
 }
 // WhatsApp numbers are checked against each country's real numbering plan
-// (libphonenumber-js, vendored in assets/js/vendor/). A number written without
-// a +country code is read as Indonesian, since most owners are in Bali; 00 works
-// as +. A valid number is rewritten in international format, so the lead email
-// always carries the country code. Until the library loads, 8+ digits will do.
-const PHONE_COUNTRY = "ID";
-let phoneLib = null;
-import(`./vendor/libphonenumber-max.js${V}`).then(m => { phoneLib = m; }).catch(() => {});
+// (libphonenumber-js, vendored in assets/js/vendor/). The visitor must include
+// the country code (+ or 00). A local number is never guessed as Indonesian,
+// because that could message a stranger. 00 is treated as +. A valid number is
+// rewritten in international format, so the lead email always carries the country code.
 function parseWhatsApp(v) {
-  const raw = String(v || "").trim();
-  if (!phoneLib) return raw.replace(/\D/g, "").length >= 8 ? raw : null;
-  const p = phoneLib.parsePhoneNumberFromString(raw.replace(/^\s*00/, "+"), PHONE_COUNTRY);
-  return p && p.isValid() ? p.formatInternational() : null;
+  const n = normalizeWhatsApp(v);
+  return n.ok && !n.empty ? n.international : null;
 }
 const validWhatsApp = v => parseWhatsApp(v) !== null;
-const WA_ERROR = "That doesn't look like a real WhatsApp number. Include the country code, for example +1 555 234 5678.";
+const WA_ERROR = PHONE_ERROR;
 // Validates and, when valid, tidies the field in place.
 function fixWhatsApp(input) {
   const ok = parseWhatsApp(input.value);

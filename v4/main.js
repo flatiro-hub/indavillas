@@ -9,6 +9,8 @@
    load, each page is complete: nothing here hides what it cannot bring back.
    ============================================================ */
 
+import { normalizeWhatsApp, PHONE_ERROR } from '../assets/js/phone.js?v=202612230845';
+
 /* ---------- 1. Capabilities ---------- */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -226,7 +228,10 @@ document.querySelectorAll('[data-form]').forEach((form) => {
   const submitLabel = label.textContent;
   const rules = {
     email: (v) => (!v ? 'Add your email so we can send it to you.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email looks incomplete. Check it reads like name@example.com.'),
-    whatsapp: (v) => (!v || /^\+?[\d\s().-]{7,}$/.test(v) ? '' : 'Use digits, starting with your country code.'),
+    whatsapp: (v) => {
+      if (!v) return '';
+      return normalizeWhatsApp(v).ok ? '' : PHONE_ERROR;
+    },
     property: (v) => (v ? '' : 'Tell us roughly where the villa is.'),
     listing_url: (v) => (!v ? 'Paste the link to your Airbnb or Booking.com listing.' : /\S+\.\S+/.test(v) ? '' : 'That does not look like a link yet. Copy it from the address bar of your listing.'),
     bedrooms: (v) => (!v ? 'How many bedrooms does the villa have?' : Number(v) >= 1 && Number(v) <= 30 && Number.isInteger(Number(v)) ? '' : 'Use a whole number from 1 to 30.'),
@@ -251,6 +256,11 @@ document.querySelectorAll('[data-form]').forEach((form) => {
     const valid = inputs.map(check);           // mark every field, then go to the first problem
     const firstBad = inputs[valid.indexOf(false)];
     if (firstBad) { firstBad.focus(); return; }
+    const waInput = form.elements.whatsapp;
+    if (waInput && waInput.value.trim()) {
+      const phone = normalizeWhatsApp(waInput.value);
+      if (phone.ok) waInput.value = phone.international;
+    }
     submit.disabled = true;
     label.textContent = 'Sending…';
     const slowNote = setTimeout(() => {
