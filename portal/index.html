@@ -945,9 +945,9 @@ body.hasnav .snav{display:flex;flex-direction:column;position:fixed;left:0;top:v
 .reg-side li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14.5px;color:var(--ink-soft)}
 .reg-side li svg{width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .reg-side li b{color:var(--ink);font-weight:600}
-.reg .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-soft)}
-.reg .agree input{margin-top:4px;width:18px;height:18px;accent-color:var(--teal);flex:none}
-.reg .agree a{color:var(--teal)}
+.reg .regagree{display:flex;flex-direction:row;padding:0;background:none;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-soft)}
+.reg .regagree input{margin-top:4px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.reg .regagree a{color:var(--teal)}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .signup-cta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-top:22px;padding:16px 18px;border-radius:var(--r-md);background:var(--teal-tint);color:var(--teal-dk);font-size:14px}
 .signup-cta b{font-family:var(--ff-head);font-weight:600;display:block;color:var(--teal-dk)}
@@ -5455,7 +5455,7 @@ function renderRegister(m,anim){
       <div class="f half"><label class="lbl" for="r_email">Email</label><input class="ctl" id="r_email" type="email" autocomplete="email" spellcheck="false" required placeholder="you@example.com" value="${esc(R.email||"")}" ${R.busy?"disabled":""}></div>
       <div class="f"><label class="lbl" for="r_phone">WhatsApp <span class="opt">optional</span></label><input class="ctl" id="r_phone" type="tel" autocomplete="tel" placeholder="+62 812 3456 7890" value="${esc(R.phone||"")}" ${R.busy?"disabled":""}></div>
       <div class="hp" aria-hidden="true"><label for="r_web">Website</label><input id="r_web" tabindex="-1" autocomplete="off"></div>
-      <div class="f"><label class="agree"><input type="checkbox" id="r_agree" ${R.agree?"checked":""} ${R.busy?"disabled":""}><span>I agree to the <a href="/terms/" target="_blank" rel="noopener">terms</a> and <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>. IndaVillas may contact me about my listing.</span></label></div>
+      <div class="f"><label class="regagree"><input type="checkbox" id="r_agree" ${R.agree?"checked":""} ${R.busy?"disabled":""}><span>I agree to the <a href="/terms/" target="_blank" rel="noopener">terms</a> and <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>. IndaVillas may contact me about my listing.</span></label></div>
       <div class="f">${R.busy?audBusyHTML():""}${R.err?`<p class="err" role="alert">${esc(R.err)}${R.exists?` <button type="button" class="linkbtn" id="toLogin">Go to sign in</button>`:""}</p>`:""}
         <div class="row"><button type="submit" class="btn primary" ${R.busy?"disabled":""}>${R.busy?"Auditing your listing…":"Run my free audit"} ${R.busy?"":ARROW}</button><button type="button" class="linkbtn" id="toLogin">I already have an account</button></div></div>
     </form>
