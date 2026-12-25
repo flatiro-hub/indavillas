@@ -23,7 +23,10 @@ every push to `main` deploys.
 - Variables and secrets (Production and Preview):
   - `APIFY_TOKEN` (secret): the Apify API token for the listing audit. Without it, the audit asks visitors to type the details.
   - `MARKET_KEY` (secret): unlocks `functions-lib/market-data.js`. Without it, the Foundation snapshot shows no market figures.
-  - optional: `APIFY_ACTOR_ID`, `APIFY_BOOKING_ACTOR_ID`
+  - `BREVO_API_KEY` (secret): saves website leads in Brevo.
+  - `BREVO_LIST_ID`: `45` (Website Audit Leads).
+  - `BREVO_WA_SENDER`: leave empty. The Brevo automation on list 45 sends the WhatsApp messages; filling this in would send the first message twice.
+  - optional: `APIFY_ACTOR_ID`, `APIFY_BOOKING_ACTOR_ID`, `BREVO_FROM_EMAIL`, `BREVO_FROM_NAME`, `BREVO_WA_TEMPLATE_ID`
 - Custom domains: `indavillas.com` and `www.indavillas.com` (www redirects to the bare domain with a Cloudflare redirect rule).
 
 ## Editing

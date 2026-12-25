@@ -582,8 +582,14 @@
 
   /* ---------- lead email via FormSubmit ---------- */
   var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/hi.flatiro@gmail.com';
-  function validWa(v) {
-    return String(v || '').replace(/\D/g, '').length >= 6;
+  var phoneApi = import('/assets/js/phone.js?v=202612230845');
+  var PHONE_ERROR = 'That WhatsApp number does not look complete. Include the country code, for example +1 555 234 5678.';
+  function readWa(v) {
+    return phoneApi.then(function (mod) { return mod.normalizeWhatsApp(v); }).catch(function () {
+      var raw = String(v || '').trim();
+      if (!raw) return { ok: true, empty: true, e164: '', international: '' };
+      return { ok: false, empty: false, e164: '', international: '' };
+    });
   }
   function sendLead(fields) {
     var payload = new FormData();
@@ -622,12 +628,15 @@
     out.innerHTML = '';
 
     if (!isListingUrl(url)) { showError('bad_url'); return; }
-    if (waField && !validWa(wa)) {
-      status.innerHTML = '<div class="astatus__err"><b>Add your WhatsApp number</b><p>Include your country code, for example +1 555 234 5678.</p></div>';
+    readWa(wa).then(function (phone) {
+    if (waField && (!phone.ok || phone.empty)) {
+      status.innerHTML = '<div class="astatus__err"><b>Add your WhatsApp number</b><p>' + PHONE_ERROR + '</p></div>';
       status.hidden = false;
       waField.focus();
       return;
     }
+    wa = phone.international || wa;
+    if (waField) waField.value = wa;
     if (form.elements.whatsapp && wa && !form.elements.whatsapp.value.trim()) {
       form.elements.whatsapp.value = wa;
     }
@@ -672,6 +681,7 @@
         btn.disabled = false;
         lab.textContent = label;
       });
+    });
   });
 
   /* ---------- manual fallback ---------- */
@@ -736,17 +746,27 @@
     e.preventDefault();
     if (!form.reportValidity()) return;
     hideStatus();
-    var scored = scoreListing(readForm());
-    var wa = (form.elements.whatsapp && form.elements.whatsapp.value.trim()) || (urlForm.elements.whatsapp && urlForm.elements.whatsapp.value.trim()) || '';
-    sendLead({
-      source: 'Listing audit (Manual)',
-      whatsapp: wa,
-      title: form.elements.title.value.trim(),
-      area: form.elements.area.value.trim(),
-      score: scored.score + '/100 (Grade ' + scored.grade + ')',
-      top_fixes: summarizeFixes(scored)
+    var waRaw = (form.elements.whatsapp && form.elements.whatsapp.value.trim()) || (urlForm.elements.whatsapp && urlForm.elements.whatsapp.value.trim()) || '';
+    readWa(waRaw).then(function (phone) {
+      if (waRaw && !phone.ok) {
+        status.innerHTML = '<div class="astatus__err"><b>Check your WhatsApp number</b><p>' + PHONE_ERROR + '</p></div>';
+        status.hidden = false;
+        if (form.elements.whatsapp) form.elements.whatsapp.focus();
+        return;
+      }
+      var wa = phone.international || '';
+      if (form.elements.whatsapp && wa) form.elements.whatsapp.value = wa;
+      var scored = scoreListing(readForm());
+      sendLead({
+        source: 'Listing audit (Manual)',
+        whatsapp: wa,
+        title: form.elements.title.value.trim(),
+        area: form.elements.area.value.trim(),
+        score: scored.score + '/100 (Grade ' + scored.grade + ')',
+        top_fixes: summarizeFixes(scored)
+      });
+      render(scored, '');
     });
-    render(scored, '');
   });
 
   form.addEventListener('reset', function () {
