@@ -806,7 +806,14 @@
         '</div>' +
       '</div>' +
       '<div class="abreak"><h3>The breakdown</h3><div class="acats">' + cats + '</div></div>' +
-      '<div class="afixes"><h3>' + (res.fixes.length ? 'Fixes, in order of impact' : 'Fixes') + '</h3><ol class="afix-list">' + fixes + '</ol></div>';
+      '<div class="afixes"><h3>' + (res.fixes.length ? 'Fixes, in order of impact' : 'Fixes') + '</h3><ol class="afix-list">' + fixes + '</ol></div>' +
+      // portal sign-up: keeps the audit in a free owner portal (indavillas.com/portal/?register)
+      (url ? '<div class="aportal" style="margin-top:28px;padding:22px 24px;border-radius:16px;background:#E7EFEC;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between">' +
+        '<div style="flex:1 1 320px"><h3 style="margin:0 0 6px">Keep this audit in your free owner portal</h3>' +
+        '<p style="margin:0">Create an account with your email: the audit stays saved, you can re-run it after changes and watch the score climb.</p></div>' +
+        '<a class="btn" href="/portal/?register&amp;url=' + encodeURIComponent(url) +
+          ((urlForm.elements.whatsapp && urlForm.elements.whatsapp.value.trim()) ? '&amp;phone=' + encodeURIComponent(urlForm.elements.whatsapp.value.trim()) : '') +
+        '">Save it to my portal</a></div>' : '');
 
     out.hidden = false;
 
