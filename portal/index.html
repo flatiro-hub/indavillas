@@ -867,6 +867,17 @@ body.hasnav .snav{display:flex;flex-direction:column;position:fixed;left:0;top:v
 .snav-i[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--teal)}
 .snav-i:focus-visible,.snav-back:focus-visible,.navbtn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @media (min-width:961px){body.hasnav #toClients{display:none}}
+/* inside the portal (menu on the left): content starts next to the menu, uses the width, compact page heading */
+body.hasnav .wrap{max-width:1440px;margin-inline:0;padding-inline:clamp(20px,2.6vw,40px)}
+body.hasnav .hero .wrap{padding-block:22px 18px}
+body.hasnav .gpanel{max-width:860px;gap:10px;padding:clamp(18px,2vw,26px) clamp(20px,2.4vw,30px)}
+body.hasnav .gpanel h1{font-size:clamp(1.55rem,1.1rem + 1.3vw,2.25rem);line-height:1.15}
+body.hasnav .gpanel .rule{display:none}
+body.hasnav .gpanel p{font-size:15.5px;max-width:70ch}
+body.hasnav .gpanel .chips{margin-top:2px}
+body.hasnav .body{padding-block:6px 72px}
+body.hasnav .panel{padding:clamp(18px,2.2vw,30px);gap:24px}
+body.hasnav .panel.narrow{max-width:640px}
 .snav-foot{margin-top:auto;padding:18px 12px 0;font-size:12.5px;color:var(--ink-mute);line-height:1.5}
 .snav-foot a{color:var(--teal)}
 @media (max-width:960px){
