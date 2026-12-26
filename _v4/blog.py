@@ -53,6 +53,7 @@ import html
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 from urllib.parse import quote
@@ -68,7 +69,7 @@ ORG = SITE + "/#organization"
 WEBSITE = SITE + "/#website"
 BLOG = SITE + "/blog/#blog"
 TZ = "+08:00"                       # Bali
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = shutil.which("google-chrome") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 BLOG_TITLE = "Blog: Bali villa revenue and guest experience | IndaVillas"
 BLOG_DESC = ("Market data on 5+ bedroom villas in Bali, and practical notes on listings, photography, "
@@ -742,8 +743,9 @@ def og_images(posts, force=False):
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                         "--window-size=1200,630", "--virtual-time-budget=6000", f"--screenshot={tmp_png}", tmp_html.as_uri()],
                        check=True, capture_output=True)
-        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "84", str(tmp_png), "--out", str(out)],
-                       check=True, capture_output=True)
+        to_jpg = (["sips", "-s", "format", "jpeg", "-s", "formatOptions", "84", str(tmp_png), "--out", str(out)]
+                  if shutil.which("sips") else ["convert", str(tmp_png), "-quality", "84", str(out)])  # Linux: ImageMagick
+        subprocess.run(to_jpg, check=True, capture_output=True)
         tmp_html.unlink()
         tmp_png.unlink()
         made += 1
