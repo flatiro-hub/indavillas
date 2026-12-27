@@ -36,7 +36,6 @@ Figures: three or more, used in the body as {{fig:NAME|ALT|CAPTION}}. One compar
 
 Facts
 - Every number, rule, fee, law and date in the text or a figure comes from a listed source, opened today with WebFetch, and names it, or repeats a figure already published on this blog with its source. If you cannot source it, leave it out.
-- No AirDNA figures, not even ones already on this blog: AirDNA's terms need its written permission for each piece of content.
 - Prefer official and primary sources: laws, regulators, platforms' own help pages, and published benchmark reports.
 - Never invent IndaVillas clients, results, guarantees, quotes or experience. Mark examples as examples.
 
