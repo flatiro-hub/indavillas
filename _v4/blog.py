@@ -38,6 +38,7 @@ Body placeholders
     {{fig:NAME|ALT|CAPTION}}  diagram or chart /v4/img/blog/NAME.svg, drawn from sourced figures
 
 Optional meta
+    "hero": {"img": NAME, "alt": ..., "wide": true}   horizontal 3:2 cover, NAME-800.jpg and NAME-1200.jpg
     "faq": [["Question?", "Answer."], ...]   FAQ accordion after the body (3+ per article, see CLAUDE.md)
     "stats", "featured", "related", "sources", "data", "about", "updated"
 
@@ -344,6 +345,11 @@ def slug_of(text):
 def hero_figure(p, cls="ar-fig"):
     """The article's picture: its photo, or its headline figure set on night."""
     h = p["hero"]
+    if h.get("wide"):
+        return (f'<figure class="{cls} ar-fig--wide">\n'
+                f'      <img src="/v4/img/blog/{h["img"]}-800.jpg" srcset="/v4/img/blog/{h["img"]}-800.jpg 800w, /v4/img/blog/{h["img"]}-1200.jpg 1200w" '
+                f'sizes="(max-width:900px) 100vw, 520px" alt="{html.escape(h["alt"])}" width="1200" height="800" fetchpriority="high" decoding="async">\n'
+                f'      <figcaption>Illustrative image.</figcaption>\n    </figure>')
     if "img" in h:
         return (f'<figure class="{cls}">\n'
                 f'      <img src="/v4/img/blog/{h["img"]}-600.jpg" srcset="/v4/img/blog/{h["img"]}-600.jpg 597w, /v4/img/blog/{h["img"]}-1200.jpg 1194w" '
@@ -359,7 +365,8 @@ def thumb(p):
     """Card picture: the photo, or the article's figure on night (no stock imagery)."""
     h = p["hero"]
     if "img" in h:
-        return (f'<div class="bc__media"><img src="/v4/img/blog/{h["img"]}-600.jpg" alt="" width="597" height="800" '
+        small, w, hi = ("800", 1200, 800) if h.get("wide") else ("600", 597, 800)
+        return (f'<div class="bc__media"><img src="/v4/img/blog/{h["img"]}-{small}.jpg" alt="" width="{w}" height="{hi}" '
                 f'loading="lazy" decoding="async"></div>')
     return f'<div class="bc__media bc__media--num s-night" aria-hidden="true"><b>{h["num"]}</b><span>{h["label"]}</span></div>'
 
@@ -744,7 +751,9 @@ def og_images(posts, force=False):
                         "--window-size=1200,630", "--virtual-time-budget=6000", f"--screenshot={tmp_png}", tmp_html.as_uri()],
                        check=True, capture_output=True)
         to_jpg = (["sips", "-s", "format", "jpeg", "-s", "formatOptions", "84", str(tmp_png), "--out", str(out)]
-                  if shutil.which("sips") else ["convert", str(tmp_png), "-quality", "84", str(out)])  # Linux: ImageMagick
+                  if shutil.which("sips") else ["convert", str(tmp_png), "-quality", "84", str(out)] if shutil.which("convert")
+                  else [sys.executable, "-c", "import sys; from PIL import Image; Image.open(sys.argv[1]).convert('RGB')"
+                        ".save(sys.argv[2], quality=84)", str(tmp_png), str(out)])  # Linux: ImageMagick or Pillow
         subprocess.run(to_jpg, check=True, capture_output=True)
         tmp_html.unlink()
         tmp_png.unlink()

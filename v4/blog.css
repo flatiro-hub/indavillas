@@ -91,6 +91,8 @@ button.lnk{min-height:44px}
 
 /* the picture: photo as shot for the Instagram post, or the figure itself */
 .ar-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--lime-2)}
+.ar-fig--wide img{aspect-ratio:3/2}
+.ar-hero__grid:has(.ar-fig--wide){grid-template-columns:minmax(0,1fr) minmax(0,520px)}
 .ar-fig figcaption{margin-top:10px;font-size:.84rem;color:var(--fg3)}
 .ar-num{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;padding:clamp(24px,3vw,36px);border-radius:16px}
 .ar-num__n{font:500 clamp(4rem,2rem + 6vw,7.6rem)/.86 var(--f-d);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--brass)}
@@ -311,7 +313,7 @@ button.lnk{min-height:44px}
   .bc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:900px){
-  .ar-hero__grid,.ar__grid{grid-template-columns:minmax(0,1fr)}
+  .ar-hero__grid,.ar-hero__grid:has(.ar-fig--wide),.ar__grid{grid-template-columns:minmax(0,1fr)}
   .ar-fig,.ar-num{max-width:420px}
   .ar-fig img,.ar-num{aspect-ratio:4/3}
   .ar-side{position:static}
