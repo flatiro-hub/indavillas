@@ -13,3 +13,5 @@ firebase/functions/node_modules/
 # old FTP upload bundles
 *.zip
 .DS_Store
+# Python cache, made each time the blog job runs
+__pycache__/
