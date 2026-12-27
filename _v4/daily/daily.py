@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -222,7 +223,12 @@ def dead(url):
     try:
         urllib.request.urlopen(req, timeout=20).close()
     except urllib.error.HTTPError as e:
-        return e.code in (404, 410)      # many sites answer scripts with 403 or 429: not proof of a dead link
+        # many sites answer scripts with 403 or 429: not proof of a dead link
+        if e.code not in (404, 410):
+            return False
+        # some (ftc.gov) answer this server with 404 for every page: if the home page does too, it proves nothing
+        home = urllib.parse.urljoin(url, "/")
+        return url == home or not dead(home)
     except (OSError, ValueError):
         return True
     return False
