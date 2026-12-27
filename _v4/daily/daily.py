@@ -143,6 +143,8 @@ def problems(p, posts, raw, t):
             out.append(f"photo missing: {name}")
     links = re.findall(r'href="([^"]+)"', raw)
     inside = [u for u in links if u.startswith("/")]
+    if re.search("airdna", raw, re.I) or "{{method}}" in body or "{{terms}}" in body or p.get("data"):
+        out.append("uses AirDNA data, which needs AirDNA's written permission (airdna.co/content-terms)")
     if len(set(inside)) < 4:
         out.append("fewer than 4 internal links")
     slugs = {q["slug"] for q in posts}
@@ -267,7 +269,7 @@ def selftest():
     p = next(q for q in posts if q["slug"] == "airbnb-superhost")
     raw = (blog.SRC / p["file"]).read_text()
     t = {"slug": "airbnb-superhost", "keyword": "airbnb superhost", "alt": p["hero"]["alt"], "pages": "", "live": ""}
-    ours = ("own figures", "do not match", "hero differs", "definition", "named")     # rules newer than that article
+    ours = ("own figures", "do not match", "hero differs", "definition", "named", "AirDNA")     # rules newer than that article
     left = [f for f in problems(p, posts, raw, t) if not any(o in f for o in ours)]
     assert left == [], left
     bad = dict(p, faq=[], sources=[], body=p["body"][:500] + "<h2>x</h2>")
