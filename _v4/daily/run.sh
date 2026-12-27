@@ -24,11 +24,11 @@ slug=$($job pick)
 echo "topic: $slug"
 
 # No Bash, and edits only inside this folder: web pages it reads cannot make it run anything.
-ask() { timeout 60m claude -p "$1" --permission-mode acceptEdits --allowedTools "WebSearch,WebFetch" --disallowedTools "Bash,Task,Agent" 9>&-; }
+ask() { timeout 60m claude -p "$1" --permission-mode acceptEdits --allowedTools "WebSearch,WebFetch" --disallowedTools "Bash,Task,Agent" 9>&- </dev/null; }
 ask "$($job prompt write)" | tail -n 5
 
 passed=
-for round in 1 2 3; do
+for round in 1 2 3 4; do
   $job shots || true
   if ! why=$($job check 2>&1); then
     echo "round $round, rules not met:"; echo "$why"
@@ -37,17 +37,31 @@ for round in 1 2 3; do
     echo "round $round, review:"; tail -n 25 <<<"$why"
     # The review may edit the article, so the rules are checked again before it counts.
     if [ "$(tail -n 1 <<<"$why")" = "VERDICT: PASS" ] && why=$($job check 2>&1); then passed=1; break; fi
+    case "$why" in "- "*) echo "rules not met after review:"; echo "$why";; esac
   fi
-  [ "$round" = 3 ] || ask "$($job prompt fix)
+  [ "$round" = 4 ] || ask "$($job prompt fix)
 $why" | tail -n 5
 done
-[ -n "$passed" ] || { echo "not published: $slug did not pass"; exit 1; }
+if [ -z "$passed" ]; then
+  # The next run cleans the folder, so keep a copy of the draft to look at.
+  keep=~/blog-failed/$BLOG_DATE-$slug; mkdir -p "$keep"
+  git status --porcelain -uall | cut -c4- | xargs -I{} cp --parents {} "$keep/"
+  echo "not published: $slug did not pass, draft kept in $keep"; exit 1
+fi
 
 python3 _v4/blog.py --og
 $job guard
 [ -z "${DRY_RUN:-}" ] || { echo "dry run: not published"; exit 0; }
 
 git add -A
-git -c user.name="IndaVillas daily blog" -c user.email="rigasnameji@users.noreply.github.com" commit -q -m "Blog: $slug (daily job)"
-git push -q origin "HEAD:refs/heads/$to"
+me=(-c user.name="IndaVillas daily blog" -c user.email="rigasnameji@users.noreply.github.com")
+git "${me[@]}" commit -q -m "Blog: $slug (daily job)"
+# Others push to main too: if it moved while the article was being written, put the article on top and try again.
+pushed=
+for try in 1 2 3; do
+  git push -q origin "HEAD:refs/heads/$to" && { pushed=1; break; }
+  [ "$to" = "$base" ] || break
+  git fetch -q origin "$base" && git "${me[@]}" rebase -q FETCH_HEAD || { git rebase --abort || true; break; }
+done
+[ -n "$pushed" ] || { echo "not published: could not push $slug"; exit 1; }
 echo "pushed to $to: $slug"

@@ -17,5 +17,527 @@
    "/blog/five-star-airbnb-reviews-villa/"
   ],
   "alt": "Cream envelopes tied with twine on a breakfast tray in a villa bedroom"
+ },
+ {
+  "slug": "direct-booking-website-villa",
+  "title": "Direct booking website for a villa: what it needs to work",
+  "keyword": "direct booking website",
+  "also": [
+   "vacation rental website",
+   "book direct"
+  ],
+  "question": "Do I need my own booking website for my villa?",
+  "scope": "The website itself: pages, payments, trust and calendar sync. Not ads or email.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/vacation-rental-email-marketing/"
+  ],
+  "alt": "A laptop on a teak desk beside a villa pool"
+ },
+ {
+  "slug": "airbnb-vs-vrbo-vs-booking-com",
+  "title": "Airbnb vs Vrbo vs Booking.com for large villas",
+  "keyword": "airbnb vs vrbo",
+  "also": [
+   "vrbo fees",
+   "booking.com for villas"
+  ],
+  "question": "Which booking site is best for a large villa?",
+  "scope": "Compare fees, guests, rules and payouts from official pages.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/how-to-list-a-house-or-villa-on-airbnb/"
+  ],
+  "alt": "Three brass keys on a linen cloth"
+ },
+ {
+  "slug": "vacation-rental-photography",
+  "title": "Vacation rental photography: the shots a large villa needs",
+  "keyword": "vacation rental photography",
+  "also": [
+   "airbnb photographer",
+   "villa photo shoot"
+  ],
+  "question": "How many photos does an Airbnb listing need?",
+  "scope": "The full shot list, timing and briefing a photographer. The cover photo has its own article.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-cover-photo-villa/"
+  ],
+  "alt": "A camera on a tripod facing a villa terrace"
+ },
+ {
+  "slug": "minimum-night-stay-strategy",
+  "title": "Minimum night stay: how to set it for a large villa",
+  "keyword": "minimum night stay",
+  "also": [
+   "length of stay rules",
+   "airbnb minimum stay"
+  ],
+  "question": "What minimum stay should a villa have?",
+  "scope": "Minimum stay by season and lead time, with marked examples.",
+  "pages": [
+   "/revenue-calculator/"
+  ],
+  "live": [
+   "/blog/airbnb-pricing-strategies-luxury-villas/"
+  ],
+  "alt": "A paper calendar and pencil on a teak table"
+ },
+ {
+  "slug": "airbnb-gap-nights",
+  "title": "Airbnb gap nights: how to fill empty dates between bookings",
+  "keyword": "gap nights",
+  "also": [
+   "orphan nights",
+   "fill calendar gaps"
+  ],
+  "question": "How do I fill one or two empty nights?",
+  "scope": "Only short gaps between bookings.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-pricing-strategies-luxury-villas/"
+  ],
+  "alt": "A calendar with two open days marked by a brass clip"
+ },
+ {
+  "slug": "peak-season-pricing-villa",
+  "title": "Peak season pricing for villas: holidays and events",
+  "keyword": "peak season pricing",
+  "also": [
+   "holiday rental pricing",
+   "christmas rates"
+  ],
+  "question": "When should I raise villa rates for peak season?",
+  "scope": "Setting peak dates early and reviewing them. Not the general pricing guide.",
+  "pages": [
+   "/revenue-calculator/"
+  ],
+  "live": [
+   "/blog/airbnb-pricing-strategies-luxury-villas/"
+  ],
+  "alt": "Lanterns lit beside a villa pool at dusk"
+ },
+ {
+  "slug": "last-minute-discounts-vacation-rental",
+  "title": "Last minute discounts: when they help a villa and when not",
+  "keyword": "last minute discount",
+  "also": [
+   "early bird discount",
+   "airbnb discounts"
+  ],
+  "question": "Should I discount empty dates at the last minute?",
+  "scope": "Discount rules and their limits.",
+  "pages": [
+   "/revenue-calculator/"
+  ],
+  "live": [
+   "/blog/airbnb-pricing-strategies-luxury-villas/"
+  ],
+  "alt": "An hourglass on a sunlit stone ledge"
+ },
+ {
+  "slug": "airbnb-cleaning-fee-large-villa",
+  "title": "Airbnb cleaning fee for a large villa: what to charge",
+  "keyword": "airbnb cleaning fee",
+  "also": [
+   "extra guest fee",
+   "service fees"
+  ],
+  "question": "Should a villa charge a separate cleaning fee?",
+  "scope": "Fees shown to guests and their effect on the total price.",
+  "pages": [
+   "/revenue-calculator/"
+  ],
+  "live": [
+   "/blog/airbnb-pricing-strategies-luxury-villas/"
+  ],
+  "alt": "Folded white towels on a teak bench"
+ },
+ {
+  "slug": "vacation-rental-cancellation-policy",
+  "title": "Vacation rental cancellation policy: choosing for a villa",
+  "keyword": "cancellation policy",
+  "also": [
+   "airbnb strict policy",
+   "refunds"
+  ],
+  "question": "Which cancellation policy is best for a large villa?",
+  "scope": "Current platform policies from official pages.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/how-to-list-a-house-or-villa-on-airbnb/"
+  ],
+  "alt": "A sealed envelope and pen on a desk"
+ },
+ {
+  "slug": "vacation-rental-damage-deposit",
+  "title": "Vacation rental damage deposit and cover for group stays",
+  "keyword": "damage deposit",
+  "also": [
+   "security deposit",
+   "aircover for hosts"
+  ],
+  "question": "How do I protect my villa from guest damage?",
+  "scope": "Deposits, platform cover and limits of each.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-superhost/"
+  ],
+  "alt": "A repaired ceramic bowl on a wooden shelf"
+ },
+ {
+  "slug": "villa-house-rules-template",
+  "title": "Villa house rules: a template guests will actually read",
+  "keyword": "villa house rules",
+  "also": [
+   "airbnb house rules",
+   "party rules"
+  ],
+  "question": "What house rules should a large villa have?",
+  "scope": "Wording, examples and platform limits.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/vacation-rental-description-examples/"
+  ],
+  "alt": "A printed card on a bedside table"
+ },
+ {
+  "slug": "vacation-rental-welcome-book",
+  "title": "Vacation rental welcome book: what large groups need",
+  "keyword": "welcome book",
+  "also": [
+   "house manual",
+   "guest guidebook"
+  ],
+  "question": "What should a villa welcome book include?",
+  "scope": "The guidebook contents and format.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/villa-arrival-checklist/"
+  ],
+  "alt": "A linen bound book on an entry table"
+ },
+ {
+  "slug": "airbnb-guest-screening",
+  "title": "Airbnb guest screening for large homes: stop parties early",
+  "keyword": "guest screening",
+  "also": [
+   "prevent parties",
+   "booking questions"
+  ],
+  "question": "How can I screen guests without breaking platform rules?",
+  "scope": "Fair and lawful screening. No discrimination.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-superhost/"
+  ],
+  "alt": "A villa gate seen at evening"
+ },
+ {
+  "slug": "respond-to-bad-airbnb-review",
+  "title": "How to respond to a bad Airbnb review",
+  "keyword": "bad airbnb review",
+  "also": [
+   "review response examples",
+   "removing reviews"
+  ],
+  "question": "What should I write after a bad review?",
+  "scope": "Replies and removal policy, with marked examples.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/five-star-airbnb-reviews-villa/"
+  ],
+  "alt": "A pen resting on a blank notepad"
+ },
+ {
+  "slug": "vacation-rental-guest-messaging",
+  "title": "Vacation rental message templates from enquiry to checkout",
+  "keyword": "message templates",
+  "also": [
+   "airbnb scheduled messages",
+   "guest communication"
+  ],
+  "question": "What messages should I send guests?",
+  "scope": "Planned messages. Night time handling has its own article.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/after-hours-guest-messages-villa/"
+  ],
+  "alt": "A phone on a linen covered breakfast table"
+ },
+ {
+  "slug": "corporate-retreat-villa",
+  "title": "Corporate retreat villa: how to win company bookings",
+  "keyword": "corporate retreat",
+  "also": [
+   "offsite venue",
+   "team retreat rental"
+  ],
+  "question": "How do I market my villa for company retreats?",
+  "scope": "What companies need and how to present it.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-listing-optimisation/"
+  ],
+  "alt": "A long meeting table on a covered terrace"
+ },
+ {
+  "slug": "wedding-villa-rental",
+  "title": "Wedding villa rental: should your property host them?",
+  "keyword": "wedding villa",
+  "also": [
+   "event rental rules",
+   "wedding venue house"
+  ],
+  "question": "Should I allow weddings at my villa?",
+  "scope": "Money, risk, permits and listing rules. Advise checking local law.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-listing-optimisation/"
+  ],
+  "alt": "A table set with flowers in a villa garden"
+ },
+ {
+  "slug": "family-friendly-villa-listing",
+  "title": "Family friendly villa: what parents check before booking",
+  "keyword": "family friendly villa",
+  "also": [
+   "pool safety",
+   "baby equipment"
+  ],
+  "question": "What makes a villa suitable for families?",
+  "scope": "Safety and listing details. Cite official safety guidance.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-listing-optimisation/"
+  ],
+  "alt": "A wooden toy and folded towel beside a pool gate"
+ },
+ {
+  "slug": "vacation-rental-amenities-large-villa",
+  "title": "Vacation rental amenities that large groups look for",
+  "keyword": "vacation rental amenities",
+  "also": [
+   "airbnb amenities list",
+   "group villa"
+  ],
+  "question": "Which amenities matter most for a large villa?",
+  "scope": "Amenities and how to list them.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-listing-optimisation/"
+  ],
+  "alt": "Coffee cups and fruit on a long kitchen counter"
+ },
+ {
+  "slug": "vacation-rental-seo",
+  "title": "Vacation rental SEO: how guests find your villa on Google",
+  "keyword": "vacation rental seo",
+  "also": [
+   "google vacation rentals",
+   "local search"
+  ],
+  "question": "How do I get my villa website found on Google?",
+  "scope": "Search for an own website. Not ranking inside Airbnb.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/vacation-rental-email-marketing/"
+  ],
+  "alt": "A magnifying glass over a paper map"
+ },
+ {
+  "slug": "instagram-for-vacation-rentals",
+  "title": "Instagram for vacation rentals: a plan for villa owners",
+  "keyword": "instagram for vacation rentals",
+  "also": [
+   "social media marketing",
+   "villa content"
+  ],
+  "question": "Does Instagram bring villa bookings?",
+  "scope": "Organic posting only.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-cover-photo-villa/"
+  ],
+  "alt": "A phone on a stand facing a villa garden"
+ },
+ {
+  "slug": "google-ads-vacation-rental",
+  "title": "Google Ads for a vacation rental: is it worth the money?",
+  "keyword": "google ads vacation rental",
+  "also": [
+   "paid search",
+   "cost per booking"
+  ],
+  "question": "Should I pay for ads to fill my villa?",
+  "scope": "Paid search and social ads with a marked break even example.",
+  "pages": [
+   "/revenue-calculator/"
+  ],
+  "live": [
+   "/blog/vacation-rental-email-marketing/"
+  ],
+  "alt": "A notebook and calculator on a teak desk"
+ },
+ {
+  "slug": "vacation-rental-kpis",
+  "title": "Vacation rental KPIs: occupancy, ADR and RevPAR explained",
+  "keyword": "vacation rental kpis",
+  "also": [
+   "revpar",
+   "average daily rate"
+  ],
+  "question": "Which numbers should a villa owner track?",
+  "scope": "Definitions, formulas and a monthly report.",
+  "pages": [
+   "/revenue-calculator/"
+  ],
+  "live": [
+   "/blog/villa-revenue-management-vs-full-management/"
+  ],
+  "alt": "A printed chart and pencil on a desk"
+ },
+ {
+  "slug": "property-management-fees",
+  "title": "Vacation rental property management fees explained",
+  "keyword": "property management fees",
+  "also": [
+   "villa manager commission",
+   "management contract"
+  ],
+  "question": "How much does a villa manager charge?",
+  "scope": "Fee models and what they include. Only sourced figures.",
+  "pages": [
+   "/pricing/"
+  ],
+  "live": [
+   "/blog/questions-to-ask-villa-management-company/"
+  ],
+  "alt": "A contract folder and keys on a table"
+ },
+ {
+  "slug": "switching-airbnb-co-host",
+  "title": "Switching Airbnb co host: how to change without losing reviews",
+  "keyword": "airbnb co host",
+  "also": [
+   "change property manager",
+   "transfer listing"
+  ],
+  "question": "Can I change manager and keep my listing reviews?",
+  "scope": "Ownership of listing, co host rights and handover.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/questions-to-ask-villa-management-company/"
+  ],
+  "alt": "Keys handed across a wooden counter"
+ },
+ {
+  "slug": "airbnb-ranking-algorithm",
+  "title": "Airbnb ranking: what moves a large villa up in search",
+  "keyword": "airbnb ranking",
+  "also": [
+   "search algorithm",
+   "airbnb visibility"
+  ],
+  "question": "How does Airbnb decide which listings show first?",
+  "scope": "Only what Airbnb itself publishes about ranking.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/airbnb-listing-optimisation/"
+  ],
+  "alt": "Stepping stones leading to a villa door"
+ },
+ {
+  "slug": "vacation-rental-taxes-and-permits",
+  "title": "Vacation rental permits and taxes: what to check first",
+  "keyword": "vacation rental permits",
+  "also": [
+   "short term rental licence",
+   "occupancy tax"
+  ],
+  "question": "Do I need a licence to rent out my villa?",
+  "scope": "A checklist with official examples from several countries. Not legal advice.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/how-to-list-a-house-or-villa-on-airbnb/"
+  ],
+  "alt": "Official looking papers and a stamp on a desk"
+ },
+ {
+  "slug": "repeat-guests-villa",
+  "title": "Repeat guests: how to earn a second villa stay",
+  "keyword": "repeat guests",
+  "also": [
+   "guest loyalty",
+   "referrals"
+  ],
+  "question": "How do I get guests to come back?",
+  "scope": "The stay itself and follow up. Email detail lives in the newsletter article.",
+  "pages": [
+   "/services/"
+  ],
+  "live": [
+   "/blog/vacation-rental-email-marketing/"
+  ],
+  "alt": "Two cups on a veranda facing a garden"
+ },
+ {
+  "slug": "low-season-occupancy-villa",
+  "title": "Low season bookings: how to keep a villa occupied",
+  "keyword": "low season bookings",
+  "also": [
+   "off season marketing",
+   "long stays"
+  ],
+  "question": "How do I get bookings in low season?",
+  "scope": "Offers, audiences and length of stay.",
+  "pages": [
+   "/revenue-calculator/"
+  ],
+  "live": [
+   "/blog/airbnb-pricing-strategies-luxury-villas/"
+  ],
+  "alt": "Rain falling on a villa pool"
  }
 ]
