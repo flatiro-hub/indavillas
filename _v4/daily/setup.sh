@@ -10,7 +10,8 @@ mkdir -p -m 700 ~/.ssh
 curl -fsS https://api.github.com/meta | python3 -c "import json,sys; [print('github.com', k) for k in json.load(sys.stdin)['ssh_keys']]" > "${key}_known_hosts"
 git remote set-url --push origin git@github.com:flatiro-hub/indavillas.git
 git config core.sshCommand "ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=${key}_known_hosts"
-python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --user --break-system-packages pillow
+python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --user --break-system-packages pillow \
+  || echo "STILL NEEDED: sudo apt install python3-pil"
 for tool in flock timeout google-chrome claude; do command -v "$tool" >/dev/null || { echo "missing: $tool"; exit 1; }; done
 python3 _v4/daily/daily.py selftest
 echo "Add this line in GitHub (it is the public half, safe to share):"
