@@ -137,7 +137,7 @@ def load():
         p["body"] = m.group(2).rstrip() + "\n"
         p["terms"] = "{{terms}}" in p["body"]
         p["file"] = f.name
-        p["n"] = f.name[:2]
+        p["n"] = f.name.split("-")[0]
         p.setdefault("updated", p["date"])
         p["path"] = f"/blog/{p['slug']}/"
         p["url"] = SITE + p["path"]
@@ -591,7 +591,7 @@ def article_page(p, posts):
 
 
 def index_page(posts):
-    order = sorted(posts, key=lambda q: (not q.get("featured"), q["n"]))
+    order = sorted(posts, key=lambda q: (not q.get("featured"), int(q["n"])))
     first = order[0]
     cats = []
     for q in order:
@@ -652,7 +652,7 @@ def feed(posts):
     <updated>{iso(p["updated"])}</updated>
     <category term="{e(p["pillar"])}"/>
     <summary>{e(p["desc"])}</summary>
-  </entry>''' for p in sorted(posts, key=lambda q: q["n"], reverse=True))
+  </entry>''' for p in sorted(posts, key=lambda q: int(q["n"]), reverse=True))
     (OUT / "feed.xml").write_text(f'''<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>IndaVillas blog</title>

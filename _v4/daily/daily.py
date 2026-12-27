@@ -19,6 +19,17 @@ import blog  # noqa: E402
 HERE = pathlib.Path(__file__).parent
 SHOTS = ROOT / ".git" / "daily-shots"       # inside .git so it never counts as a change
 TODAY = os.environ.get("BLOG_DATE") or dt.date.today().isoformat()
+# The full posting plan stays on the server, outside this public repo. topics.json is only the fallback.
+PLAN = pathlib.Path.home() / "indavillas-topics.json"
+
+
+def topics():
+    return json.loads((PLAN if PLAN.exists() else HERE / "topics.json").read_text())
+
+
+def live_pages(urls):
+    """The plan links articles by their planned order; keep only the ones that are published by now."""
+    return [u for u in urls if (ROOT / u.strip("/") / "index.html").exists()]
 
 
 def git(*args):
@@ -43,12 +54,15 @@ def pick():
     if any(p["date"] == TODAY for p in posts):
         return None
     done = {p["slug"] for p in posts}
-    for t in json.loads((HERE / "topics.json").read_text()):
+    for t in topics():
         if t["slug"] in done or not has_cover(t["slug"]):
             continue
         n = max(int(p["n"]) for p in posts) + 1
-        if n > 99:
-            raise SystemExit("article numbers have two digits in blog.py: extend them first")
+        t = {**t, "live": live_pages(t["live"])}
+        if t.get("link_from"):
+            older = live_pages(t.pop("link_from"))[:3]
+            if older:
+                t["scope"] += " Where it reads naturally, put the links into this article in these older ones: " + ", ".join(older) + "."
         text = {k: ", ".join(v) if isinstance(v, list) else v for k, v in t.items()}
         return {**text, "today": TODAY, "file": f"_v4/blog/{n:02d}-{t['slug']}.html", "shots": str(SHOTS)}
     return None
@@ -63,7 +77,7 @@ def cover():
     def show(path):
         return subprocess.run(["git", "show", f"origin/blog-covers:covers/{path}"], cwd=ROOT, check=True, capture_output=True).stdout
     sums = dict(reversed(line.split()) for line in show("SHA256SUMS").decode().splitlines())
-    for t in json.loads((HERE / "topics.json").read_text()):
+    for t in topics():
         names = [f"{t['slug']}-{w}.jpg" for w in (800, 1200)]
         if has_cover(t["slug"]) or not all(n in sums for n in names):
             continue
@@ -80,7 +94,7 @@ def changed():
 
 
 def new_slugs():
-    return {pathlib.Path(line[3:]).stem[3:] for line in git("status", "--porcelain", "-uall").splitlines()
+    return {pathlib.Path(line[3:]).stem.split("-", 1)[1] for line in git("status", "--porcelain", "-uall").splitlines()
             if line.startswith("??") and line[3:].startswith("_v4/blog/")}
 
 
@@ -110,10 +124,11 @@ def problems(p, posts, raw, t):
         out.append("no call to action")
     if re.search(r"<h[23](?![^>]*\sid=)", body):
         out.append("a heading has no id, so it is missing from the contents list")
-    words = set(t["keyword"].lower().split())
+    words = set(re.findall(r"[a-z0-9]+", t["keyword"].lower()))
+    need = len(words) if len(words) <= 6 else round(len(words) * 0.7)     # a long question cannot fit word for word
     for name, where in (("title or lede", [p["title"] + " " + p["lede"]]), ("search title or description", [p["seo"] + " " + p["desc"]]),
                         ("an h2", re.findall(r"<h2[^>]*>(.*?)</h2>", body))):
-        if not any(words <= set(re.findall(r"[a-z0-9]+", blog.text_of(w).lower())) for w in where):
+        if not any(len(words & set(re.findall(r"[a-z0-9]+", blog.text_of(w).lower()))) >= need for w in where):
             out.append(f"the words of '{t['keyword']}' are not in {name}")
     figs = re.findall(r"\{\{fig:([a-z0-9-]+)\|([^|}]+)\|", body)
     mine = [n for n, alt in figs if n.startswith(t["slug"] + "-") and len(alt) > 30]
@@ -243,7 +258,7 @@ def check(t):
     out = []
     older = [f for f in changed() if not allowed(t).fullmatch(f)]
     out += [f"{f} may not be changed, except to turn existing words into a link to the new article"
-            for f in older if not (re.fullmatch(r"_v4/blog/\d\d-[a-z0-9-]+\.html", f) and f"?? {f}" not in git("status", "--porcelain", "-uall")
+            for f in older if not (re.fullmatch(r"_v4/blog/\d{2,3}-[a-z0-9-]+\.html", f) and f"?? {f}" not in git("status", "--porcelain", "-uall")
                                    and only_links_added(f, t["slug"]))]
     if not 1 <= len(older) <= 3:
         out.append(f"{len(older)} older articles link to it, needs 1 to 3")
@@ -261,7 +276,7 @@ def check(t):
 
 def guard(t):
     """After the build, only the article, its pictures, links in older articles and blog output may have changed."""
-    ok = re.compile(rf"{allowed(t).pattern}|_v4/blog/\d\d-[a-z0-9-]+\.html|blog/([a-z0-9-]+/)?(index\.html|feed\.xml)|sitemap\.xml|"
+    ok = re.compile(rf"{allowed(t).pattern}|_v4/blog/\d{2,3}-[a-z0-9-]+\.html|blog/([a-z0-9-]+/)?(index\.html|feed\.xml)|sitemap\.xml|"
                     rf"llms\.txt|v4/img/blog/og-{re.escape(t['slug'])}\.jpg")
     bad = [f for f in changed() if not ok.fullmatch(f)]
     if bad or not (blog.IMG / f"og-{t['slug']}.jpg").exists():
