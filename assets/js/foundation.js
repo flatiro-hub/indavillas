@@ -160,7 +160,10 @@ const LEFT_EARLY = { audit_status: "Visitor left before the audit finished" };
 function queueLead(fields) {
   state.lead = { fields, sent: false, settled: false, sending: null, error: null, failedAt: 0 };
 }
-// One Lead per browser session, including "Try again" and the manual fallback.
+// One Lead per browser session, including "Try again", the manual fallback
+// (with or without a listing URL), and the $290 order-request form.
+// Keep the same standard Lead event and content_name on every path so Meta
+// ads optimisation and any custom conversion keyed on that name still match.
 // No WhatsApp number, email, or listing URL is sent with the event.
 function trackLead() {
   const key = "iv_px_lead_foundation";
@@ -468,7 +471,7 @@ manualForm.addEventListener("submit", async e => {
     email: contact.email,
     form: "Manual entry",
   });
-  if (!(f._honey && f._honey.value) && url && eng.isListingUrl(url)) trackLead();
+  if (!(f._honey && f._honey.value)) trackLead();
   const market = await fetchMarket(listing, placeOf(null, url, listing.location));
   hideStatus();
   manualWrap.hidden = true;
@@ -1012,6 +1015,7 @@ if (dialog) {
     const f = buyForm.elements;
     if (f.email && !validEmail(f.email)) { showFormError(buyForm, f.email, "Add a valid email address."); return; }
     if (!fixWhatsApp(f.whatsapp)) { showFormError(buyForm, f.whatsapp, f.whatsapp.value.trim() ? WA_ERROR : "Add your WhatsApp number, with country code."); return; }
+    if (!(f._honey && f._honey.value)) trackLead();
     const btn = $("button[type=submit]", buyForm);
     const label = btn.textContent;
     btn.disabled = true;
