@@ -49,13 +49,13 @@ def mtimes():
 
 
 def pick():
-    """The first topic in the plan that is not published yet and whose cover has arrived."""
+    """The first topic in the plan that is not published yet and whose cover and two photos have arrived."""
     posts = [p for p in blog.load() if p["slug"] not in new_slugs()]
     if any(p["date"] == TODAY for p in posts):
         return None
     done = {p["slug"] for p in posts}
     for t in topics():
-        if t["slug"] in done or not has_cover(t["slug"]):
+        if t["slug"] in done or not has_photos(t["slug"]):
             continue
         n = max(int(p["n"]) for p in posts) + 1
         t = {**t, "live": live_pages(t["live"])}
@@ -63,30 +63,40 @@ def pick():
             older = live_pages(t.pop("link_from"))[:3]
             if older:
                 t["scope"] += " Where it reads naturally, put the links into this article in these older ones: " + ", ".join(older) + "."
+        alts = json.loads(sent("alts.json"))
+        t |= {f"photo{i}": "{{img:%s-%d|%s}}" % (t["slug"], i, alts[f"{t['slug']}-{i}"]) for i in (2, 3)}
         text = {k: ", ".join(v) if isinstance(v, list) else v for k, v in t.items()}
         return {**text, "today": TODAY, "file": f"_v4/blog/{n:02d}-{t['slug']}.html", "shots": str(SHOTS)}
     return None
 
 
-def has_cover(slug):
-    return all((blog.IMG / f"{slug}-{w}.jpg").exists() for w in (800, 1200))
+def photo_files(slug):
+    """Name on the blog-covers branch: name on the site. The cover, and two photos for inside the article."""
+    return {f"{slug}{n}-{w}.jpg": f"{'in-' if n else ''}{slug}{n}-{w}.jpg" for n in ("", "-2", "-3") for w in (800, 1200)}
+
+
+def has_photos(slug):
+    return all((blog.IMG / f).exists() for f in photo_files(slug).values())
+
+
+def sent(path):
+    return subprocess.run(["git", "show", f"origin/blog-covers:covers/{path}"], cwd=ROOT, check=True, capture_output=True).stdout
 
 
 def cover():
-    """Copies the covers the Mac sent (branch blog-covers) for topics in the plan, checking each against its checksum."""
-    def show(path):
-        return subprocess.run(["git", "show", f"origin/blog-covers:covers/{path}"], cwd=ROOT, check=True, capture_output=True).stdout
-    sums = dict(reversed(line.split()) for line in show("SHA256SUMS").decode().splitlines())
+    """Copies the photos the Mac sent (branch blog-covers) for the next topic that has all three, checking each checksum."""
+    sums = dict(reversed(line.split()) for line in sent("SHA256SUMS").decode().splitlines())
+    done = {p["slug"] for p in blog.load()}
     for t in topics():
-        names = [f"{t['slug']}-{w}.jpg" for w in (800, 1200)]
-        if has_cover(t["slug"]) or not all(n in sums for n in names):
+        names = photo_files(t["slug"])
+        if t["slug"] in done or not all(n in sums for n in names):
             continue
-        files = {n: show(n) for n in names}
+        files = {n: sent(n) for n in names}
         if any(hashlib.sha256(data).hexdigest() != sums[n] for n, data in files.items()):
-            raise SystemExit(f"cover damaged: {t['slug']}")
+            raise SystemExit(f"photo damaged: {t['slug']}")
         for n, data in files.items():
-            (blog.IMG / n).write_bytes(data)
-        return      # one cover per run: only today's article may bring one
+            (blog.IMG / names[n]).write_bytes(data)
+        return      # one topic per run: only today's article may bring photos
 
 
 def changed():
@@ -154,6 +164,8 @@ def problems(p, posts, raw, t):
         out.append("search title or description too long")
     if p.get("featured"):
         out.append("must not be featured")
+    if sorted(re.findall(r"\{\{img:[^}]*\}\}", body)) != [t["photo2"], t["photo3"]]:
+        out.append(f"must hold exactly these two photos, once each: {t['photo2']} and {t['photo3']}")
     for name in re.findall(r"\{\{img:([a-z0-9-]+)\|", body):
         if not (blog.IMG / f"in-{name}-1200.jpg").exists():
             out.append(f"photo missing: {name}")
@@ -249,7 +261,7 @@ def dead(url):
 
 def allowed(t):
     slug = re.escape(t["slug"])
-    return re.compile(rf"{re.escape(t['file'])}|v4/img/blog/{slug}-([a-z0-9-]+\.svg|(800|1200)\.jpg)")
+    return re.compile(rf"{re.escape(t['file'])}|v4/img/blog/({slug}-([a-z0-9-]+\.svg|(800|1200)\.jpg)|in-{slug}-[23]-(800|1200)\.jpg)")
 
 
 def check(t):
@@ -274,11 +286,14 @@ def check(t):
         raise SystemExit("\n".join(f"- {o}" for o in out))
 
 
+def expected(t):
+    return re.compile(rf"{allowed(t).pattern}|_v4/blog/\d{{2,3}}-[a-z0-9-]+\.html|blog/([a-z0-9-]+/)?(index\.html|feed\.xml)|sitemap\.xml|"
+                    rf"llms\.txt|v4/img/blog/og-{re.escape(t['slug'])}\.jpg")
+
+
 def guard(t):
     """After the build, only the article, its pictures, links in older articles and blog output may have changed."""
-    ok = re.compile(rf"{allowed(t).pattern}|_v4/blog/\d{{2,3}}-[a-z0-9-]+\.html|blog/([a-z0-9-]+/)?(index\.html|feed\.xml)|sitemap\.xml|"
-                    rf"llms\.txt|v4/img/blog/og-{re.escape(t['slug'])}\.jpg")
-    bad = [f for f in changed() if not ok.fullmatch(f)]
+    bad = [f for f in changed() if not expected(t).fullmatch(f)]
     if bad or not (blog.IMG / f"og-{t['slug']}.jpg").exists():
         raise SystemExit(f"not published: unexpected files {bad} or share image missing")
 
@@ -287,15 +302,18 @@ def selftest():
     posts = blog.load()
     p = next(q for q in posts if q["slug"] == "airbnb-superhost")
     raw = (blog.SRC / p["file"]).read_text()
-    t = {"slug": "airbnb-superhost", "keyword": "airbnb superhost", "alt": p["hero"]["alt"], "pages": "", "live": ""}
-    ours = ("own figures", "do not match", "hero differs", "definition", "named")     # rules newer than that article
+    t = {"slug": "airbnb-superhost", "keyword": "airbnb superhost", "alt": p["hero"]["alt"], "pages": "", "live": "", "photo2": "{{img:a-2|x}}", "photo3": "{{img:a-3|x}}"}
+    ours = ("own figures", "do not match", "hero differs", "definition", "named", "two photos")     # rules newer than that article
     left = [f for f in problems(p, posts, raw, t) if not any(o in f for o in ours)]
     assert left == [], left
     bad = dict(p, faq=[], sources=[], body=p["body"][:500] + "<h2>x</h2>")
     found = problems(bad, posts, raw + '<a href="/nope/">x</a><script>\u2014', dict(t, keyword="ski chalet"))
     for want in ("words, needs", "em or en dash", "markup", "FAQ", "sources", "broken internal link", "no callout", "comparison table",
-                 "call to action", "no id", "ski chalet"):
+                 "call to action", "no id", "ski chalet", "two photos"):
         assert any(want in f for f in found), (want, found)
+    both = dict(p, body=p["body"] + t["photo3"] + t["photo2"])
+    both["body"] = re.sub(r"\{\{img:(?!a-)[^}]*\}\}", "", both["body"])
+    assert not any("two photos" in f for f in problems(both, posts, raw, t))
     svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">{}</svg>'
     assert svg_problems(svg.format('<text x="50" y="50" font-size="20">Fine</text>')) == []
     for evil in ("<script>1</script>", '<rect onload="x"/>', '<text x="1100" y="9" font-size="30">far too long to fit</text>',
@@ -303,6 +321,9 @@ def selftest():
         assert svg_problems(svg.format(evil)), evil
     for f in ("superhost-gap", "superhost-quarters"):
         assert svg_problems((blog.IMG / f"{f}.svg").read_text()) == [], f
+    t["file"] = "_v4/blog/120-airbnb-superhost.html"
+    for f, fine in ((t["file"], 1), ("_v4/blog/05-older.html", 1), ("v4/img/blog/in-airbnb-superhost-2-800.jpg", 1), ("index.html", 0), ("_v4/blog.py", 0)):
+        assert bool(expected(t).fullmatch(f)) == bool(fine), f
     slugs = [t["slug"] for t in json.loads((HERE / "topics.json").read_text())]
     assert len(set(slugs)) == len(slugs) and all(re.fullmatch("[a-z0-9-]+", s) for s in slugs)
     print("selftest ok")

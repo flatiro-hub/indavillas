@@ -34,6 +34,10 @@ Figures: three or more, used in the body as {{fig:NAME|ALT|CAPTION}}. One compar
 - SVG text does not wrap. Keep each line short: one character is about 0.55 times the font size wide. Leave space so no text touches another shape, another text or the edge.
 - Alt text describes what the figure shows, including its values.
 
+Photos: the cover is added for you. Put each of these two lines in the body once, exactly as written, on its own line after a paragraph, in the section it suits best. Not under the first h2, not in the same section as each other and not straight after a figure. They are illustrations: never describe one as a real IndaVillas villa, client or guest.
+{photo2}
+{photo3}
+
 Facts
 - Every number, rule, fee, law and date in the text or a figure comes from a listed source, opened today with WebFetch, and names it, or repeats a figure already published on this blog with its source. If you cannot source it, leave it out.
 - Prefer official and primary sources: laws, regulators, platforms' own help pages, and published benchmark reports.

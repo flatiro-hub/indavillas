@@ -20,7 +20,7 @@ job="python3 _v4/daily/daily.py"
 $job mtimes
 $job cover
 slug=$($job pick)
-[ -n "$slug" ] || { echo "nothing to do: today's article is out, or no topic has a cover"; exit 0; }
+[ -n "$slug" ] || { echo "nothing to do: today's article is out, or no topic has its three photos"; exit 0; }
 echo "topic: $slug"
 
 # No Bash, and edits only inside this folder: web pages it reads cannot make it run anything.

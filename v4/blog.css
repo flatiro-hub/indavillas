@@ -165,6 +165,7 @@ button.lnk{min-height:44px}
 /* inline photos: as wide as the text, rounded like the cards, captioned as illustrative */
 .ar__body .ar-img{margin-top:32px}
 .ar-img img{width:100%;height:auto;aspect-ratio:1200/670;object-fit:cover;border-radius:16px;background:var(--lime-2)}
+.ar-img--wide img{aspect-ratio:3/2}
 .ar-img figcaption{margin-top:8px;font-size:.84rem;color:var(--fg3)}
 
 /* a figure worth stopping on, inside the text */
