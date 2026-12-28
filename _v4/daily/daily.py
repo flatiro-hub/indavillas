@@ -276,7 +276,7 @@ def check(t):
 
 def guard(t):
     """After the build, only the article, its pictures, links in older articles and blog output may have changed."""
-    ok = re.compile(rf"{allowed(t).pattern}|_v4/blog/\d{2,3}-[a-z0-9-]+\.html|blog/([a-z0-9-]+/)?(index\.html|feed\.xml)|sitemap\.xml|"
+    ok = re.compile(rf"{allowed(t).pattern}|_v4/blog/\d{{2,3}}-[a-z0-9-]+\.html|blog/([a-z0-9-]+/)?(index\.html|feed\.xml)|sitemap\.xml|"
                     rf"llms\.txt|v4/img/blog/og-{re.escape(t['slug'])}\.jpg")
     bad = [f for f in changed() if not ok.fullmatch(f)]
     if bad or not (blog.IMG / f"og-{t['slug']}.jpg").exists():
