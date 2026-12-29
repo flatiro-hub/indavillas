@@ -5,8 +5,17 @@
   <link href="https://indavillas.com/blog/"/>
   <link rel="self" href="https://indavillas.com/blog/feed.xml"/>
   <id>https://indavillas.com/blog/</id>
-  <updated>2026-12-28T09:00:00+08:00</updated>
+  <updated>2026-12-29T09:00:00+08:00</updated>
   <author><name>Kristaps Jansons</name><uri>https://indavillas.com/</uri></author>
+  <entry>
+    <title>Airbnb automated messages and AI guest messaging for a luxury villa</title>
+    <link href="https://indavillas.com/blog/airbnb-automated-messages/"/>
+    <id>https://indavillas.com/blog/airbnb-automated-messages/</id>
+    <published>2026-12-29T09:00:00+08:00</published>
+    <updated>2026-12-29T09:00:00+08:00</updated>
+    <category term="Guest experience"/>
+    <summary>Airbnb automated messages for a luxury villa: what to automate, templates to copy, AI replies, upsells and the platform rules to check first.</summary>
+  </entry>
   <entry>
     <title>Direct bookings for a luxury villa: how to rely less on Airbnb</title>
     <link href="https://indavillas.com/blog/direct-bookings-luxury-villa/"/>
