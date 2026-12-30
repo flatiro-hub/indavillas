@@ -5,8 +5,17 @@
   <link href="https://indavillas.com/blog/"/>
   <link rel="self" href="https://indavillas.com/blog/feed.xml"/>
   <id>https://indavillas.com/blog/</id>
-  <updated>2026-12-29T09:00:00+08:00</updated>
+  <updated>2026-12-30T09:00:00+08:00</updated>
   <author><name>Kristaps Jansons</name><uri>https://indavillas.com/</uri></author>
+  <entry>
+    <title>Vacation rental branding: turn a villa into a name guests remember</title>
+    <link href="https://indavillas.com/blog/vacation-rental-branding/"/>
+    <id>https://indavillas.com/blog/vacation-rental-branding/</id>
+    <published>2026-12-30T09:00:00+08:00</published>
+    <updated>2026-12-30T09:00:00+08:00</updated>
+    <category term="Listing optimisation"/>
+    <summary>Vacation branding for luxury villas: build the promise, look and logo beyond an Airbnb listing, with Airbnb&#x27;s rules, colour checks and trade mark fees.</summary>
+  </entry>
   <entry>
     <title>Airbnb automated messages and AI guest messaging for a luxury villa</title>
     <link href="https://indavillas.com/blog/airbnb-automated-messages/"/>
