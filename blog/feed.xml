@@ -5,8 +5,17 @@
   <link href="https://indavillas.com/blog/"/>
   <link rel="self" href="https://indavillas.com/blog/feed.xml"/>
   <id>https://indavillas.com/blog/</id>
-  <updated>2026-12-30T09:00:00+08:00</updated>
+  <updated>2026-12-31T09:00:00+08:00</updated>
   <author><name>Kristaps Jansons</name><uri>https://indavillas.com/</uri></author>
+  <entry>
+    <title>How to build a vacation rental website that takes bookings</title>
+    <link href="https://indavillas.com/blog/vacation-rental-website/"/>
+    <id>https://indavillas.com/blog/vacation-rental-website/</id>
+    <published>2026-12-31T09:00:00+08:00</published>
+    <updated>2026-12-31T09:00:00+08:00</updated>
+    <category term="Booking channels"/>
+    <summary>How to build a vacation rental website for a large villa: builder costs, design, templates, payments, rules and the tests to run before taking bookings.</summary>
+  </entry>
   <entry>
     <title>Vacation rental branding: turn a villa into a name guests remember</title>
     <link href="https://indavillas.com/blog/vacation-rental-branding/"/>

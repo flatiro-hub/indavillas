@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="Google's Core Web Vitals targets: Largest Contentful Paint 2.5 seconds or less, Interaction to Next Paint 200 milliseconds or less, Cumulative Layout Shift 0.1 or less."><title>Google's Core Web Vitals targets</title><rect width="1200" height="540" fill="#F7F3EB"/>
+<g font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif">
+<text x="50" y="64" font-size="30" font-weight="600" fill="#121512">Three targets for a fast and steady villa page</text>
+<text x="50" y="100" font-size="21" fill="#4A4F4A">Core Web Vitals, judged at the 75th percentile of page loads, phones and computers apart.</text>
+<g fill="#FFFFFF" stroke="#DDD5C6" stroke-width="2"><rect x="50" y="135" width="350" height="320" rx="14"/><rect x="425" y="135" width="350" height="320" rx="14"/><rect x="800" y="135" width="350" height="320" rx="14"/></g>
+<g font-weight="600" fill="#0E4A43" text-anchor="middle"><text x="225" y="240" font-size="72">2.5 s</text><text x="600" y="240" font-size="72">200 ms</text><text x="975" y="240" font-size="72">0.1</text></g>
+<g fill="#4A4F4A" text-anchor="middle"><text x="225" y="280" font-size="20">or less</text><text x="600" y="280" font-size="20">or less</text><text x="975" y="280" font-size="20">or less</text></g>
+<g font-weight="600" fill="#121512" text-anchor="middle"><text x="225" y="345" font-size="22">Largest Contentful Paint</text><text x="600" y="345" font-size="22">Interaction to Next Paint</text><text x="975" y="345" font-size="22">Cumulative Layout Shift</text></g>
+<g fill="#121512" text-anchor="middle"><text x="225" y="390" font-size="20">How soon the main</text><text x="225" y="418" font-size="20">content appears</text><text x="600" y="390" font-size="20">How soon the page</text><text x="600" y="418" font-size="20">reacts to a tap</text><text x="975" y="390" font-size="20">How much the page</text><text x="975" y="418" font-size="20">jumps while loading</text></g>
+<text x="50" y="505" font-size="19" fill="#4A4F4A">Source: Google, web.dev, Web Vitals, read 31 December 2026. A page passes only if it meets all three.</text>
+</g></svg>

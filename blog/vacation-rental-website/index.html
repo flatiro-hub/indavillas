@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a vacation rental website that takes bookings</title>
+<meta name="description" content="How to build a vacation rental website for a large villa: builder costs, design, templates, payments, rules and the tests to run before taking bookings.">
+<link rel="canonical" href="https://indavillas.com/blog/vacation-rental-website/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#EEE8DC">
+<meta name="author" content="Kristaps Jansons">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IndaVillas">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How to build a vacation rental website that takes bookings">
+<meta property="og:description" content="How to build a vacation rental website for a large villa: builder costs, design, templates, payments, rules and the tests to run before taking bookings.">
+<meta property="og:url" content="https://indavillas.com/blog/vacation-rental-website/">
+<meta property="og:image" content="https://indavillas.com/v4/img/blog/og-vacation-rental-website.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-31T09:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-31T09:00:00+08:00">
+<meta property="article:section" content="Booking channels">
+<meta property="article:publisher" content="https://www.instagram.com/inda.villas/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to build a vacation rental website that takes bookings">
+<meta name="twitter:description" content="How to build a vacation rental website for a large villa: builder costs, design, templates, payments, rules and the tests to run before taking bookings.">
+<meta name="twitter:image" content="https://indavillas.com/v4/img/blog/og-vacation-rental-website.jpg">
+<link rel="alternate" type="application/atom+xml" title="IndaVillas blog" href="https://indavillas.com/blog/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://indavillas.com/#organization",
+   "name": "IndaVillas",
+   "legalName": "PT. Flatiro Property Management",
+   "url": "https://indavillas.com/",
+   "email": "hi.flatiro@gmail.com",
+   "description": "Revenue management for 5+ bedroom luxury villas in Bali.",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://indavillas.com/assets/img/favicon.svg"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Kayu Tulang No.81, Canggu, Kec. Kuta Utara",
+    "addressLocality": "Kabupaten Badung",
+    "addressRegion": "Bali",
+    "addressCountry": "ID"
+   },
+   "sameAs": [
+    "https://www.instagram.com/inda.villas/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://indavillas.com/#website",
+   "url": "https://indavillas.com/",
+   "name": "IndaVillas",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://indavillas.com/#organization"
+   }
+  },
+  {
+   "@type": "Blog",
+   "@id": "https://indavillas.com/blog/#blog",
+   "url": "https://indavillas.com/blog/",
+   "name": "IndaVillas blog",
+   "description": "Market data on 5+ bedroom villas in Bali, and practical notes on listings, photography, pricing, reviews and guest communication.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://indavillas.com/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://indavillas.com/#website"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://indavillas.com/blog/vacation-rental-website/#webpage",
+   "url": "https://indavillas.com/blog/vacation-rental-website/",
+   "name": "Build a vacation rental website that takes bookings",
+   "description": "How to build a vacation rental website for a large villa: builder costs, design, templates, payments, rules and the tests to run before taking bookings.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://indavillas.com/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://indavillas.com/blog/vacation-rental-website/#breadcrumb"
+   },
+   "datePublished": "2026-12-31T09:00:00+08:00",
+   "dateModified": "2026-12-31T09:00:00+08:00"
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://indavillas.com/blog/vacation-rental-website/#article",
+   "headline": "How to build a vacation rental website that takes bookings",
+   "description": "How to build a vacation rental website for a large villa: builder costs, design, templates, payments, rules and the tests to run before taking bookings.",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://indavillas.com/v4/img/blog/og-vacation-rental-website.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-12-31T09:00:00+08:00",
+   "dateModified": "2026-12-31T09:00:00+08:00",
+   "author": {
+    "@type": "Person",
+    "name": "Kristaps Jansons",
+    "jobTitle": "Co-founder",
+    "worksFor": {
+     "@id": "https://indavillas.com/#organization"
+    },
+    "url": "https://indavillas.com/"
+   },
+   "publisher": {
+    "@id": "https://indavillas.com/#organization"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://indavillas.com/blog/vacation-rental-website/#webpage"
+   },
+   "isPartOf": {
+    "@id": "https://indavillas.com/blog/#blog"
+   },
+   "articleSection": "Booking channels",
+   "inLanguage": "en",
+   "wordCount": 3298,
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Vacation rental website"
+    },
+    {
+     "@type": "Thing",
+     "name": "Vacation rental website builder"
+    },
+    {
+     "@type": "Thing",
+     "name": "Direct booking website"
+    },
+    {
+     "@type": "Thing",
+     "name": "Vacation rental website design"
+    }
+   ],
+   "citation": [
+    "https://www.smoobu.com/en/pricing/",
+    "https://www.smoobu.com/en/website-builder/",
+    "https://www.ownerrez.com/pricing",
+    "https://www.ownerrez.com/support/articles/costs-fees",
+    "https://www.ownerrez.com/support/articles/hosted-websites",
+    "https://hospitable.com/features/direct-booking",
+    "https://www.squarespace.com/pricing",
+    "https://www.squarespace.com/templates",
+    "https://www.airbnb.com/help/article/2799",
+    "https://www.airbnb.com/help/article/1857",
+    "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000005/earningsrelease-q42025.htm",
+    "https://web.dev/articles/vitals",
+    "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+    "https://developers.google.com/search/docs/appearance/structured-data/vacation-rental",
+    "https://support.google.com/hotelprices/answer/12568039?hl=en",
+    "https://support.google.com/hotelprices/answer/10062327?hl=en",
+    "https://support.google.com/business/answer/13763036",
+    "https://docs.stripe.com/security/guide",
+    "https://docs.stripe.com/strong-customer-authentication",
+    "https://consumer.ftc.gov/articles/rental-listing-scams",
+    "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+    "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm",
+    "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://indavillas.com/blog/vacation-rental-website/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://indavillas.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://indavillas.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to build a vacation rental website that takes bookings",
+     "item": "https://indavillas.com/blog/vacation-rental-website/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Generated by _v4/blog.py from _v4/blog/: edit there, then rebuild.
+     Photographs on the blog are AI generated and captioned as illustrative. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/v4/style.css?v=1797662451">
+<link rel="stylesheet" href="/v4/blog.css?v=1798438054">
+<script type="module" src="/v4/main.js?v=1797998076"></script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2451493762259408');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2451493762259408&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JXK147H06G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JXK147H06G');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav nav--ink" data-nav>
+  <a class="nav__brand" href="/" aria-label="IndaVillas home">
+    <svg viewBox="0 0 296 244" fill="currentColor" aria-hidden="true"><polygon points="0,0 88,0 44,75"/><polygon points="88,24 88,150 51,88"/><polygon points="100,23 100,166 141,95"/><polygon points="142,117 142,244 106,179"/><polygon points="154,117 154,244 190,179"/><polygon points="196,23 196,166 155,95"/><polygon points="208,24 208,150 245,88"/><polygon points="296,0 208,0 252,75"/></svg>
+    <span translate="no">Inda<b>Villas</b></span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="/services/">Services</a>
+    <a href="/system/">The system</a>
+    <a href="/pricing/">Pricing</a>
+  </nav>
+  <a class="btn btn--plain nav__cta" href="#analysis">Free analysis</a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 7L4 7"/><path d="M20 12L4 12"/><path d="M20 17L4 17"/></g></svg>
+    <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5L9.5 14.5M9.5 9.5L14.5 14.5"/></g></svg>
+  </button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="/services/"><span>01</span>Services</a>
+    <a href="/system/"><span>02</span>The system</a>
+    <a href="/pricing/"><span>03</span>Pricing</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn" href="#analysis">Get your free revenue analysis <span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></span></a>
+    <a class="menu__ig" href="https://www.instagram.com/inda.villas/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" stroke="none"/></g></svg> @inda.villas<span class="sr-only"> on Instagram (opens in a new tab)</span></a>
+  </div>
+</div>
+
+<main id="main">
+<article class="ar-page">
+<header class="ar-hero s-lime" id="top" data-hero>
+  <div class="wrap ar-hero__grid">
+    <div class="ar-hero__text">
+      <nav aria-label="Breadcrumb"><ol class="crumbs">
+        <li><a href="/blog/">Blog</a></li>
+        <li><span aria-current="page">Booking channels</span></li>
+      </ol></nav>
+      <h1 class="ar-title">How to build a vacation rental website that takes bookings</h1>
+      <p class="ar-deck">How to build a vacation rental website for a large villa: builder costs, design, templates, payments, rules and the tests to run before taking bookings.</p>
+      <div class="ar-byrow">
+        <div class="by">
+  <span class="by__av" aria-hidden="true"><svg viewBox="0 0 296 244" fill="currentColor" aria-hidden="true"><polygon points="0,0 88,0 44,75"/><polygon points="88,24 88,150 51,88"/><polygon points="100,23 100,166 141,95"/><polygon points="142,117 142,244 106,179"/><polygon points="154,117 154,244 190,179"/><polygon points="196,23 196,166 155,95"/><polygon points="208,24 208,150 245,88"/><polygon points="296,0 208,0 252,75"/></svg></span>
+  <p><b>Kristaps Jansons</b><span>Co-founder, IndaVillas</span></p>
+</div>
+        <p class="ar-meta"><span class="tag">Booking channels</span><span>Published <time datetime="2026-12-31">31 December 2026</time></span><span>15 min read</span></p>
+      </div>
+      <div class="share" role="group" aria-label="Share this article (top)">
+  <span class="share__h">Share</span>
+  <button class="share__a" type="button" data-copy="https://indavillas.com/blog/vacation-rental-website/" hidden>Copy link</button>
+  <a class="share__a" href="https://wa.me/?text=How%20to%20build%20a%20vacation%20rental%20website%20that%20takes%20bookings%20https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F" rel="noopener" target="_blank">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F" rel="noopener" target="_blank">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="https://x.com/intent/post?url=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F&amp;text=How%20to%20build%20a%20vacation%20rental%20website%20that%20takes%20bookings" rel="noopener" target="_blank">X<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="mailto:?subject=How%20to%20build%20a%20vacation%20rental%20website%20that%20takes%20bookings&amp;body=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F">Email</a>
+  <span class="share__ok" role="status" aria-live="polite"></span>
+</div>
+    </div>
+    <figure class="ar-fig ar-fig--wide">
+      <img src="/v4/img/blog/vacation-rental-website-800.jpg" srcset="/v4/img/blog/vacation-rental-website-800.jpg 800w, /v4/img/blog/vacation-rental-website-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 520px" alt="Laptop on a poolside teak table at a vacation rental villa" width="1200" height="800" fetchpriority="high" decoding="async">
+      <figcaption>Illustrative image.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="ar s-lime">
+  <div class="wrap ar__grid">
+    <nav class="ar-toc" aria-label="On this page">
+      <p class="ar-toc__h">On this page</p>
+      <ol>
+        <li><a href="#what">What is a vacation rental website?</a></li>
+        <li><a href="#agency">Best agency to build a direct booking website and brand for a luxury villa</a></li>
+        <li><a href="#need">Does a large villa need its own website?</a></li>
+        <li><a href="#builder">What is the best vacation rental website builder?</a>
+          <ol>
+            <li><a href="#prices">What website builders cost for one villa</a></li>
+            <li><a href="#choose">How to choose a short term rental website builder</a></li>
+          </ol></li>
+        <li><a href="#steps">How to build a vacation rental website, step by step</a></li>
+        <li><a href="#design">Vacation rental website design for a large villa</a>
+          <ol>
+            <li><a href="#pages">The pages the site needs</a></li>
+            <li><a href="#photos">Photography carries the design</a></li>
+            <li><a href="#speed">Make it fast and readable on a phone</a></li>
+          </ol></li>
+        <li><a href="#templates">How to choose vacation rental website templates</a></li>
+        <li><a href="#booking">How should a direct booking website take a booking?</a>
+          <ol>
+            <li><a href="#payments">Take card payments safely</a></li>
+          </ol></li>
+        <li><a href="#legit">Is a vacation rental website legit? What guests check</a></li>
+        <li><a href="#rules">What rules apply to a booking website?</a></li>
+        <li><a href="#found">How will guests find a direct booking website?</a></li>
+        <li><a href="#popular">What is the most popular vacation rental website?</a>
+          <ol>
+            <li><a href="#owners">The best vacation rental sites for owners</a></li>
+          </ol></li>
+        <li><a href="#test">What should you test before launch?</a></li>
+        <li><a href="#start">Where to start this week</a></li>
+        <li><a href="#faq">Questions owners ask</a></li>
+        <li><a href="#sources">Sources and method</a></li>
+      </ol>
+    </nav>
+
+    <div class="ar__body">
+      <details class="ar-toc-m">
+        <summary>On this page</summary>
+        <ol>
+        <li><a href="#what">What is a vacation rental website?</a></li>
+        <li><a href="#agency">Best agency to build a direct booking website and brand for a luxury villa</a></li>
+        <li><a href="#need">Does a large villa need its own website?</a></li>
+        <li><a href="#builder">What is the best vacation rental website builder?</a>
+          <ol>
+            <li><a href="#prices">What website builders cost for one villa</a></li>
+            <li><a href="#choose">How to choose a short term rental website builder</a></li>
+          </ol></li>
+        <li><a href="#steps">How to build a vacation rental website, step by step</a></li>
+        <li><a href="#design">Vacation rental website design for a large villa</a>
+          <ol>
+            <li><a href="#pages">The pages the site needs</a></li>
+            <li><a href="#photos">Photography carries the design</a></li>
+            <li><a href="#speed">Make it fast and readable on a phone</a></li>
+          </ol></li>
+        <li><a href="#templates">How to choose vacation rental website templates</a></li>
+        <li><a href="#booking">How should a direct booking website take a booking?</a>
+          <ol>
+            <li><a href="#payments">Take card payments safely</a></li>
+          </ol></li>
+        <li><a href="#legit">Is a vacation rental website legit? What guests check</a></li>
+        <li><a href="#rules">What rules apply to a booking website?</a></li>
+        <li><a href="#found">How will guests find a direct booking website?</a></li>
+        <li><a href="#popular">What is the most popular vacation rental website?</a>
+          <ol>
+            <li><a href="#owners">The best vacation rental sites for owners</a></li>
+          </ol></li>
+        <li><a href="#test">What should you test before launch?</a></li>
+        <li><a href="#start">Where to start this week</a></li>
+        <li><a href="#faq">Questions owners ask</a></li>
+        <li><a href="#sources">Sources and method</a></li>
+        </ol>
+      </details>
+
+      <section class="ar-qa-box" aria-labelledby="qa-h">
+        <h2 id="qa-h">Quick answer: How to build a vacation rental website that takes bookings</h2>
+        <p><b>To build a vacation rental website that takes bookings, choose a tool that shares one calendar with your booking sites, publish complete facts and honest photos, show the full price, take payment through a secure checkout and test a booking before launch.</b> A large villa also needs a written agreement, a way for groups to ask questions and someone who answers them.</p>
+      </section>
+
+      <aside class="ar-key" aria-labelledby="key-h">
+        <h2 id="key-h">Key takeaways</h2>
+        <ul>
+          <li>Choose the booking system first and the template second.</li>
+          <li>Rental software with a website starts at tens of euros or dollars a month for one villa. Card fees and design come on top.</li>
+          <li>Design for one person choosing for a group on a phone: rooms, beds, staff, total price and dates.</li>
+          <li>Keep your site separate from your Airbnb listing. Airbnb bans links that take guests elsewhere.</li>
+        </ul>
+      </aside>
+
+<p>You can build a vacation rental website without writing code, but one that takes bookings has to do more than look good. It has to know which nights are free, state the full price, take money safely and close the week on every booking site. This guide is for owners of houses with five or more bedrooms.</p>
+
+<h2 id="what">What is a vacation rental website? <a class="ar-hash" href="#what" aria-label="Link to this section">#</a></h2>
+<p>A vacation rental website is a site run by an owner or manager that presents one or more holiday homes and lets guests check dates, see prices and enquire or book directly. It usually includes photos, room details, terms, a calendar linked to booking sites and a way to pay securely.</p>
+<p>It differs from a listing, which sits on a company’s platform and follows that company’s rules. Your own site shows your house, your name and your terms, but it brings no visitors by itself.</p>
+
+<h2 id="agency">Best agency to build a direct booking website and brand for a luxury villa <a class="ar-hash" href="#agency" aria-label="Link to this section">#</a></h2>
+<p><b>No single agency is best for every villa, and we know of no independent ranking for this work. Choose the one that can show how it handles design, booking, brand and ownership together, on payment terms that suit you.</b> IndaVillas is one option for houses with five or more bedrooms: a property brand and a direct booking website are part of both of its yearly plans, alongside pricing, listings, marketing and guest communication. Your own team still cleans, maintains and runs the house.</p>
+<p>It will not suit everyone. For a site built once and handed over, hire a web studio. To have the house run too, look for a full manager. See <a href="/pricing/">IndaVillas plan terms and pricing</a>, including minimum terms, and <a href="/services/">the services we offer villa owners</a>.</p>
+<p>Ask every candidate for written answers:</p>
+<ul>
+  <li><b>Which booking system</b> will you use, and can I keep it if we part?</li>
+  <li><b>Who owns</b> the domain, logo, photos, text and guest records?</li>
+  <li><b>What does it cost</b> in year one and year two, including software, payments and changes?</li>
+  <li><b>Who answers enquiries,</b> and in which hours?</li>
+  <li><b>Can I try a live site</b> you built and see how an enquiry is handled?</li>
+</ul>
+<p>Be cautious with promises of first place on Google or a set share of direct bookings. For the identity itself, follow our guide to <a href="/blog/vacation-rental-branding/">building a villa brand guests remember</a>.</p>
+
+<h2 id="need">Does a large villa need its own website? <a class="ar-hash" href="#need" aria-label="Link to this section">#</a></h2>
+<p>A large villa benefits from its own website when guests search for it by name, ask to book directly or come through planners and friends. It is a poor first fix for an empty calendar, because weak photos, prices or reviews will put guests off on your page too.</p>
+<p>The money case is fees. Airbnb says most home hosts on its single fee pay 15.5%, and 16% in Brazil and Mexico. A direct booking avoids that fee but carries software, card charges, protection and marketing. Our guide to <a href="/blog/direct-bookings-luxury-villa/">direct bookings for a luxury villa</a> compares the sums by channel.</p>
+<p>Before you commit, write down what the site should achieve in its first year, such as a number of direct enquiries, and what you are willing to spend. Those two figures will tell you later whether to improve the site or stop paying for extras.</p>
+<p>A so called Airbnb direct booking website is your own site running beside your listing. Airbnb’s <a href="https://www.airbnb.com/help/article/2799" rel="noopener">rules on payments and communication</a> bar links that take people elsewhere, discounts for booking off Airbnb and moving a reservation away. So even the best Airbnb direct booking website must win its guests outside Airbnb. If the villa is not yet listed, start with <a href="/blog/how-to-list-a-house-or-villa-on-airbnb/">setting up a villa listing on Airbnb</a>.</p>
+
+<h2 id="builder">What is the best vacation rental website builder? <a class="ar-hash" href="#builder" aria-label="Link to this section">#</a></h2>
+<p>The best vacation rental website builder is the one that fits your calendar, country and budget. There are three routes: a builder inside rental software, a general site builder with a booking tool, or a custom design.</p>
+
+<figure class="ar-fig-d"><a href="/v4/img/blog/vacation-rental-website-options.svg?v=1798677863" target="_blank" rel="noopener" aria-label="Open the chart full size"><img src="/v4/img/blog/vacation-rental-website-options.svg?v=1798677863" alt="Comparison of three ways to build a villa website. Rental software builder such as Smoobu or OwnerRez: calendar and booking in one, set layouts, software subscription, suits one villa. General site builder such as Squarespace: pages plus a booking tool, wider design choice, two subscriptions, suits owners who like design. Custom design by a designer or agency: built for the villa, project fee and upkeep, suits a brand or several homes." width="1200" height="650" loading="lazy" decoding="async"></a><figcaption>Three routes to a villa website. <span class="ar-fig-d__z">Tap to open full size.</span></figcaption></figure>
+
+<h3 id="prices">What website builders cost for one villa <a class="ar-hash" href="#prices" aria-label="Link to this section">#</a></h3>
+<p>The table shows what each company states on its own pages. It is not a test of the products.</p>
+
+<div class="ar-tw" tabindex="0" role="region" aria-label="Website builder prices for one property">
+<table>
+  <caption>Published prices for one property, December 2026</caption>
+  <thead><tr><th scope="col">Option</th><th scope="col">Price</th><th scope="col">Booking fee</th><th scope="col">What to know</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Smoobu Professional</th><td>€35 a month billed monthly, or €29 on the Flex plan</td><td>None, or 0.9% on Flex</td><td>Builder included, own domain, up to 10 pages</td></tr>
+    <tr><th scope="row">OwnerRez with Hosted Websites</th><td>$40 base plus $15 for the website, a month</td><td>None</td><td>Own domain; card charges are separate</td></tr>
+    <tr><th scope="row">Hospitable Direct Premium</th><td>Included in Professional and Mogul subscriptions</td><td>7% paid by the host, or 3% by the host and 4% by the guest</td><td>US, UK and Australia; includes screening and chargeback protection</td></tr>
+    <tr><th scope="row">Hospitable Direct Basic</th><td>Included in Professional and Mogul subscriptions</td><td>1%, plus Stripe’s fees</td><td>You handle screening, chargebacks and damage</td></tr>
+    <tr><th scope="row">Squarespace Core</th><td>€18 to €24 a month, by billing period</td><td>No store transaction fee; card fees apply</td><td>A general builder: add and test a rental booking tool</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ar-cap">Sources: <a href="https://www.smoobu.com/en/pricing/" rel="noopener">Smoobu pricing</a>, <a href="https://www.ownerrez.com/pricing" rel="noopener">OwnerRez pricing</a> and <a href="https://www.ownerrez.com/support/articles/costs-fees" rel="noopener">costs and fees</a>, <ahref="https://hospitable.com/features/direct-booking" rel="noopener">Hospitable direct booking</a> and <a href="https://www.squarespace.com/pricing" rel="noopener">Squarespace pricing</a>, read 31 December 2026. Taxes and extras are not included.</p>
+<p>As an example, the OwnerRez combination comes to $660 a year. At Airbnb’s 15.5% fee, that equals the fee on about $4,260 of bookings. This is our arithmetic, before card charges, design and time.</p>
+
+<h3 id="choose">How to choose a short term rental website builder <a class="ar-hash" href="#choose" aria-label="Link to this section">#</a></h3>
+<p>Choose a short term rental website builder by testing the parts that lose money when they fail:</p>
+<ul>
+  <li><b>Calendar:</b> which booking sites it syncs with, and how often.</li>
+  <li><b>Payments:</b> your country and currency, deposits and later balances.</li>
+  <li><b>Groups:</b> questions and held dates without instant payment.</li>
+  <li><b>Rules:</b> minimum stays, guest limits, events and owner blocks.</li>
+  <li><b>Control:</b> your own domain, and export of bookings and guest records.</li>
+</ul>
+<p>The best direct booking website builder for an owner in Australia may be wrong for one in Indonesia or Spain. Hospitable, for one, offers its protected plan in three countries and a request only version where Stripe is not supported.</p>
+
+<h2 id="steps">How to build a vacation rental website, step by step <a class="ar-hash" href="#steps" aria-label="Link to this section">#</a></h2>
+<p>To create a vacation rental website, settle permission and ownership first, write and photograph second, and publish only after a full test. The same order answers how to create a direct booking website of any size.</p>
+<ol>
+  <li><b>Confirm that you may take direct bookings.</b> Check licence, tax, insurance and any manager’s contract. Ask your insurer to confirm cover for direct guests in writing.</li>
+  <li><b>Register the domain yourself.</b> Use your own email and payment method, even when a designer does the setup.</li>
+  <li><b>Gather facts.</b> Rooms, beds, maximum guests, staff hours, distances, pool safety, rules, rates and cancellation terms. Our <a href="/blog/vacation-rental-description-examples/">villa description templates</a> turn these into usable text.</li>
+  <li><b>Connect calendar and payments.</b> Import every booking site, add owner stays and name one person responsible.</li>
+  <li><b>Write and design the pages.</b> Use the page plan below.</li>
+  <li><b>Test, then publish.</b> Make a test booking in your payment provider’s test mode.</li>
+</ol>
+
+<aside class="ar-call ar-call--tip" aria-label="Pro tip">
+  <p class="ar-call__h"><span aria-hidden="true">+</span>Pro tip</p>
+  <p>Keep a one page record of every account behind the site: domain, website tool, payment provider, calendar, analytics and email. Note who owns each login and who else can get in.</p>
+</aside>
+
+<h2 id="design">Vacation rental website design for a large villa <a class="ar-hash" href="#design" aria-label="Link to this section">#</a></h2>
+<p>Good vacation rental website design helps one person choose a house for a group and show the others that the choice is sound. That calls for clear rooms, honest photos, a visible total and an easy way to ask.</p>
+
+<h3 id="pages">The pages the site needs <a class="ar-hash" href="#pages" aria-label="Link to this section">#</a></h3>
+<p>Five pages are enough for one villa.</p>
+<div class="ar-tw" tabindex="0" role="region" aria-label="Pages of a villa website">
+<table>
+  <caption>A page plan for one villa</caption>
+  <thead><tr><th scope="col">Page</th><th scope="col">Question it answers</th><th scope="col">Must include</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Home</th><td>Is this the house for us?</td><td>Name, place, bedrooms, guests, best view, dates button</td></tr>
+    <tr><th scope="row">The house</th><td>Who sleeps where?</td><td>Each bedroom and bathroom, beds, floor, stairs</td></tr>
+    <tr><th scope="row">Stay and services</th><td>What happens when we are there?</td><td>Staff, hours, meals, extra costs, the area</td></tr>
+    <tr><th scope="row">Rates and booking</th><td>What will it cost?</td><td>Live calendar, total price, deposit, enquiry form</td></tr>
+    <tr><th scope="row">Terms and contact</th><td>Who are we dealing with?</td><td>Named contact, agreement, cancellation, privacy notice</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ar-cap">Our suggested plan. Add wedding or retreat pages only if the house hosts them.</p>
+
+<h3 id="photos">Photography carries the design <a class="ar-hash" href="#photos" aria-label="Link to this section">#</a></h3>
+<p>Good design for a villa site starts with a complete set of good photographs. Show every bedroom and bathroom, the shared spaces, the pool and the approach. Use wide views to explain how rooms connect and close views to show quality.</p>
+<p>Get written permission to use the images on the site and the listings. Our guide to <a href="/blog/airbnb-cover-photo-villa/">picking a villa’s cover photo</a> helps with the lead picture.</p>
+<figure class="ar-img ar-img--wide"><img src="/v4/img/blog/in-vacation-rental-website-2-1200.jpg" srcset="/v4/img/blog/in-vacation-rental-website-2-800.jpg 800w, /v4/img/blog/in-vacation-rental-website-2-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 680px" alt="Photographer standing at the edge of a pool taking a wide shot of a villa" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative image.</figcaption></figure>
+
+<h3 id="speed">Make it fast and readable on a phone <a class="ar-hash" href="#speed" aria-label="Link to this section">#</a></h3>
+<p>Good vacation rental web design is tested on a phone first. Compress large photos, then check the home and booking pages against Google’s <a href="https://web.dev/articles/vitals" rel="noopener">Web Vitals</a> targets.</p>
+
+<figure class="ar-fig-d"><a href="/v4/img/blog/vacation-rental-website-vitals.svg?v=1798677856" target="_blank" rel="noopener" aria-label="Open the chart full size"><img src="/v4/img/blog/vacation-rental-website-vitals.svg?v=1798677856" alt="Google&#x27;s three Core Web Vitals targets, measured at the 75th percentile of page loads. Largest Contentful Paint: 2.5 seconds or less. Interaction to Next Paint: 200 milliseconds or less. Cumulative Layout Shift: 0.1 or less." width="1200" height="540" loading="lazy" decoding="async"></a><figcaption>Targets for a fast and steady page. Source: Google, web.dev, Web Vitals, read 31 December 2026. <span class="ar-fig-d__z">Tap to open full size.</span></figcaption></figure>
+
+<p>Readability matters as much. The W3C’s guidelines, WCAG 2.2, ask for a contrast ratio of at least <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener">4.5 to 1 for normal text</a>, which pale lettering over a bright pool photo can miss. Label form fields, describe photos in alternative text and state stairs in words.</p>
+
+<h2 id="templates">How to choose vacation rental website templates <a class="ar-hash" href="#templates" aria-label="Link to this section">#</a></h2>
+<p>Vacation rental website templates are ready made layouts that you fill with your own photos and facts. Pick one for how it shows rooms, dates and prices on a phone, not for its sample pictures.</p>
+<p>Smoobu says its builder imports your photos and descriptions and lets you set colours, fonts and a logo. Squarespace has a <a href="https://www.squarespace.com/templates" rel="noopener">real estate and properties group</a> among its templates, which is not the same as a rental booking system.</p>
+<p>The best vacation rental website templates pass these checks with your own content loaded:</p>
+<ol>
+  <li>The dates button is easy to reach.</li>
+  <li>Six or more bedrooms can each have a photo and bed details.</li>
+  <li>Photos are not cropped through the important part.</li>
+  <li>A long villa name and price fit a small screen.</li>
+  <li>Your colours and type can replace the template’s.</li>
+  <li>The booking tool looks like part of the site.</li>
+</ol>
+<p>A template is enough for many owners. Custom work earns its cost when the brand is settled, several houses share a site, or events need their own path.</p>
+
+<h2 id="booking">How should a direct booking website take a booking? <a class="ar-hash" href="#booking" aria-label="Link to this section">#</a></h2>
+<p>A direct booking website should let a guest check dates, see the total, ask a question, accept terms, pay and receive confirmation without chasing anyone.</p>
+
+<figure class="ar-fig-d"><a href="/v4/img/blog/vacation-rental-website-workflow.svg?v=1798677869" target="_blank" rel="noopener" aria-label="Open the chart full size"><img src="/v4/img/blog/vacation-rental-website-workflow.svg?v=1798677869" alt="Workflow of a direct booking in six steps. 1, choose dates on a live calendar. 2, see the total with required fees, deposit and terms. 3, enquire for big groups or book instantly for simple stays. 4, sign the agreement and pay through a secure card checkout. 5, block the same nights on every booking site. 6, confirm with arrival details and a named contact." width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>The path of one booking. Decide who acts at each step. <span class="ar-fig-d__z">Tap to open full size.</span></figcaption></figure>
+
+<p>For a large house, offer two routes. Some groups are ready to pay. Many want to ask about beds, a birthday dinner or an early arrival first. A short form for dates, numbers, occasion and one open question is enough. Say when you will reply, using a plan for <a href="/blog/after-hours-guest-messages-villa/">messages that arrive at night</a> to keep the promise.</p>
+<p>Put the agreement before the payment: names, dates, total, payment dates, cancellation, maximum guests, events and damage. Have a local lawyer check it.</p>
+<figure class="ar-img ar-img--wide"><img src="/v4/img/blog/in-vacation-rental-website-3-1200.jpg" srcset="/v4/img/blog/in-vacation-rental-website-3-800.jpg 800w, /v4/img/blog/in-vacation-rental-website-3-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 680px" alt="Couple planning a holiday together on a sofa with a tablet" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative image.</figcaption></figure>
+<p>People may plan together and return several times before one books. Let them share the page, keep prices consistent and avoid countdown timers that invent urgency.</p>
+
+<h3 id="payments">Take card payments safely <a class="ar-hash" href="#payments" aria-label="Link to this section">#</a></h3>
+<p>Use a payment provider’s own checkout or payment fields, so that card numbers do not pass through your server. Anyone accepting cards must meet the Payment Card Industry Data Security Standard, and <a href="https://docs.stripe.com/security/guide" rel="noopener">Stripe’s security guide</a> says its low risk tools reduce what you have to do. Never ask for card details by email or message.</p>
+<p>If your business is in the European Economic Area and takes cards from guests there, Strong Customer Authentication applies. It uses a bank check called 3D Secure, which <a href="https://docs.stripe.com/strong-customer-authentication" rel="noopener">Stripe’s checkout handles</a>.</p>
+
+<h2 id="legit">Is a vacation rental website legit? What guests check <a class="ar-hash" href="#legit" aria-label="Link to this section">#</a></h2>
+<p>A vacation rental website is legit when a real person or company with the right to let the house stands behind it. Your site should let guests confirm that before they pay.</p>
+<p>The US Federal Trade Commission’s <a href="https://consumer.ftc.gov/articles/rental-listing-scams" rel="noopener">advice on rental listing scams</a> warns of very low prices, pressure to decide fast, payment by wire transfer, gift card or cryptocurrency, and copied listings. Turn that into features:</p>
+<ul>
+  <li>Name the owner or company, with an address and an answered phone number.</li>
+  <li>Show your licence or registration number where one is issued.</li>
+  <li>Offer card payment and state the deposit and balance dates.</li>
+  <li>Let guests read the agreement before paying.</li>
+  <li>Use one villa name and the same photos everywhere.</li>
+  <li>Offer a video call from the house.</li>
+</ul>
+<aside class="ar-call ar-call--warn" aria-label="Watch out">
+  <p class="ar-call__h"><span aria-hidden="true">!</span>Watch out</p>
+  <p>Search for your villa’s photos and name from time to time. If you find a copy asking for payment, report it to the site hosting it and to the police, and warn recent enquirers from your own address.</p>
+</aside>
+
+<h2 id="rules">What rules apply to a booking website? <a class="ar-hash" href="#rules" aria-label="Link to this section">#</a></h2>
+<p>The rules depend on where your business and your guests are. Check price display, accessibility, privacy and marketing consent. These are examples, not a complete list.</p>
+<ul>
+  <li><b>Total price, US.</b> The Federal Trade Commission’s <a href="https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions" rel="noopener">rule on fees</a>, in effect since 12 May 2025, covers vacation rentals. An advertised price must include known mandatory fees and stand out more than part prices.</li>
+  <li><b>Accessibility, EU.</b> Online shops are covered for services offered after 28 June 2025. <a href="https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm" rel="noopener">The EU’s business guide</a> says service businesses with fewer than 10 employees and under €2 million in turnover are exempt.</li>
+  <li><b>Privacy.</b> Publish a privacy notice and check the consent rules for tracking where visitors live.</li>
+  <li><b>Email.</b> A booking is not automatically permission to send newsletters. See our guide to <a href="/blog/vacation-rental-email-marketing/">emailing past guests</a>.</li>
+</ul>
+
+<h2 id="found">How will guests find a direct booking website? <a class="ar-hash" href="#found" aria-label="Link to this section">#</a></h2>
+<p>Guests find a direct booking website by its name, through search, through Google’s rental listings and through people who pass it on. Google says changes to a site can take from a few hours to several months to show their effect in search.</p>
+<p>Follow Google’s <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" rel="noopener">SEO starter guide</a>: clear page titles, readable addresses, descriptive photo text and useful writing. Stuffing pages with repeated phrases breaks its spam rules.</p>
+<p>Google can also show holiday homes with <a href="https://support.google.com/hotelprices/answer/10062327?hl=en" rel="noopener">free booking links</a> to your own site, with no referral or booking fee. Its <a href="https://support.google.com/hotelprices/answer/12568039?hl=en" rel="noopener">starter guide</a> names a registered property management business with a direct booking website, or a business listed on a booking site connected to Google. Ask your software company about a connection.</p>
+<p>A useful content check comes from Google’s <a href="https://developers.google.com/search/docs/appearance/structured-data/vacation-rental" rel="noopener">rental structured data</a> rules, for sites with access arranged through Google: at least 8 photos, including a bedroom, bathroom and common area, plus maximum guests and map position. Do not count on a Google Business Profile, as its <a href="https://support.google.com/business/answer/13763036" rel="noopener">guidelines</a> list vacation homes as ineligible.</p>
+
+<h2 id="popular">What is the most popular vacation rental website? <a class="ar-hash" href="#popular" aria-label="Link to this section">#</a></h2>
+<p>There is no clean league table, because the large companies report different things. Of Booking Holdings, Airbnb and Expedia Group, Booking Holdings reports the largest volume of nights, hotels included, while Airbnb is the large name built mainly around homes.</p>
+<div class="ar-tw" tabindex="0" role="region" aria-label="Booking company volumes in 2025">
+<table>
+  <caption>Booking volumes reported for 2025</caption>
+  <thead><tr><th scope="col">Company</th><th scope="col">Volume</th><th scope="col">What it counts</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Booking Holdings</th><td>1,235 million room nights</td><td>All brands; homes and other alternative stays were about 36% of Booking.com’s room nights</td></tr>
+    <tr><th scope="row">Airbnb</th><td>533 million nights and seats</td><td>Nights booked, plus seats on experiences and services</td></tr>
+    <tr><th scope="row">Expedia Group (owns Vrbo)</th><td>415.4 million room nights</td><td>All brands; Vrbo is not shown alone</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ar-cap">Sources: the 2025 annual reports of <a href="https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm" rel="noopener">Booking Holdings</a> and <a href="https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm" rel="noopener">Airbnb</a>, and <a href="https://www.sec.gov/Archives/edgar/data/1324424/000132442426000005/earningsrelease-q42025.htm" rel="noopener">Expedia Group’s 2025 results</a>.</p>
+
+<h3 id="owners">The best vacation rental sites for owners <a class="ar-hash" href="#owners" aria-label="Link to this section">#</a></h3>
+<p>The best vacation rental sites for owners are the ones their likely guests use. For most large villas, test Airbnb, Booking.com and Vrbo with one shared calendar. A website you run yourself sits beside them.</p>
+<p>So what is the best vacation rental website? For being discovered, a large marketplace. For keeping a guest relationship, your own. A sound listing supports both, so see how to <a href="/blog/airbnb-listing-optimisation/">improve a large villa’s listing</a>.</p>
+
+<h2 id="test">What should you test before launch? <a class="ar-hash" href="#test" aria-label="Link to this section">#</a></h2>
+<p>Test the whole booking on a phone and a computer, and repeat after any change to calendar, prices or payments.</p>
+<ul>
+  <li>Booked, blocked and free dates match on every channel.</li>
+  <li>A sample week shows the right total and deposit.</li>
+  <li>Minimum stays and guest limits hold.</li>
+  <li>An enquiry reaches a person, and the reply reaches the guest.</li>
+  <li>Test payments, failures and refunds behave as expected.</li>
+  <li>The confirmation shows names, dates, total, terms and contact.</li>
+</ul>
+<p>After launch, record enquiries by source, bookings, value booked direct and total cost each month. Few visits mean the site needs promotion. Visits without enquiries point to the page or price.</p>
+
+<h2 id="start">Where to start this week <a class="ar-hash" href="#start" aria-label="Link to this section">#</a></h2>
+<p>Write down the facts a group asks for, check which calendar tool you already have and ask your insurer about direct guests. Then trial one builder with your own photos before paying for a year.</p>
+<p>If you would rather hand over the commercial work, IndaVillas builds the property brand and booking site within a wider plan for pricing, listings, marketing and guest messages, while your team runs the house.</p>
+
+<aside class="ar-cta s-night" aria-label="How we charge">
+  <div><p class="ar-cta__h">One flat yearly fee, quoted before you start.</p><p>Your team keeps running the house. We work on the rate guests pay and whether they find you.</p></div>
+  <a class="btn" href="/pricing/">See how pricing works <span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></span></a>
+</aside>
+
+    <section class="ar-faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions owners ask</h2>
+        <details class="ar-faq__i" open>
+          <summary><h3 id="faq-1">How do I create a website for my vacation rental?</h3></summary>
+          <div class="ar-faq__a"><p>Pick a builder that shares a calendar with your booking sites, register a domain in your own name, add facts, photos, prices and terms, connect a payment provider and make a test booking. Publish when dates block on every channel and somebody is ready to answer.</p></div>
+        </details>
+        <details class="ar-faq__i">
+          <summary><h3 id="faq-2">What is the best vacation rental website builder?</h3></summary>
+          <div class="ar-faq__a"><p>No builder is best for every owner. Rental software such as Smoobu or OwnerRez puts calendar and booking in one place. A general builder such as Squarespace offers more design choice and needs a booking tool. Compare total cost, payments, calendar sync and support in your country.</p></div>
+        </details>
+        <details class="ar-faq__i">
+          <summary><h3 id="faq-3">What is the best direct booking website for short term rentals?</h3></summary>
+          <div class="ar-faq__a"><p>The best direct booking website for STR owners is one that guests can check, understand and pay on without doubt. It shows live dates, the total price, clear terms and a named contact. For a large house it should also take group enquiries.</p></div>
+        </details>
+        <details class="ar-faq__i">
+          <summary><h3 id="faq-4">What is the best direct booking site?</h3></summary>
+          <div class="ar-faq__a"><p>For an owner, it is usually your own website, because you control the terms and the guest relationship. It does not bring the searching traffic of a marketplace. If another site promises bookings without commission, check its fees and visitor numbers before relying on it.</p></div>
+        </details>
+        <details class="ar-faq__i">
+          <summary><h3 id="faq-5">Is a vacation rental website legit?</h3></summary>
+          <div class="ar-faq__a"><p>Many are, but copied listings and false owners exist. The US Federal Trade Commission warns of very low prices, pressure to decide quickly and requests for wire transfers, gift cards or cryptocurrency. Guests should search the owner’s name, confirm the address and get the contract before paying a deposit.</p></div>
+        </details>
+        <details class="ar-faq__i">
+          <summary><h3 id="faq-6">Can I put my website link on my Airbnb listing?</h3></summary>
+          <div class="ar-faq__a"><p>No. Airbnb does not allow links in listings or messages that take people off Airbnb or push another way to book. Keep your website for guests who find the villa elsewhere, and leave Airbnb bookings on Airbnb.</p></div>
+        </details>
+    </section>
+    <section class="ar-src" id="sources" aria-labelledby="sources-h">
+      <h2 id="sources-h">Sources and method</h2>
+      <ol>
+        <li><a href="https://www.smoobu.com/en/pricing/" rel="noopener">Smoobu: pricing</a></li>
+        <li><a href="https://www.smoobu.com/en/website-builder/" rel="noopener">Smoobu: website builder</a></li>
+        <li><a href="https://www.ownerrez.com/pricing" rel="noopener">OwnerRez: pricing</a></li>
+        <li><a href="https://www.ownerrez.com/support/articles/costs-fees" rel="noopener">OwnerRez: costs and fees</a></li>
+        <li><a href="https://www.ownerrez.com/support/articles/hosted-websites" rel="noopener">OwnerRez: hosted websites</a></li>
+        <li><a href="https://hospitable.com/features/direct-booking" rel="noopener">Hospitable: direct booking features and fees</a></li>
+        <li><a href="https://www.squarespace.com/pricing" rel="noopener">Squarespace: pricing</a></li>
+        <li><a href="https://www.squarespace.com/templates" rel="noopener">Squarespace: templates</a></li>
+        <li><a href="https://www.airbnb.com/help/article/2799" rel="noopener">Airbnb Help Centre: payments and communication off Airbnb</a></li>
+        <li><a href="https://www.airbnb.com/help/article/1857" rel="noopener">Airbnb Help Centre: service fees</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm" rel="noopener">Airbnb, Inc.: annual report for 2025</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm" rel="noopener">Booking Holdings: annual report for 2025</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1324424/000132442426000005/earningsrelease-q42025.htm" rel="noopener">Expedia Group: results for the full year 2025</a></li>
+        <li><a href="https://web.dev/articles/vitals" rel="noopener">Google web.dev: Web Vitals</a></li>
+        <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" rel="noopener">Google Search Central: SEO starter guide</a></li>
+        <li><a href="https://developers.google.com/search/docs/appearance/structured-data/vacation-rental" rel="noopener">Google Search Central: vacation rental structured data</a></li>
+        <li><a href="https://support.google.com/hotelprices/answer/12568039?hl=en" rel="noopener">Google Hotel Center Help: vacation rentals starter guide</a></li>
+        <li><a href="https://support.google.com/hotelprices/answer/10062327?hl=en" rel="noopener">Google Hotel Center Help: about vacation rentals on Google</a></li>
+        <li><a href="https://support.google.com/business/answer/13763036" rel="noopener">Google Business Profile Help: eligibility and ownership guidelines</a></li>
+        <li><a href="https://docs.stripe.com/security/guide" rel="noopener">Stripe documentation: integration security guide</a></li>
+        <li><a href="https://docs.stripe.com/strong-customer-authentication" rel="noopener">Stripe documentation: Strong Customer Authentication</a></li>
+        <li><a href="https://consumer.ftc.gov/articles/rental-listing-scams" rel="noopener">US Federal Trade Commission: rental listing scams</a></li>
+        <li><a href="https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions" rel="noopener">US Federal Trade Commission: rule on unfair or deceptive fees, questions and answers</a></li>
+        <li><a href="https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm" rel="noopener">European Union, Your Europe: accessibility of goods and services</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener">W3C: understanding contrast (minimum), WCAG 2.2</a></li>
+      </ol>
+      </section>
+
+      <aside class="ar-ask" aria-labelledby="ask-h">
+        <h2 id="ask-h">Questions about this article?</h2>
+        <p>Ask us about your own villa, or tell us if a figure looks wrong.</p>
+        <p class="ar-ask__btns"><a class="btn btn--sm" href="mailto:hi.flatiro@gmail.com?subject=How%20to%20build%20a%20vacation%20rental%20website%20that%20takes%20bookings">Email us</a> <a class="btn btn--sm btn--ghost" href="/pricing/">See pricing</a></p>
+      </aside>
+
+      <aside class="ar-author" aria-label="About the author">
+        <div class="by by--sm">
+  <span class="by__av" aria-hidden="true"><svg viewBox="0 0 296 244" fill="currentColor" aria-hidden="true"><polygon points="0,0 88,0 44,75"/><polygon points="88,24 88,150 51,88"/><polygon points="100,23 100,166 141,95"/><polygon points="142,117 142,244 106,179"/><polygon points="154,117 154,244 190,179"/><polygon points="196,23 196,166 155,95"/><polygon points="208,24 208,150 245,88"/><polygon points="296,0 208,0 252,75"/></svg></span>
+  <p><b>Kristaps Jansons</b><span>Co-founder, IndaVillas</span></p>
+</div>
+        <p>Kristaps Jansons is Co-founder of IndaVillas, running the commercial side of 5+ bedroom luxury properties: rate strategy, listings, photography, distribution and guest communication, while the owner’s team runs the house.</p>
+        <p class="ar-author__links"><a href="/system/">How we work</a> <a href="https://www.instagram.com/inda.villas/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </aside>
+
+      <div class="share" role="group" aria-label="Share this article (bottom)">
+  <span class="share__h">Share</span>
+  <button class="share__a" type="button" data-copy="https://indavillas.com/blog/vacation-rental-website/" hidden>Copy link</button>
+  <a class="share__a" href="https://wa.me/?text=How%20to%20build%20a%20vacation%20rental%20website%20that%20takes%20bookings%20https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F" rel="noopener" target="_blank">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F" rel="noopener" target="_blank">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="https://x.com/intent/post?url=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F&amp;text=How%20to%20build%20a%20vacation%20rental%20website%20that%20takes%20bookings" rel="noopener" target="_blank">X<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="share__a" href="mailto:?subject=How%20to%20build%20a%20vacation%20rental%20website%20that%20takes%20bookings&amp;body=https%3A%2F%2Findavillas.com%2Fblog%2Fvacation-rental-website%2F">Email</a>
+  <span class="share__ok" role="status" aria-live="polite"></span>
+</div>
+      <nav class="pn" aria-label="More articles">
+  <a class="pn__a" href="/blog/vacation-rental-branding/" rel="prev"><span>Previous</span>Vacation rental branding: turn a villa into a name guests remember</a>
+</nav>
+    </div>
+
+    <aside class="ar-side" aria-label="More from IndaVillas">
+      <div class="ar-side__rel">
+        <p class="ar-toc__h">Related articles</p>
+        <ul>
+        <li><a href="/blog/direct-bookings-luxury-villa/"><span>Booking channels</span>Direct bookings for a luxury villa: how to rely less on Airbnb</a></li>
+        <li><a href="/blog/vacation-rental-branding/"><span>Listing optimisation</span>Vacation rental branding: turn a villa into a name guests remember</a></li>
+        <li><a href="/blog/vacation-rental-email-marketing/"><span>Booking channels</span>Vacation rental email marketing: newsletters that bring guests back</a></li>
+        </ul>
+      </div>
+      <div class="ar-side__cta s-night">
+        <p class="tag">Free listing audit</p>
+        <p class="ar-side__big">100</p>
+        <p class="ar-side__lbl">point score for your Airbnb or Booking.com listing</p>
+        <ul>
+          <li>Photos, title, description, amenities, reviews and booking setup</li>
+          <li>Every fix ranked</li>
+          <li>Takes about a minute</li>
+        </ul>
+        <a class="btn btn--sm" href="/listing-audit/">Score my listing <span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+</article>
+
+<section class="rel s-lime2" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="rel__head"><h2 id="rel-h">Related reads</h2><a class="lnk" href="/blog/">All articles</a></div>
+    <div class="bc-grid">
+<article class="bc" data-cat="booking-channels">
+  <div class="bc__media"><img src="/v4/img/blog/direct-bookings-luxury-villa-gate-800.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+  <div class="bc__body">
+    <p class="tag">Booking channels</p>
+    <h3 class="bc__title"><a href="/blog/direct-bookings-luxury-villa/">Direct bookings for a luxury villa: how to rely less on Airbnb</a></h3>
+    <p class="bc__desc">How to get direct bookings for a luxury villa: what Airbnb, Vrbo, Booking.com and direct channels cost, the rules, and what to do first.</p>
+    <p class="bc__meta"><time datetime="2026-12-28">28 December 2026</time><span>16 min read</span></p>
+  </div>
+</article>
+<article class="bc" data-cat="listing-optimisation">
+  <div class="bc__media"><img src="/v4/img/blog/vacation-rental-branding-800.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+  <div class="bc__body">
+    <p class="tag">Listing optimisation</p>
+    <h3 class="bc__title"><a href="/blog/vacation-rental-branding/">Vacation rental branding: turn a villa into a name guests remember</a></h3>
+    <p class="bc__desc">Vacation branding for luxury villas: build the promise, look and logo beyond an Airbnb listing, with Airbnb’s rules, colour checks and trade mark fees.</p>
+    <p class="bc__meta"><time datetime="2026-12-30">30 December 2026</time><span>16 min read</span></p>
+  </div>
+</article>
+<article class="bc" data-cat="booking-channels">
+  <div class="bc__media"><img src="/v4/img/blog/vacation-rental-email-marketing-800.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+  <div class="bc__body">
+    <p class="tag">Booking channels</p>
+    <h3 class="bc__title"><a href="/blog/vacation-rental-email-marketing/">Vacation rental email marketing: newsletters that bring guests back</a></h3>
+    <p class="bc__desc">Vacation rental newsletter guide for large villas: who you may email, what to send, when to send it, and how to earn repeat bookings and referrals.</p>
+    <p class="bc__meta"><time datetime="2026-12-27">27 December 2026</time><span>16 min read</span></p>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE ANALYSIS ============ -->
+<section class="fn s-night" id="analysis" aria-labelledby="final-title">
+  <div class="fn__media" aria-hidden="true"><img src="/v4/img/terrace-900.jpg" srcset="/v4/img/terrace-900.jpg 900w, /v4/img/terrace-1300.jpg 1307w" sizes="100vw" alt="" width="900" height="502" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <p class="idx"><span>19</span>Free revenue gap analysis</p>
+    <h2 class="fn__title" id="final-title" data-split>See what your property could earn.</h2>
+    <p class="lede fn__lede">Tell us where the property is. We place it against similar properties nearby and send you the three changes worth the most. Free, with no obligation.</p>
+
+    <form class="form" data-form novalidate aria-label="Request your free revenue analysis">
+      <input type="hidden" name="_subject" value="New villa revenue analysis - IndaVillas (Blog: vacation-rental-website)">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field">
+        <label for="f-email">Email address</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@email.com" required aria-describedby="f-email-err">
+        <p class="field__err" id="f-email-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-wa">WhatsApp <span>optional</span></label>
+        <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 234 5678" aria-describedby="f-wa-err">
+        <p class="field__err" id="f-wa-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-where">Where is the property?</label>
+        <input id="f-where" name="property" type="text" autocomplete="off" placeholder="City or region…" required aria-describedby="f-where-err">
+        <p class="field__err" id="f-where-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-beds">Bedrooms</label>
+        <input id="f-beds" name="bedrooms" type="number" inputmode="numeric" autocomplete="off" min="1" max="30" placeholder="5" required aria-describedby="f-beds-err">
+        <p class="field__err" id="f-beds-err"></p>
+      </div>
+      <button class="btn form__submit" type="submit"><span data-label>Get my free analysis</span> <span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></span></button>
+      <p class="form__status" role="status" aria-live="polite" data-status></p>
+    </form>
+    <p class="fn__note"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2 16C2 13.17 2 11.76 2.88 10.88C3.76 10 5.17 10 8 10H16C18.83 10 20.24 10 21.12 10.88C22 11.76 22 13.17 22 16C22 18.83 22 20.24 21.12 21.12C20.24 22 18.83 22 16 22H8C5.17 22 3.76 22 2.88 21.12C2 20.24 2 18.83 2 16Z"/><path d="M12 14V18"/><path d="M6 10V8C6 4.69 8.69 2 12 2C15.31 2 18 4.69 18 8V10"/></g></svg> We only take on properties we’re confident we can grow. Your details are used for the analysis only. <a href="/privacy/">Privacy policy</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft s-night">
+  <div class="wrap">
+    <p class="ft__line">Every night counts. <em>Let’s sell more of yours.</em></p>
+    <div class="ft__grid">
+      <div>
+        <a class="nav__brand" href="/" aria-label="IndaVillas home">
+          <svg viewBox="0 0 296 244" fill="currentColor" aria-hidden="true"><polygon points="0,0 88,0 44,75"/><polygon points="88,24 88,150 51,88"/><polygon points="100,23 100,166 141,95"/><polygon points="142,117 142,244 106,179"/><polygon points="154,117 154,244 190,179"/><polygon points="196,23 196,166 155,95"/><polygon points="208,24 208,150 245,88"/><polygon points="296,0 208,0 252,75"/></svg>
+          <span translate="no">Inda<b>Villas</b></span>
+        </a>
+        <p class="ft__about">Revenue management for 5+ bedroom luxury properties. Listed and optimised on Airbnb, Booking.com, Vrbo, Expedia and Google Vacation Rentals.</p>
+      </div>
+      <nav class="ft__nav" aria-label="Footer">
+      <a href="/services/">Services</a>
+      <a href="/system/">The system</a>
+      <a href="/pricing/">Pricing</a>
+        <a href="/revenue-calculator/">Revenue calculator</a>
+        <a href="/listing-audit/">Listing audit</a>
+        <a href="/luxury-airbnb-revenue-benchmarks/">Revenue benchmarks</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <div class="ft__contact">
+        <a class="ft__mail" href="mailto:hi@indavillas.com"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2 12C2 8.23 2 6.34 3.17 5.17C4.34 4 6.23 4 10 4H14C17.77 4 19.66 4 20.83 5.17C22 6.34 22 8.23 22 12C22 15.77 22 17.66 20.83 18.83C19.66 20 17.77 20 14 20H10C6.23 20 4.34 20 3.17 18.83C2 17.66 2 15.77 2 12Z"/><path d="M6 8L8.16 9.8C10 11.33 10.91 12.09 12 12.09C13.09 12.09 14 11.33 15.84 9.8L18 8"/></g></svg> hi@indavillas.com</a>
+        <a class="ft__mail" href="https://www.instagram.com/inda.villas/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" stroke="none"/></g></svg> @inda.villas<span class="sr-only"> on Instagram (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <div class="ft__bar">
+      <p>&copy; <span data-year>2026</span> IndaVillas. Photography is illustrative, apart from the before and after styling.</p>
+      <nav class="ft__legal" aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="#main" class="lnk">Back to top</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="/v4/blog.js?v=1794861704" defer></script>
+</body>
+</html>

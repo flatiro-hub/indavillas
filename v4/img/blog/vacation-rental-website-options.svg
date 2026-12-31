@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-label="Comparison of three ways to build a villa website: rental software builder, general site builder and custom design."><title>Three ways to build a villa website compared</title><rect width="1200" height="650" fill="#F7F3EB"/>
+<g font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif">
+<text x="50" y="64" font-size="30" font-weight="600" fill="#121512">Three ways to build a villa website</text>
+<text x="50" y="100" font-size="21" fill="#4A4F4A">What you get, how you pay and who each route suits.</text>
+<rect x="50" y="130" width="350" height="440" rx="14" fill="#FFFFFF" stroke="#DDD5C6" stroke-width="2"/>
+<rect x="425" y="130" width="350" height="440" rx="14" fill="#FFFFFF" stroke="#DDD5C6" stroke-width="2"/>
+<rect x="800" y="130" width="350" height="440" rx="14" fill="#FFFFFF" stroke="#DDD5C6" stroke-width="2"/>
+<rect x="74" y="154" width="60" height="8" rx="4" fill="#0E4A43"/>
+<rect x="449" y="154" width="60" height="8" rx="4" fill="#C9A15A"/>
+<rect x="824" y="154" width="60" height="8" rx="4" fill="#62AB9B"/>
+<g font-weight="600" fill="#121512"><text x="74" y="200" font-size="23">Rental software builder</text><text x="449" y="200" font-size="23">General site builder</text><text x="824" y="200" font-size="23">Custom design</text></g>
+<g fill="#4A4F4A"><text x="74" y="230" font-size="19">Example: Smoobu, OwnerRez</text><text x="449" y="230" font-size="19">Example: Squarespace</text><text x="824" y="230" font-size="19">A designer or an agency</text></g>
+<g font-weight="600" fill="#0E4A43"><text x="74" y="280" font-size="19">What you get</text><text x="449" y="280" font-size="19">What you get</text><text x="824" y="280" font-size="19">What you get</text><text x="74" y="352" font-size="19">Design</text><text x="449" y="352" font-size="19">Design</text><text x="824" y="352" font-size="19">Design</text><text x="74" y="424" font-size="19">How you pay</text><text x="449" y="424" font-size="19">How you pay</text><text x="824" y="424" font-size="19">How you pay</text><text x="74" y="496" font-size="19">Suits</text><text x="449" y="496" font-size="19">Suits</text><text x="824" y="496" font-size="19">Suits</text></g>
+<g fill="#121512"><text x="74" y="310" font-size="20">Calendar and booking in one</text><text x="449" y="310" font-size="20">Pages plus a booking tool</text><text x="824" y="310" font-size="20">A site built for your villa</text><text x="74" y="382" font-size="20">Set layouts you adjust</text><text x="449" y="382" font-size="20">Wider choice of layouts</text><text x="824" y="382" font-size="20">Drawn around your brand</text><text x="74" y="454" font-size="20">Software subscription</text><text x="449" y="454" font-size="20">Two subscriptions</text><text x="824" y="454" font-size="20">Project fee, then upkeep</text><text x="74" y="526" font-size="20">One villa, simple needs</text><text x="449" y="526" font-size="20">Owners who like design</text><text x="824" y="526" font-size="20">A brand or several homes</text></g>
+<text x="50" y="615" font-size="20" font-weight="600" fill="#121512">Every route still needs a synced calendar, safe payments and clear terms.</text>
+</g></svg>
