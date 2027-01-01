@@ -5,8 +5,17 @@
   <link href="https://indavillas.com/blog/"/>
   <link rel="self" href="https://indavillas.com/blog/feed.xml"/>
   <id>https://indavillas.com/blog/</id>
-  <updated>2026-12-31T09:00:00+08:00</updated>
+  <updated>2027-01-01T09:00:00+08:00</updated>
   <author><name>Kristaps Jansons</name><uri>https://indavillas.com/</uri></author>
+  <entry>
+    <title>Airbnb revenue management: how it works for one luxury villa</title>
+    <link href="https://indavillas.com/blog/airbnb-revenue-management/"/>
+    <id>https://indavillas.com/blog/airbnb-revenue-management/</id>
+    <published>2027-01-01T09:00:00+08:00</published>
+    <updated>2027-01-01T09:00:00+08:00</updated>
+    <category term="Pricing and revenue"/>
+    <summary>Airbnb revenue management for a large luxury villa: the metrics to track, a weekly and monthly routine, what it costs and who should do it.</summary>
+  </entry>
   <entry>
     <title>How to build a vacation rental website that takes bookings</title>
     <link href="https://indavillas.com/blog/vacation-rental-website/"/>
